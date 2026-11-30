@@ -11,6 +11,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="seals.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to content</a>
@@ -43,7 +44,7 @@
     <p>From the official links on this site (or CAMO's GitHub releases): your package (Mac, Windows or Linux), the signed hash list <code>SHA256SUMS.asc</code>, and the public key <a href="assets/camo-release.asc"><code>camo-release.asc</code></a>. Put all three in your Downloads folder.</p>
   </section>
 
-  <section class="doc-sec">
+  <section class="doc-sec peek-host"><span class="seal-peek" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-vault-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Vault"></span></span>
     <h2><span class="step">02</span> Check the signature</h2>
     <p><strong>Mac:</strong> install GnuPG (GPG Suite, or <code>brew install gnupg</code>). <strong>Windows:</strong> install Gpg4win and use its command prompt. <strong>Linux:</strong> <code>gpg</code> is usually already there. Then, in a terminal in your Downloads folder:</p>
 <pre><code>gpg --import camo-release.asc
@@ -63,7 +64,7 @@ gpg --verify SHA256SUMS.asc</code></pre>
     <p>On Mac and Windows, open <code>SHA256SUMS.asc</code> in a text editor and find your file's name: the long code next to it must match yours exactly, every character. Any difference means the file was changed: delete it.</p>
   </section>
 
-  <section class="doc-sec">
+  <section class="doc-sec peek-host"><span class="seal-peek l" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-scout-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Scout"></span></span>
     <h2><span class="step">04</span> Why this works</h2>
     <dl class="faq">
       <dt>Can't an attacker just put a fake hash list next to a fake file?</dt>

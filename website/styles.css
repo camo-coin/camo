@@ -247,3 +247,39 @@ pre code{background:none;border:0;padding:0;font-size:13px;color:var(--text);whi
 .seal figcaption{font-size:15px;line-height:1.55;color:var(--text-2)}
 .seal figcaption strong{display:block;font-family:var(--display);font-size:20px;letter-spacing:.06em;color:var(--text);margin-bottom:4px;text-transform:uppercase}
 @media (max-width:760px){.seals{grid-template-columns:1fr}.seal{flex-direction:row;align-items:center}.seal img{width:38%;max-height:200px}}
+
+/* Peeking Seals: a Seal sneaks along behind the top edge of a text box (only its hood tips show), ducks, then pops up
+   and grips the edge. Decorative: aria-hidden, no pointer events. seals.js adds .in when the box scrolls into view.
+   The box is two Seal-widths wide; the Seal travels one width (translateX 100% = its own width). */
+.peek-host{position:relative}
+.doc-sec.peek-host,.burn.peek-host{margin-top:84px}
+@media (max-width:560px){.doc-sec.peek-host,.burn.peek-host,.card.peek-host,.timeline.peek-host{margin-top:60px}}
+.seal-peek{--sw:156px;position:absolute;bottom:100%;right:12px;width:calc(var(--sw)*2);height:calc(var(--sw)*.52);
+  overflow:hidden;pointer-events:none;z-index:1}
+.seal-peek.l{right:auto;left:12px}
+.seal-mover{position:absolute;left:0;bottom:0;width:var(--sw);height:100%;transform:translate(100%,0)}
+.seal-peek.l .seal-mover{transform:translate(0,0)}
+.seal-mover img{display:block;width:100%;height:100%;transform-origin:50% 100%}
+@media (max-width:560px){.seal-peek{--sw:108px}}
+@media (scripting:enabled){
+  .seal-mover{transform:translate(0,100%)}
+  .seal-peek.l .seal-mover{transform:translate(100%,100%)}
+  .seal-peek.in .seal-mover{animation:seal-sneak-r 3.4s cubic-bezier(.3,.7,.3,1) forwards}
+  .seal-peek.l.in .seal-mover{animation-name:seal-sneak-l}
+  .seal-peek.in img{animation:seal-look 7s ease-in-out 3.6s infinite}
+}
+@keyframes seal-sneak-r{
+  0%{transform:translate(0,100%)} 8%{transform:translate(5%,80%)} 18%{transform:translate(17%,86%)}
+  28%{transform:translate(29%,78%)} 38%{transform:translate(41%,86%)} 48%{transform:translate(53%,78%)}
+  58%{transform:translate(65%,86%)} 64%{transform:translate(73%,100%)} 76%{transform:translate(100%,100%)}
+  88%{transform:translate(100%,-7%)} 94%{transform:translate(100%,3%)} 100%{transform:translate(100%,0)}}
+@keyframes seal-sneak-l{
+  0%{transform:translate(100%,100%)} 8%{transform:translate(95%,80%)} 18%{transform:translate(83%,86%)}
+  28%{transform:translate(71%,78%)} 38%{transform:translate(59%,86%)} 48%{transform:translate(47%,78%)}
+  58%{transform:translate(35%,86%)} 64%{transform:translate(27%,100%)} 76%{transform:translate(0,100%)}
+  88%{transform:translate(0,-7%)} 94%{transform:translate(0,3%)} 100%{transform:translate(0,0)}}
+@keyframes seal-look{0%,62%,100%{transform:rotate(0)} 70%{transform:rotate(-5deg)} 80%{transform:rotate(5deg)} 88%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){
+  .seal-peek .seal-mover,.seal-peek.in .seal-mover{animation:none;transform:translate(100%,0)}
+  .seal-peek.l .seal-mover,.seal-peek.l.in .seal-mover{transform:translate(0,0)}
+  .seal-peek.in img{animation:none}}
