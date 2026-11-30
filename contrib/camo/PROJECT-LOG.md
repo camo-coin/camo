@@ -494,6 +494,12 @@ Work moves to Claude Code from here; that session stops editing this repo.
   hourly, Vault daily 06 UTC) -> branch seals harbor.json / vault.json. First run Nov 30: both OK (Porkbun name
   servers, cert 71 days, both seeds reachable; release key OK, no releases yet). PRs #125, #126. Tests: rules 55/55,
   test_camo_health.sh ALL PASS, double-spend 6/6, test_seal_harbor 15/15, test_seal_vault 14/14 (real gpg).
+  Nov 30: Seal Command LIVE: scheduled daily 08:41 New York (fresh session, push); first brief ALL CLEAR. Scheduled
+  tasks need the private repo set as their Repository (Claude app > Scheduled > Edit), done by Anthony for Command,
+  Code, Scout; their runs push to claude/* branches, Command reads all branches. seals.yml also runs on seed-feed
+  pushes (GitHub's hourly cron had not fired in 9 h). **Mascots: 8 new Seals** (make_seals.py; first 3 unchanged) +
+  peek crops; website: Seals sneak behind and peek over 17 text boxes on 8 pages (seals.js + CSS, CSP-safe,
+  reduced-motion still), Meet the Seals shows all 11 (camo PR #129, camo-website PR #9).
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts
