@@ -13,7 +13,7 @@ pass(){ log "PASS: $*"; }
 fail(){ log "FAIL: $*"; FAILS=$((FAILS+1)); }
 cleanup(){ for p in "$T"/*.pid; do [ -f "$p" ] && kill "$(cat "$p")" 2>/dev/null; done; sleep 2; rm -rf "$T"; }
 trap cleanup EXIT
-python3 "$HERE/test_camo_health_rules.py" | sed "s/^/  rules: /" && pass "offline rules (27 cases)" || fail "offline rules"
+python3 "$HERE/test_camo_health_rules.py" | sed "s/^/  rules: /" && pass "offline rules (55 cases)" || fail "offline rules"
 
 rpc(){ curl -s "127.0.0.1:$1/json_rpc" -d "{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"$2\",\"params\":${3:-{\}}}"; }
 height(){ curl -s "127.0.0.1:$1/get_info" | python3 -c 'import sys,json;print(json.load(sys.stdin)["height"])'; }
@@ -52,6 +52,9 @@ log "3 nodes at heights $(height 28081)/$(height 28091)/$(height 28101)"
 # three test nodes don't always get 2 distinct connections each (counts differ under load): require 1 here
 run all --min-peers 1 $NODES;              expect "healthy network is OK" 0 "health: OK"
 grep -q "block 1 pays" "$T/out" && fail "block 1 allocation flagged" || pass "block 1 carries the 640,000 allocation"
+grep -qE "Seal Ledger: 6[4-9][0-9],[0-9]{3}\.[0-9]{12} CAMO created through height" "$T/out" && ! grep -q "ledger" <(grep -E "WARN|CRIT" "$T/out") \
+  && pass "Seal Ledger: supply audited, no finding" || { fail "Seal Ledger supply line"; sed 's/^/    /' "$T/out"; }
+run all --min-peers 1 $NODES;              expect "Seal Ledger: next run continues from its state" 0 "Seal Ledger: .* created through"
 run all --json --min-peers 1 $NODES;       expect "JSON output" 0 '"status": "OK"'
 run all --stall-warn 0.001 --stall-crit 1000 $NODES; expect "stall is reported" 1 "WARN: no new block"
 python3 "$HERE/camo_health.py" --stagenet --state "$T/state-x.json" $NODES > "$T/out" 2>&1; echo $? > "$T/rc"

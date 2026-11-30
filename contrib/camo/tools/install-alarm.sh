@@ -35,7 +35,7 @@ Wants=network-online.target
 [Service]
 DynamicUser=yes
 StateDirectory=camo-alarm
-ExecStart=/usr/bin/python3 /usr/local/bin/camo_health.py ${NET} --min-peers 1 --watch 120 --state /var/lib/camo-alarm/state.json --alert-cmd "curl -s -H 'Title: CAMO alarm ($NAME)' -d @- https://ntfy.sh/$TOPIC" $FEED $NAME=http://127.0.0.1:$PORT
+ExecStart=/usr/bin/python3 /usr/local/bin/camo_health.py ${NET} --min-peers 1 --disk / --watch 120 --state /var/lib/camo-alarm/state.json --alert-cmd "curl -s -H 'Title: CAMO alarm ($NAME)' -d @- https://ntfy.sh/$TOPIC" $FEED $NAME=http://127.0.0.1:$PORT
 RuntimeDirectory=camo-status
 RuntimeDirectoryMode=0755
 Restart=always
