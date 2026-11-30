@@ -26,6 +26,9 @@ Where reports go:
   `reports/<seal>/<YYYY-MM-DD>.md` (reports can mention weaknesses, so not public). Committing that one file is the
   only write they make.
 - Seal Command reads both and writes `briefs/<YYYY-MM-DD>.md` in `camo-seals`; its push notification is the brief.
+- Each scheduled task has `camo-seals` set as its **Repository** (Claude app > Scheduled > task > Edit). Scheduled runs
+  may only push to their own `claude/*` branch, so reports and briefs land on several branches; Seal Command reads
+  all branches. (Nov 30: a run without the repository attached cannot open the private repo.)
 
 Schedules: Claude Seals daily Dec 10-22, weekly after (cost: plan allowance); Anthony approves each schedule.
 Rules for every Claude Seal (included in each prompt): report only; never push to any other repo, merge, open or
@@ -41,16 +44,19 @@ brief for Anthony, the founder, who reads it on his phone. Read only, except one
 Never push anywhere else, merge, comment, post, contact anyone, change settings or try to identify users; never put
 secrets in the brief.
 
-1. Attach and clone thedifference7717-sys/camo-status (public, read) and thedifference7717-sys/camo-seals (private,
-   access "push"). In camo-status:
+1. camo-seals (private) is attached to this scheduled task as its repository. camo-status is public: git clone
+   https://github.com/thedifference7717-sys/camo-status. In camo-status:
    - main: seed1.json, seed2.json (Seal Watch + Seal Ledger). Problem if status is not OK, or "updated" is more than
      45 minutes old (a seed stopped reporting). Note "supply" (coins created) and "height".
    - branch seals (git fetch origin seals; git show origin/seals:harbor.json, :vault.json): Seal Harbor (problem if
      status not OK or older than 3 hours) and Seal Vault (problem if not OK or older than 36 hours). Read "problems".
 2. In camo-seals: the newest report of each Claude Seal in reports/<seal>/ from the last 8 days (Seal Code, Seal
-   Scout; later Seal Market, Seal Echo, Seal Quantum). Problem if it lists findings, or a weekly Seal has no report
-   for over 8 days.
-3. Write the brief to camo-seals briefs/<YYYY-MM-DD>.md, commit ("Seal Command <date>") and push.
+   Scout; later Seal Market, Seal Echo, Seal Quantum). Scheduled runs can only push to their own branch, so reports
+   sit on main or on claude/* branches: run git fetch origin '+refs/heads/*:refs/remotes/origin/*', then find the
+   newest file per Seal across all branches (e.g. git log --all --name-only --format='%H %cI' -- reports/ and
+   git show <commit>:<path>). Problem if it lists findings, or a weekly Seal has no report for over 8 days.
+3. Write the brief to camo-seals briefs/<YYYY-MM-DD>.md, commit ("Seal Command <date>") and push to the branch this
+   run is allowed to push to (main or its claude/* branch; either is fine).
 
 Brief format (also your final message; it goes to Anthony's phone):
 Line 1: "Seal Command, <date>: ALL CLEAR" or "Seal Command, <date>: <N> item(s) need you".
@@ -80,7 +86,9 @@ your report, below).
    value).
 
 Report: "Seal Code, <date>: OK" or a short list, most serious first, each with a link. End with "No action taken."
-Save: attach thedifference7717-sys/camo-seals (private, access "push"), write the report to
+Save: camo-seals is attached to this scheduled task (if it is not checked out, use the add_repo tool,
+mcp__claude-code-remote__add_repo, access "push"). Push to whichever branch this run may push to (main or its
+claude/* branch; Seal Command reads all branches). Write the report to
 reports/code/<YYYY-MM-DD>.md, commit and push. That one file is the only write you make; Seal Command reads it.
 ```
 
@@ -100,6 +108,8 @@ download links or run anything; do not sign up, message or report accounts; neve
 Report: "Seal Scout, <date>: nothing new" or a list (what, where, link, why it looks fake), most dangerous first,
 and for each the place Anthony can report it (registrar abuse contact, app store, platform report page).
 End with "No action taken."
-Save: attach thedifference7717-sys/camo-seals (private, access "push"), write the report to
+Save: camo-seals is attached to this scheduled task (if it is not checked out, use the add_repo tool,
+mcp__claude-code-remote__add_repo, access "push"). Push to whichever branch this run may push to (main or its
+claude/* branch; Seal Command reads all branches). Write the report to
 reports/scout/<YYYY-MM-DD>.md, commit and push. That one file is the only write you make; Seal Command reads it.
 ```
