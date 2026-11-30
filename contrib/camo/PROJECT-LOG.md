@@ -487,6 +487,13 @@ Work moves to Claude Code from here; that session stops editing this repo.
   **Nov 30: QUANTUM-PLAN.md** (Anthony: front-run the quantum worry): follow Monero's audited path (FCMP++/Carrot, then its
   PQ migration), never homemade PQ crypto; early warning (Bitcoin P2PK canary coins, research milestones), WATCH/PREPARE/ACT
   levels, playbook, wording rules (never "quantum-resistant"). Canary watch not built yet (after launch).
+  **Nov 30: Seals roster LOCKED: 11 Seals** (Anthony: "1 leader, 10 other members"; SEALS.md): Command (leader, daily
+  brief) + Watch, Code, Scout, Ledger, Vault, Harbor (+ Forge, Market, Echo, Quantum after launch). Built today:
+  Seal Ledger in camo_health.py (per-block emission vs the curve, hourly total vs max; CRIT -> HOLD; feed "supply"),
+  Seal Harbor disk check (--disk /), seal_harbor.py + seal_vault.py run by camo-status workflow seals.yml (Harbor
+  hourly, Vault daily 06 UTC) -> branch seals harbor.json / vault.json. First run Nov 30: both OK (Porkbun name
+  servers, cert 71 days, both seeds reachable; release key OK, no releases yet). PRs #125, #126. Tests: rules 55/55,
+  test_camo_health.sh ALL PASS, double-spend 6/6, test_seal_harbor 15/15, test_seal_vault 14/14 (real gpg).
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts
