@@ -3,7 +3,7 @@
 CAMO is a privacy coin: a rebranded fork of **Monero v0.18.5.4** (C++), owned by Anthony (GitHub thedifference7717-sys).
 Mainnet **Dec 15, 2026 18:00 UTC** (mining effectively opens ~16:00, announced). Public stagenet since Nov 11.
 **Full history, decisions, server details and test results: `contrib/camo/PROJECT-LOG.md`** (read the part you need).
-Runbooks: `contrib/camo/MAINNET-LAUNCH.md`, `STAGENET-LAUNCH.md`; security: `SECURITY.md`; swaps: `contrib/camo/SWAPS-PLAN.md`; quantum: `contrib/camo/QUANTUM-PLAN.md`.
+Runbooks: `contrib/camo/MAINNET-LAUNCH.md`, `STAGENET-LAUNCH.md`; security: `SECURITY.md`; swaps: `contrib/camo/SWAPS-PLAN.md`; quantum: `contrib/camo/QUANTUM-PLAN.md`; compliance: `contrib/camo/COMPLIANCE.md`.
 
 ## Working with Anthony
 - ONE small step per message, then wait. End each step with one short expected reply ("Reply **k** when …").
@@ -38,7 +38,7 @@ make -j$(nproc) daemon simplewallet wallet_rpc_server
 ```
 Always `-DARCH=x86-64` (or armv8-a) for shared builds. Tests: unit tests (7 known failures: 6 DNS + portability_wallet;
 `select_outputs.gamma` flaky ~1%), `contrib/camo/regtest-demo.sh`, `tools/attack_block1.py`, `allocation-spend-test.sh`,
-`stagenet-rehearsal.sh`, `tools/test_camo_health.sh` (incl. offline rule tests), `tools/test_double_spend.sh`, `tools/test_rig_agent.py` (RIG_PYTHON=python3.8 too).
+`stagenet-rehearsal.sh`, `tools/test_camo_health.sh` (incl. offline rule tests), `tools/test_double_spend.sh`, `tools/test_proofs.sh` (payment/reserve proofs, view key), `tools/test_rig_agent.py` (RIG_PYTHON=python3.8 too).
 Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md "Test".
 
 ## Repos and services (details in PROJECT-LOG.md)

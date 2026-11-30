@@ -502,6 +502,13 @@ Work moves to Claude Code from here; that session stops editing this repo.
   reduced-motion still), Meet the Seals shows all 11 (camo PR #129, camo-website PR #9).
   **Nov 30: second X post** (posted by Anthony): "The Seals have grown: 11 robots..." + 32 s clip of the Seals peeking
   on camocoin.org (frame-by-frame capture, 1920x1080; file in camo-seals media/camo-seals-on-watch.mp4).
+  **Nov 30: COMPLIANCE.md** (Anthony: privacy coins being delisted): "privacy by default, proof by choice": selective
+  disclosure toolkit (tx/spend/reserve proofs, tx key, view-only audit), what exchanges do instead of chain analytics
+  (KYC, per-customer subaddresses, proofs on request, Travel Rule off-chain), rules landscape (hedged), wording, lawyer
+  questions (incl. the wrapped-CAMO idea: not now). Proof files renamed monero_* -> camo_* (simplewallet strings).
+  New test tools/test_proofs.sh: ALL PASS (8 checks on regtest; view-only wallet only makes an unsigned txset).
+  FAQ: "Will exchanges list CAMO?". SWAPS-PLAN: one-tap CAMO <-> USDC via BTC (buy direction buildable on camo-swap;
+  sell direction needs a reverse maker or another design + review; BTC <-> USDC non-custodial, THORChain-style).
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts

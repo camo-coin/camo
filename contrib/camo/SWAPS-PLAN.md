@@ -33,6 +33,31 @@ are refunded. Nobody holds anyone else's coins: no exchange, no custody, no acco
 `https://github.com/AthanorLabs/atomic-swap` (XMR ↔ ETH and ERC-20 tokens such as USDC, Go, LGPL-3.0). Same idea,
 same changes (prefixes, 60 s blocks). Do it after BTC works. Note: USDC can be frozen by its issuer; BTC cannot.
 
+## One tap: CAMO ↔ USDC through BTC (planned Nov 30, Anthony: "can we build that one tap?")
+Goal: in Ghillie, one button "Sell CAMO for USDC" (and "Buy CAMO with USDC"), with no exchange account and nobody
+holding the user's coins. Two hops, run one after the other by Ghillie, with one progress screen:
+
+| Direction | Hop 1 | Hop 2 | Status |
+| --- | --- | --- | --- |
+| **Buy** CAMO with USDC | USDC → BTC (non-custodial cross-chain swap, e.g. THORChain) | **BTC → CAMO atomic swap** (camo-swap, works today on regtest/stagenet) | buildable on what exists |
+| **Sell** CAMO for USDC | **CAMO → BTC atomic swap** | BTC → USDC (same service as above) | needs the sell direction (below) |
+
+**The sell direction does not exist yet.** eigenwallet's protocol (and so camo-swap) only lets a taker *buy* XMR/CAMO
+with BTC: the BTC side must lock first, because only Bitcoin can enforce refunds by script. For a user to *sell* CAMO,
+a market maker has to hold BTC and lock it first for a stranger, who could then walk away and tie up the maker's BTC
+until the timelock (a cheap griefing attack). Ways to get there, to compare in 2027:
+1. A "reverse maker" in camo-swap (maker holds BTC, buys CAMO), protected by a small up-front fee from the seller.
+   Swap-protocol logic only, no cryptography change, but security-critical: outside review required.
+2. Other open-source atomic-swap designs that already offer Monero for BTC (e.g. BasicSwap's adaptor-signature swaps):
+   check maturity and license.
+3. Not chosen: escrow with arbitrators (Haveno style) or any custody (money transmission).
+
+Hop 2 notes: the BTC ↔ USDC service must be non-custodial and need no account (THORChain-style: send BTC with a
+memo, USDC arrives at the user's own address on another chain). USDC can be frozen by its issuer; the app says so.
+Ghillie would need the user's USDC address (its own Ethereum-type wallet later, or one the user pastes). Fees and
+slippage of both hops are shown before the tap. Timeline: after launch, with the swaps release (Q2 2027); buy
+direction first, sell direction after its review.
+
 ## Order of work
 1. Fork eigenwallet → `camo-swap` (private at first). Change 1-5. Build.
 2. Full swap on **regtest** (BTC regtest + CAMO regtest), both maker and taker local; then refund paths
@@ -43,6 +68,7 @@ same changes (prefixes, 60 s blocks). Do it after BTC works. Note: USDC can be f
    a fee output must not fingerprint swap transactions, the same reason sends have no fee.
 6. Makers: someone must offer liquidity. **Talk to a crypto lawyer before Anthony runs a maker** (trading with the
    public at posted prices). Custodial swaps (holding users' coins) are out: that is money transmission in the US.
+7. One tap CAMO ↔ USDC (above): buy direction first; sell direction needs a reverse maker or another design + review.
 
 ## Not doing
 - No custodial swaps or exchange accounts inside Ghillie.
