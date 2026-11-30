@@ -135,12 +135,20 @@ identify users (watching the network is fine, tracking people is not).
 | **GitHub alarms** | known-vulnerable dependencies, leaked secrets, force-push / deletion of `main` | instant | GitHub security alerts, secret scanning, branch protection; free |
 | **Seal Code** | new Monero security fixes (`check_upstream.sh`), dependency advisories, outside PRs | daily Dec 10-22, weekly after | scheduled Claude session, report to Anthony; uses plan allowance |
 | **Seal Scout** | fake CAMO sites, fake Ghillie apps, impersonating accounts, fake "CAMO" tokens | daily Dec 10-22, weekly after | scheduled Claude session, report to Anthony; uses plan allowance |
+| **Seal Command** (leader, Nov 30) | reads every Seal's report, sends Anthony one daily brief | daily | scheduled Claude session; repo `camo-seals` (private) |
+| **Seal Ledger** (Nov 30) | supply audit: every block's new coins vs the emission curve; block 1; HOLD if more coins than allowed | every 2 min | in `camo_health.py` on both seeds; free |
+| **Seal Harbor** (Nov 30) | camocoin.org DNS/hijack, HTTPS certificate, pages, seeds reachable; seed disk space | hourly / 2 min | GitHub Actions in `camo-status` + `camo_health.py --disk`; free |
+| **Seal Vault** (Nov 30) | release key on the site, download links, signed release files match | daily | GitHub Actions in `camo-status`; free |
+
+Full roster (11 Seals: Command + 10; Forge, Market, Echo, Quantum after launch) and prompts: `contrib/camo/SEALS.md`.
 
 - [x] Nov 20: Seal Watch mainnet checks in `camo_health.py`: hashrate surge/drop (difficulty x3 within 120 blocks;
       miner share itself can't be seen on CAMO, rewards go to one-time addresses) and future-dated blocks; reorgs,
       competing chains, splits, stalls, block 1 were already checked. Tests: `test_camo_health.sh` (rules + 12 network
       checks) ALL PASS 3/3.
 - [ ] Dec 14: `install-alarm.sh --mainnet` on both seeds (pulls the new `camo_health.py`).
+- [ ] Dec 14: in `camo-status/.github/workflows/seals.yml` set `SEEDS` to the mainnet P2P port
+      (`34.171.218.2:19740 3.134.132.214:19740`), so Seal Harbor tests mainnet; check `harbor.json` on branch `seals`.
 - [ ] Status feed (HOLD flag): Anthony creates the PUBLIC repo `camo-status` (with a README) before Dec 14; each seed's
       `install-alarm.sh ... --status seed1|seed2` prints a deploy key to add there with write access. Check
       https://camocoin.org/status.html shows ALL CLEAR from both seeds. HOLD (possible double-spend, split, deep reorg)
