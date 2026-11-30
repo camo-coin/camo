@@ -11,6 +11,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="seals.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to content</a>
@@ -53,7 +54,7 @@
     </ul>
   </aside>
 
-  <section class="doc-sec">
+  <section class="doc-sec peek-host"><span class="seal-peek" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-code-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Code"></span></span>
     <h2><span class="step">01</span> Build CAMO</h2>
     <p>On Linux (Ubuntu 22.04 or 24.04), install the build tools, then build the node and wallet:</p>
 <pre><code>sudo apt update
@@ -70,7 +71,7 @@ cd bin</code></pre>
     <p class="note">On a Mac with Homebrew: <code>brew install cmake pkg-config boost openssl zeromq unbound libsodium expat readline hidapi protobuf libusb</code>, then the same <code>git clone</code>, <code>cmake</code> and <code>make</code> (use <code>-DARCH=armv8-a</code> on Apple Silicon). If Homebrew's newest Boost breaks the build, use Linux.</p>
   </section>
 
-  <section class="doc-sec">
+  <section class="doc-sec peek-host"><span class="seal-peek l" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-harbor-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Harbor"></span></span>
     <h2><span class="step">02</span> Start a node</h2>
     <p>Until the seed nodes are built into the software, point your node at them by hand:</p>
 <pre><code>./camod --stagenet \
