@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026, The CAMO Project
 # BSD-3-Clause, see LICENSE.
-"""Offline tests for camo_health.py's hashrate, timestamp, double-spend, block-burst and status-feed checks (regtest runs at fixed difficulty, so these use
+"""Offline tests for camo_health.py's hashrate, timestamp, double-spend, block-burst, supply-audit (Seal Ledger) and status-feed checks (regtest runs at fixed difficulty, so these use
 synthetic block headers). Run: python3 contrib/camo/tools/test_camo_health_rules.py"""
 import importlib.util
 import os
@@ -114,6 +114,39 @@ expect('CAUTION clears after 30 minutes', (0, s9[0]) if s9[0] == 'OK' else None,
 
 s10 = feed([(ch.CRIT, 'drill', 'DRILL: a test')])
 expect('a drill is HOLD, labeled', (0, s10[1][0]) if s10[0] == 'HOLD' else None, 0, 'DRILL')
+
+# Seal Ledger (supply audit): coin creation against CAMO's emission curve.
+G = 17 * ch.COIN                                         # any genesis amount
+S1 = G + ch.ALLOCATION                                   # coins after block 1
+full2 = ch.base_reward(S1)
+expect('base reward after block 1 is (2^64-1 - supply) >> 20',
+       (0, '') if full2 == (2**64 - 1 - S1) >> 20 else None, 0)
+expect('tail reward floor is 0.3 CAMO',
+       (0, '') if ch.base_reward(2**64 - 1) == 300_000_000_000 else None, 0)
+f, after = ch.ledger_findings([(1, ch.ALLOCATION), (2, full2), (3, ch.base_reward(S1 + full2))], G)
+expect('honest blocks: no finding', (0, '') if not f and after > S1 else None, 0)
+f, _ = ch.ledger_findings([(2, full2 - 5000)], S1)
+expect('a penalized (smaller) reward is fine', (0, '') if not f else None, 0)
+f, _ = ch.ledger_findings([(2, full2 + 1)], S1)
+expect('one atomic unit too many is CRIT', (f[0][0], f[0][2]) if f else None, ch.CRIT, 'emission curve allows')
+f, _ = ch.ledger_findings([(1, ch.ALLOCATION + ch.COIN)], G)
+expect('a wrong block-1 allocation is CRIT', (f[0][0], f[0][2]) if f else None, ch.CRIT, '640,000')
+cap3 = ch.max_supply(G, 3)
+expect('max supply = genesis + allocation + full rewards',
+       (0, '') if cap3 == S1 + full2 + ch.base_reward(S1 + full2) else None, 0)
+expect('max supply continues from a cache',
+       (0, '') if ch.max_supply(G, 50, {'h': 3, 's': cap3}) == ch.max_supply(G, 50) else None, 0)
+expect('amounts print as CAMO', (0, ch.fmt_camo(640000 * ch.COIN + 5)), 0, '640,000.000000000005')
+s11 = feed([(ch.CRIT, 'ledger:supply', 'Seal Ledger: more coins than the curve allows')])
+expect('a supply finding is HOLD', (0, s11[0]) if s11[0] == 'HOLD' else None, 0)
+
+# Seal Harbor: disk space on the seed.
+expect('plenty of disk is OK', ch.disk_finding('/', 50e9, 100e9), None)
+expect('10% free is WARN', ch.disk_finding('/', 10e9, 100e9), ch.WARN, 'getting full')
+expect('3% free is CRIT', ch.disk_finding('/', 3e9, 100e9), ch.CRIT, 'almost full')
+expect('a small disk under 2 GB free is WARN', ch.disk_finding('/', 1.5e9, 8e9), ch.WARN)
+s12 = feed([(ch.CRIT, 'disk:/', 'Seal Harbor: disk almost full')])
+expect('a full disk is not HOLD', (0, s12[0]) if s12[0] == 'OK' else None, 0)
 
 print('ALL PASS' if not failed else '%d FAILED' % failed)
 sys.exit(1 if failed else 0)

@@ -55,6 +55,69 @@ NETS = {
 OK, WARN, CRIT = 0, 1, 2
 LEVEL = {OK: 'OK', WARN: 'WARN', CRIT: 'CRIT'}
 
+# Seal Ledger (supply audit). CAMO's emission curve (cryptonote_config.h, get_block_reward): with 1-minute blocks the
+# base reward is (MONEY_SUPPLY - coins so far) >> 20, never below the 0.3 CAMO tail; a large block can only lower it.
+MONEY_SUPPLY = 2**64 - 1
+EMISSION_SHIFT = 20
+TAIL_REWARD = 300_000_000_000
+LEDGER_RECHECK = 60                  # blocks re-audited after a reorg or on the first run
+LEDGER_FULL_EVERY = 3600             # seconds between full-history supply audits
+
+
+def base_reward(already_generated):
+    return max((MONEY_SUPPLY - already_generated) >> EMISSION_SHIFT, TAIL_REWARD)
+
+
+def ledger_findings(blocks, supply_before):
+    """Audit new blocks' coin creation. blocks: [(height, emission)] ascending and contiguous (emission = coinbase
+    outputs minus fees); supply_before: coins created by all lower blocks. Returns (findings, supply_after)."""
+    out, s = [], supply_before
+    for h, e in blocks:
+        if h == 1 and e != ALLOCATION:
+            out.append((CRIT, 'ledger:1', 'Seal Ledger: block 1 created %s CAMO, not the 640,000 allocation'
+                        % fmt_camo(e)))
+        elif h >= 2 and e > base_reward(s):
+            out.append((CRIT, 'ledger:%d' % h, 'Seal Ledger: block %d created %s CAMO, the emission curve allows at '
+                        'most %s' % (h, fmt_camo(e), fmt_camo(base_reward(s)))))
+        s += e
+    return out, s
+
+
+def max_supply(genesis_emission, top, cache=None):
+    """Most coins that can exist after block `top`: genesis, the block-1 allocation, then a full base reward every
+    block. cache: {'h': height, 's': supply} from an earlier call (same genesis), to continue from."""
+    if top < 1:
+        return genesis_emission
+    h, s = (cache['h'], cache['s']) if cache and 1 <= cache['h'] <= top else (1, genesis_emission + ALLOCATION)
+    while h < top:
+        h += 1
+        s += base_reward(s)
+    return s
+
+
+def disk_finding(path, free_bytes, total_bytes, warn_pct=15, crit_pct=5):
+    """Seal Harbor: (level, message) when the disk holding `path` runs low, else None."""
+    pct = 100.0 * free_bytes / total_bytes if total_bytes else 100.0
+    gb = free_bytes / 1e9
+    if pct < crit_pct or gb < 0.5:
+        return CRIT, 'Seal Harbor: disk almost full at %s (%.1f GB, %.0f%% free); the node stops when it fills' % (
+            path, gb, pct)
+    if pct < warn_pct or gb < 2:
+        return WARN, 'Seal Harbor: disk getting full at %s (%.1f GB, %.0f%% free)' % (path, gb, pct)
+    return None
+
+
+def fmt_camo(atomic):
+    return '{:,}.{:012d}'.format(atomic // COIN, atomic % COIN)
+
+
+def coinbase_sum(node, height, count):
+    r = node.rpc('get_coinbase_tx_sum', height=height, count=count)
+    if r.get('status') != 'OK':
+        raise RuntimeError(str(r.get('status')))
+    return (int(r.get('emission_amount_top64', 0)) << 64) | int(r['emission_amount'])
+
+
 
 class Node:
     def __init__(self, spec, default_port, timeout):
@@ -221,6 +284,16 @@ def check(args, nodes, state):
     def add(level, key, msg):
         findings.append((level, key, msg))
 
+    # Seal Harbor: free disk space on this machine (the seed's own disk when run on the seed).
+    for path in getattr(args, 'disk', None) or []:
+        try:
+            st = os.statvfs(path)
+            found = disk_finding(path, st.f_bavail * st.f_frsize, st.f_blocks * st.f_frsize)
+            if found:
+                add(found[0], 'disk:' + path, found[1])
+        except OSError as e:
+            add(WARN, 'disk:' + path, 'Seal Harbor: cannot read disk space at %s (%s)' % (path, e))
+
     up = []
     for n in nodes:
         try:
@@ -313,6 +386,13 @@ def check(args, nodes, state):
             if found:
                 add(found[0], key, found[1])
 
+    # Seal Ledger: coin creation in new blocks, and the total against the emission curve (hourly).
+    if headers and getattr(args, 'ledger', True):
+        try:
+            state = ledger_check(best, top, {h['height']: h['hash'] for h in headers}, state, add, lines)
+        except Exception as e:  # noqa: BLE001
+            lines.append('Seal Ledger: skipped (%s)' % str(e)[:160])
+
     # Competing chains the nodes know about.
     for n, i in up:
         try:
@@ -369,15 +449,43 @@ def check(args, nodes, state):
     return summarize(findings, lines, state)
 
 
+def ledger_check(node, top, hashes, state, add, lines):
+    """Seal Ledger's run: audit blocks since the last run (or the last LEDGER_RECHECK after a reorg / on the first
+    run), and every LEDGER_FULL_EVERY seconds the whole history's total against max_supply. Returns the new state."""
+    led = dict(state.get('ledger') or {})
+    h0 = led.get('height')
+    same = h0 is not None and h0 <= top and h0 in hashes and hashes[h0] == led.get('hash') and top - h0 <= 720
+    start = h0 + 1 if same else max(1, top - LEDGER_RECHECK + 1)
+    supply = led['supply'] if same else coinbase_sum(node, 0, start)
+    blocks = [(h, coinbase_sum(node, h, 1)) for h in range(start, top + 1)]
+    found, supply = ledger_findings(blocks, supply)
+    for f in found:
+        add(*f)
+    now = time.time()
+    if now - led.get('full_t', 0) >= LEDGER_FULL_EVERY or not same:
+        total = coinbase_sum(node, 0, top + 1)
+        cache = led.get('curve')
+        genesis = coinbase_sum(node, 0, 1)
+        cap = max_supply(genesis, top, cache if cache and cache.get('g') == genesis else None)
+        if total > cap:
+            add(CRIT, 'ledger:supply', 'Seal Ledger: %s CAMO exist at height %d, more than the emission curve allows '
+                '(%s)' % (fmt_camo(total), top, fmt_camo(cap)))
+        supply, led['full_t'], led['curve'] = total, now, {'g': genesis, 'h': top, 's': cap}
+    lines.append('Seal Ledger: %s CAMO created through height %d' % (fmt_camo(supply), top))
+    led.update(height=top, hash=hashes.get(top), supply=supply)
+    return dict(state, ledger=led)
+
+
 # Public status feed (--status-file): one small JSON file per seed that exchanges, pools and swap makers can poll.
-#   HOLD     stop crediting CAMO deposits: a possible double-spend, a chain split or a deep (CRIT) reorg/competing chain
+#   HOLD     stop crediting CAMO deposits: a possible double-spend, a chain split, a deep (CRIT) reorg/competing chain
+#            or more coins than the emission curve allows (Seal Ledger)
 #   CAUTION  wait for extra confirmations: a reorg, competing chain, block burst, hashrate swing, odd timestamps or a
 #            transaction that vanished in a reorg
 #   OK       nothing unusual
 # Both are sticky (HOLD for --hold-hours, CAUTION for 30 minutes after the last such finding), so a one-off alarm
 # doesn't clear on the next run. Nothing in it identifies anyone: txids and heights are public chain data.
-HOLD_ON = ('doublespend:', 'split', 'reorg:', 'alt:', 'drill')  # at CRIT level ('drill': --drill-file)
-CAUTION_ON = ('doublespend:', 'split', 'reorg:', 'alt:', 'burst', 'hashrate', 'timestamps', 'vanished:')
+HOLD_ON = ('doublespend:', 'split', 'reorg:', 'alt:', 'drill', 'ledger:')  # at CRIT level ('drill': --drill-file)
+CAUTION_ON = ('doublespend:', 'split', 'reorg:', 'alt:', 'burst', 'hashrate', 'timestamps', 'vanished:', 'ledger:')
 FEED = {0: 'OK', 1: 'CAUTION', 2: 'HOLD'}
 
 
@@ -407,6 +515,8 @@ def write_status_file(path, name, net, status, reasons, until, lines, now):
         'updated': int(now), 'updated_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now)),
         'until': int(until) if until else None, 'reasons': reasons,
         'height': next((int(l.split()[2]) for l in lines if len(l.split()) > 2 and l.split()[1] == 'height'), None),
+        'supply': next((l.split()[2] for l in lines if l.startswith('Seal Ledger: ') and 'created through' in l),
+                       None),
         'advice': {'OK': 'normal', 'CAUTION': 'wait for extra confirmations (30+) before crediting deposits',
                    'HOLD': 'do not credit CAMO deposits until this clears'}[status],
     }
@@ -472,6 +582,10 @@ def main():
                         '(default 6; 0 = off; off on regtest, which mines instantly)')
     p.add_argument('--no-tx-watch', dest='tx_watch', action='store_false',
                    help='skip the double-spend watch (it reads the last %d blocks\' transactions)' % INDEX_DEPTH)
+    p.add_argument('--disk', action='append', metavar='PATH',
+                   help='Seal Harbor: warn when the disk holding PATH runs low (repeatable; e.g. / and the data dir)')
+    p.add_argument('--no-ledger', dest='ledger', action='store_false',
+                   help='skip Seal Ledger, the supply audit (needs the node\'s unrestricted RPC: get_coinbase_tx_sum)')
     p.add_argument('--status-file', help='also write the public status feed (OK/CAUTION/HOLD JSON) to this file')
     p.add_argument('--status-name', default='seed', help='this seed\'s name in the status feed (default seed)')
     p.add_argument('--hold-hours', type=float, default=2,
