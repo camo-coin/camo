@@ -515,6 +515,8 @@ Work moves to Claude Code from here; that session stops editing this repo.
   **Dec 1: roadmap after launch decided** (Anthony: "123456"; ROADMAP.md): Ghillie private by default (Tor, fresh
   subaddress per receive), FCMP++ fast-follow, bug bounty from the marketing wallet (terms await Anthony's OK), one-click
   node + node map, spy-node watch in Seal Watch, private shop checkout. Home timeline updated.
+  **Dec 1: bug bounty terms APPROVED** (Anthony "k"): SECURITY.md, from launch; up to 5,000 / 2,000 / 500 CAMO from the
+  marketing wallet, 2027 budget 15,000 CAMO; stagenet/regtest testing only; Monero-shared bugs also go to Monero.
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts

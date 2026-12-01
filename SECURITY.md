@@ -6,8 +6,35 @@ achievable: be as hard to attack as the best privacy coins, and close the gaps t
 ## Reporting a vulnerability
 
 Do not open a public issue. Email **camocoin@proton.me** with steps to reproduce. You will get a reply within 72 hours.
-Fixes ship as a point release; the reporter is credited unless they ask not to be. A bug bounty paid from the marketing
-wallet is planned once CAMO has value.
+Fixes ship as a point release; the reporter is credited unless they ask not to be. You can also use GitHub's private
+vulnerability reporting on thedifference7717-sys/camo.
+
+## Bug bounty (from launch, Dec 15, 2026)
+
+Paid in CAMO from the public marketing wallet (its spending is visible through its published view key). Budget for
+2027: **15,000 CAMO** in total.
+
+| Level | Examples | Reward |
+| --- | --- | --- |
+| Critical | creating coins out of nothing (inflation), stealing or freezing others' funds, breaking transaction privacy, getting around the block-1 allocation rule, a remote code execution in `camod` or the wallets | up to **5,000 CAMO** |
+| High | crashing or splitting nodes across the network, a wallet leaking keys or seed words, forging a signed release | up to **2,000 CAMO** |
+| Medium | security holes in Ghillie, camocoin.org, the release or signing process, the Seals' status feed | up to **500 CAMO** |
+| Low | minor issues, hardening suggestions | thanks and a place in the hall of fame below |
+
+Rules:
+- Report privately first (above) and give us time to fix it; we agree a disclosure date with you, normally within
+  90 days.
+- Test only on the stagenet or your own regtest. Never attack the mainnet, other people's coins or nodes, or anyone's
+  privacy.
+- The first reporter of a bug is paid, after the fix has shipped. The amount depends on impact and report quality;
+  duplicates and already-known issues are not paid.
+- CAMO runs Monero's code. A bug that also affects Monero is reported to Monero's security process as well (we help);
+  the CAMO reward still applies to CAMO's impact.
+- No rewards for social engineering, spam, denial of service by flooding, or issues in third-party services.
+- Rewards are paid to a CAMO address you give us. You are responsible for any taxes where you live. The project may
+  stop or change the program; reports already accepted are honored.
+
+Hall of fame: (none yet)
 
 ## Where the risk actually is
 
