@@ -8,7 +8,7 @@ brief a day.
 | # | Seal | Job | Runs as | Status |
 |---|---|---|---|---|
 | ★ | **Seal Command** (leader) | reads every report, one daily brief to Anthony | Claude, daily 08:41 New York | needs repo `camo-seals` |
-| 1 | **Seal Watch** | chain: 51% risk, reorgs, splits, double-spends, stalls; raises HOLD | `camo_health.py` on both seeds, every 2 min | LIVE (stagenet) |
+| 1 | **Seal Watch** | chain: 51% risk, reorgs, splits, double-spends, stalls; raises HOLD; from Q1 2027 also spy nodes on the P2P network | `camo_health.py` on both seeds, every 2 min | LIVE (stagenet) |
 | 2 | **Seal Code** | Monero security fixes, dependency alerts, outside PRs | Claude, Tuesdays | LIVE |
 | 3 | **Seal Scout** | fake sites, fake apps, impersonators, fake tokens | Claude, Thursdays | LIVE |
 | 4 | **Seal Ledger** | supply audit: every block's new coins vs the emission curve; block 1 | `camo_health.py` on the seeds | BUILT Nov 30, live Dec 14 |

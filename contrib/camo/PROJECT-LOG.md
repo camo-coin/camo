@@ -512,6 +512,9 @@ Work moves to Claude Code from here; that session stops editing this repo.
   **Dec 1: BitcoinTalk [ANN] POSTED** by Anthony (CAMO_Coin, Newbie, no-image BBCode via curl|pbcopy, 14:51 UTC):
   https://bitcointalk.org/index.php?topic=5601453.0 . Linked in the site footers and FAQ; added to Seal Scout's official list.
   Seal Command's first scheduled brief ran Dec 1 08:41 New York.
+  **Dec 1: roadmap after launch decided** (Anthony: "123456"; ROADMAP.md): Ghillie private by default (Tor, fresh
+  subaddress per receive), FCMP++ fast-follow, bug bounty from the marketing wallet (terms await Anthony's OK), one-click
+  node + node map, spy-node watch in Seal Watch, private shop checkout. Home timeline updated.
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts
