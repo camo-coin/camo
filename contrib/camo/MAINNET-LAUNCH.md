@@ -69,19 +69,22 @@ allows 22, 19740, 39740 and 39749. Without the console:
 - [x] USB backup 1 (Nov 17, encrypted stick): release signing key + revocation cert, `~/.ssh/camo-seed-2.pem`, Google SSH key. - [x] Second copy `CAMO-Keys-2` (Nov 17), kept in another place.
 
 ### ~Dec 1: announce
-- [ ] Post the [ANN] thread (`contrib/camo/ANNOUNCE-DRAFT.md`; owner posts). Link the stagenet page, mining guide, FAQ.
+- [x] Dec 1: [ANN] posted by Anthony: https://bitcointalk.org/index.php?topic=5601453.0 (`contrib/camo/ANNOUNCE-DRAFT.md`). Link the stagenet page, mining guide, FAQ.
 
 ### By Dec 5: code freeze
-- [ ] Mainnet seed IPs into the code and website (parameters only):
+- [x] Mainnet seed IPs into the code and website (parameters only; in the code since Nov 15, re-checked Dec 1):
   `python3 contrib/camo/tools/set_seed_nodes.py --mainnet 34.171.218.2 3.134.132.214` (`--dry-run` first).
 - [ ] Founder/marketing outputs vs Anthony's real wallets (Nov 20: amounts 489,600/54,400/96,000 at height 1, the three
   mainnet addresses and the burn output (via its public view key) verified from the header; founder/marketing need
   their view keys): on his Mac, a local `camod --regtest --offline --fixed-difficulty 1` (regtest uses the mainnet
   allocation), `generateblocks 1`, then view-only wallets (address + view key, never the seed) for founder and
   marketing restored from height 0 must show 489,600 and 54,400.
-- [ ] Final check: `src/cryptonote_core/camo_allocation.h` = the real founder/marketing addresses (not a test header);
+- [x] Dec 1: final check: `src/cryptonote_core/camo_allocation.h` = the real founder/marketing addresses (not a test header;
+  unchanged since Nov 13, verified Nov 20; sha256 15920c44...0ee3bc);
   `src/version.cpp.in` says 1.0.0; checkpoints file empty for mainnet.
-- [ ] Full test pass (unit tests, `regtest-demo.sh`, `attack_block1.py`, `allocation-spend-test.sh`, rehearsal).
+- [x] Dec 1: full test pass on main + 2 upstream fixes: unit 1276 + 7 known; regtest-demo; attack_block1 4/4; health ALL PASS;
+  double-spend 6/6; proofs 8/8; rig agent; seal tools; **stagenet rehearsal PASS** (62 s blocks, spend OK, 86 blocks).
+  (`allocation-spend-test.sh` needs a test-key build: not applicable to the release build.) Re-run if anything changes.
   Early run Nov 18-20 on main: unit tests (only the 7 known failures), regtest demo, attack_block1 4/4, health 12+rules,
   rehearsal PASS. Re-run all at the freeze commit.
 - [ ] Tag `v1.0.0` (owner, signed) and run the gitian workflow (`contrib/gitian/CAMO-RELEASE.md`). A second builder
