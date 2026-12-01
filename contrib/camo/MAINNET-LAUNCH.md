@@ -74,7 +74,10 @@ allows 22, 19740, 39740 and 39749. Without the console:
 ### By Dec 5: code freeze
 - [x] Mainnet seed IPs into the code and website (parameters only; in the code since Nov 15, re-checked Dec 1):
   `python3 contrib/camo/tools/set_seed_nodes.py --mainnet 34.171.218.2 3.134.132.214` (`--dry-run` first).
-- [ ] Founder/marketing outputs vs Anthony's real wallets (Nov 20: amounts 489,600/54,400/96,000 at height 1, the three
+- [x] Dec 1 DONE (offline, seeds restored once with Wi-Fi off into a temp folder, then deleted): founder seed restores
+  CdffG2... and receives 489,600 at height 1; marketing seed restores Cfbe7E... and receives 54,400 at height 1 (local
+  regtest, Mac camod 845a54633 whose camo_allocation.h is identical to main). Both view keys written on paper for launch.
+  Founder/marketing outputs vs Anthony's real wallets (Nov 20: amounts 489,600/54,400/96,000 at height 1, the three
   mainnet addresses and the burn output (via its public view key) verified from the header; founder/marketing need
   their view keys): on his Mac, a local `camod --regtest --offline --fixed-difficulty 1` (regtest uses the mainnet
   allocation), `generateblocks 1`, then view-only wallets (address + view key, never the seed) for founder and
