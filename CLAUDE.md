@@ -52,7 +52,8 @@ Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md
 ## Open items (Nov 24)
 - Swaps: eigenwallet 5.0.5 + electrum-client hang patch merged Nov 27 (55/55 docker tests; 2nd stagenet swap PASSED Nov 27 with fixed price + Seal gate). 42/42 docker tests + first stagenet swap PASSED Nov 18 (camo-taker, iMac build); fixed CAMO price option added
   Nov 21 (camo-swap PR #6, try it live on stagenet); before a real maker: outside review, lawyer.
-- BitcoinTalk [ANN] ~Dec 1; marketing posts await Anthony's approval (campaign doc in PROJECT-LOG.md).
+- BitcoinTalk [ANN] POSTED Dec 1: https://bitcointalk.org/index.php?topic=5601453.0 (reply to questions there; marketing
+  posts await Anthony's approval, campaign doc in PROJECT-LOG.md).
 - Signed release: rehearsed Nov 19 (iMac = GitHub on all 9 files; practice signing OK); real one at code freeze Dec 5.
   Explorer: prebuilt + deploy ready (PR #94), needs AWS console (ports 80/443) or another host.
 - AWS seed account: console login lost (root sign-in with the inbox that got the AWS welcome mail says "does not
@@ -64,4 +65,5 @@ Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md
   Nov 24; re-install with `--mainnet --status seedN` Dec 14 and drill again. camo-swap maker pauses on HOLD
   (`seal_watch_urls`). Exchange guide: contrib/camo/EXCHANGE-GUIDE.md. Seal Code (Tue) and Seal Scout (Thu) weekly; daily Dec 10-22.
   Nov 30: roster of 11 Seals locked (SEALS.md); Ledger + Harbor + Vault built (Harbor/Vault live via camo-status
-  Actions, branch `seals`); Seal Command needs Anthony to create private repo `camo-seals`.
+  Actions, branch `seals`); Seal Command LIVE (daily brief 08:41 New York, private repo `camo-seals` attached to the
+  Command/Code/Scout scheduled tasks). Compliance pack: contrib/camo/COMPLIANCE.md.

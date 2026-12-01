@@ -509,6 +509,9 @@ Work moves to Claude Code from here; that session stops editing this repo.
   New test tools/test_proofs.sh: ALL PASS (8 checks on regtest; view-only wallet only makes an unsigned txset).
   FAQ: "Will exchanges list CAMO?". SWAPS-PLAN: one-tap CAMO <-> USDC via BTC (buy direction buildable on camo-swap;
   sell direction needs a reverse maker or another design + review; BTC <-> USDC non-custodial, THORChain-style).
+  **Dec 1: BitcoinTalk [ANN] POSTED** by Anthony (CAMO_Coin, Newbie, no-image BBCode via curl|pbcopy, 14:51 UTC):
+  https://bitcointalk.org/index.php?topic=5601453.0 . Linked in the site footers and FAQ; added to Seal Scout's official list.
+  Seal Command's first scheduled brief ran Dec 1 08:41 New York.
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts
