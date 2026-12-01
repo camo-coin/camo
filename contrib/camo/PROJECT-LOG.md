@@ -517,6 +517,11 @@ Work moves to Claude Code from here; that session stops editing this repo.
   node + node map, spy-node watch in Seal Watch, private shop checkout. Home timeline updated.
   **Dec 1: bug bounty terms APPROVED** (Anthony "k"): SECURITY.md, from launch; up to 5,000 / 2,000 / 500 CAMO from the
   marketing wallet, 2027 budget 15,000 CAMO; stagenet/regtest testing only; Monero-shared bugs also go to Monero.
+  **Dec 1: code-freeze checks.** check_upstream: release-v0.18 still v0.18.5.4; cherry-picked -x dba90f0a1 (epee TLS
+  write-queue data race) and d1671f3d5 (wipeable_string rejects NUL in hex). Tests on that build: unit 1276 + 7 known;
+  regtest-demo; test_proofs 8/8; test_camo_health ALL PASS; double-spend 6/6; attack_block1 4/4; rig agent; seal tools;
+  stagenet-rehearsal PASS (first 20 blocks avg 36 s, last 20 avg 62 s; spend 5 CAMO received; 3 nodes agree at 86).
+  Seeds (Nov 15), allocation header (sha256 15920c44...), version 1.0.0, empty checkpoints: confirmed.
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts
