@@ -64,7 +64,7 @@ Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md
   Seal Watch on both stagenet seeds (phone alarm) with double-spend + block-burst checks and the public status feed
   (OK/CAUTION/HOLD -> repo `camo-status`, camocoin.org/status.html; deploy keys seal-watch-seed1/2); HOLD drill passed
   Nov 24; re-install with `--mainnet --status seedN` Dec 14 and drill again. camo-swap maker pauses on HOLD
-  (`seal_watch_urls`). Exchange guide: contrib/camo/EXCHANGE-GUIDE.md. Seal Code (Tue) and Seal Scout (Thu) weekly; daily Dec 10-22.
+  (`seal_watch_urls`). Exchange guide: contrib/camo/EXCHANGE-GUIDE.md. Seal Code and Seal Scout weekly; daily Dec 10-22.
   Nov 30: roster of 11 Seals locked (SEALS.md); Ledger + Harbor + Vault built (Harbor/Vault live via camo-status
-  Actions, branch `seals`); Seal Command LIVE (daily brief 08:41 New York, private repo `camo-seals` attached to the
-  Command/Code/Scout scheduled tasks). Compliance pack: contrib/camo/COMPLIANCE.md.
+  Actions, branch `seals`); Seal Command LIVE (daily brief, private repo `camo-seals` attached to the
+  Command/Code/Scout scheduled tasks; full roster/prompts now private in camo-seals ops/, Dec 2). Compliance pack: contrib/camo/COMPLIANCE.md.

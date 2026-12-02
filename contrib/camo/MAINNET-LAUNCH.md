@@ -146,7 +146,7 @@ identify users (watching the network is fine, tracking people is not).
 | **Seal Harbor** (Nov 30) | camocoin.org DNS/hijack, HTTPS certificate, pages, seeds reachable; seed disk space | hourly / 2 min | GitHub Actions in `camo-status` + `camo_health.py --disk`; free |
 | **Seal Vault** (Nov 30) | release key on the site, download links, signed release files match | daily | GitHub Actions in `camo-status`; free |
 
-Full roster (11 Seals: Command + 10; Forge, Market, Echo, Quantum after launch) and prompts: `contrib/camo/SEALS.md`.
+Full roster, schedules and prompts: private (camo-seals `ops/`); public summary `contrib/camo/SEALS.md`.
 
 - [x] Nov 20: Seal Watch mainnet checks in `camo_health.py`: hashrate surge/drop (difficulty x3 within 120 blocks;
       miner share itself can't be seen on CAMO, rewards go to one-time addresses) and future-dated blocks; reorgs,
@@ -166,8 +166,8 @@ Full roster (11 Seals: Command + 10; Forge, Market, Echo, Quantum after launch) 
       secret protection, push protection (AI Scan left off: paid credits).
 - [ ] Private repos (`camo-explorer`, `camo-pool`, `camo-swap`): Dependabot alerts (secret scanning is paid on private).
 - [x] Nov 22 (Anthony: "start seal code and scout"): weekly scheduled tasks, fresh session each, push notification:
-      Seal Code Tuesdays 18:51 New York (first Nov 24), Seal Scout Thursdays 18:50 (first Nov 26). Prompts as in
-      `contrib/camo/SEALS.md`. They run without connector tools, so GitHub alerts/PR checks may be partial (they say so).
+      Seal Code and Seal Scout weekly (exact schedules private). Prompts in
+      camo-seals `ops/SEALS-FULL.md`. They run without connector tools, so GitHub alerts/PR checks may be partial (they say so).
 - [ ] Dec 10-22: switch both to daily (Anthony's OK), back to weekly after.
 
 ## If something goes wrong: the panic page
