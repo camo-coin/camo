@@ -526,6 +526,10 @@ Work moves to Claude Code from here; that session stops editing this repo.
   wallets deleted): founder seed -> CdffG2..., 489,600 at height 1; marketing seed -> Cfbe7E..., 54,400 at height 1.
   View keys written on paper (to publish at launch, as the [ANN] says). Note: with --password "" the CLI needs
   `set ask-password 0` before refresh, or key-image computation fails.
+  **Dec 2: Telegram set up** (Anthony): public channel t.me/CAMO_Coin ("CAMO", keyhole logo, pinned welcome post) with
+  linked discussion group "CAMO Community" (logo, description, owner posts anonymously, pinned safety message without
+  link preview, members: text/photos/stickers only, no links/files/adding/pinning, slow mode 10 s, Rose bot admin with
+  math captcha, unsolved after 5 min = kicked). Linked from website footers, FAQ official accounts, Seal Scout prompt.
   **Nov 4 run 3 (with the 22 upstream fixes): PASS.** Block 1 allocation on a non-mining node; 3 nodes in sync at 20/35/86;
   node 2 caught up in ~1 s; block times first 20 avg 28 s, last 20 avg 65 s; miner saw 1,239.63 CAMO; 5 CAMO arrived.
   Same day, with the fix: `regtest-demo.sh` passed without the mismatch flag (Bob 12.345 CAMO, ring 16, amounts

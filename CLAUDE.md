@@ -53,7 +53,7 @@ Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md
 ## Open items (Nov 24)
 - Swaps: eigenwallet 5.0.5 + electrum-client hang patch merged Nov 27 (55/55 docker tests; 2nd stagenet swap PASSED Nov 27 with fixed price + Seal gate). 42/42 docker tests + first stagenet swap PASSED Nov 18 (camo-taker, iMac build); fixed CAMO price option added
   Nov 21 (camo-swap PR #6, try it live on stagenet); before a real maker: outside review, lawyer.
-- BitcoinTalk [ANN] POSTED Dec 1: https://bitcointalk.org/index.php?topic=5601453.0 (reply to questions there; marketing
+- BitcoinTalk [ANN] POSTED Dec 1: https://bitcointalk.org/index.php?topic=5601453.0; Telegram channel t.me/CAMO_Coin + linked group "CAMO Community" (Dec 2: anonymous admin, pinned safety msg, Rose captcha, links off) (reply to questions there; marketing
   posts await Anthony's approval, campaign doc in PROJECT-LOG.md).
 - Signed release: rehearsed Nov 19 (iMac = GitHub on all 9 files; practice signing OK); real one at code freeze Dec 5.
   Explorer: prebuilt + deploy ready (PR #94), needs AWS console (ports 80/443) or another host.
