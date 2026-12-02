@@ -1775,7 +1775,10 @@ namespace cryptonote
   static double probability1(unsigned int blocks, unsigned int expected)
   {
     // https://www.umass.edu/wsp/resources/poisson/#computing
-    return pow(expected, blocks) / (factorial(blocks) * exp(expected));
+    // CAMO: computed in log space. With 60 s blocks the expected counts (up to 90) make pow() and factorial()
+    // overflow to inf/inf = NaN for the "more blocks than expected" tail, which some builds then reported as an
+    // unlikely block rate (a false "There were 93 blocks in the last 90 minutes" warning).
+    return exp(blocks * log((double)expected) - lgamma(blocks + 1.0) - expected);
   }
   //-----------------------------------------------------------------------------------------------
   static double probability(unsigned int blocks, unsigned int expected)

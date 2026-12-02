@@ -526,6 +526,11 @@ Work moves to Claude Code from here; that session stops editing this repo.
   wallets deleted): founder seed -> CdffG2..., 489,600 at height 1; marketing seed -> Cfbe7E..., 54,400 at height 1.
   View keys written on paper (to publish at launch, as the [ANN] says). Note: with --password "" the CLI needs
   `set ask-password 0` before refresh, or key-image computation fails.
+  **Dec 2: false block-rate warning fixed** (Anthony saw yellow "There were 93 blocks in the last 90 minutes" lines
+  on his stagenet miner): core::check_block_rate's Poisson tail overflowed (60 s blocks -> expected up to 90, summed to
+  270: pow/factorial inf/inf = NaN), and his build treated NaN as unlikely. probability1 now uses log space (lgamma);
+  93/90 -> p 0.39 (no warning), 130/90 or 40/90 still warn. Diagnostic log only, not consensus. His miner binary
+  still says "Monero network" in that line = an older build; the Dec 5 v1.0.0 build has both fixes.
   **Dec 2: Telegram set up** (Anthony): public channel t.me/CAMO_Coin ("CAMO", keyhole logo, pinned welcome post) with
   linked discussion group "CAMO Community" (logo, description, owner posts anonymously, pinned safety message without
   link preview, members: text/photos/stickers only, no links/files/adding/pinning, slow mode 10 s, Rose bot admin with
