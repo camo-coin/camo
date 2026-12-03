@@ -56,8 +56,9 @@ the hidden-inflation risk. That is the reason to plan early, not a reason to pan
 A real quantum break would probably show up somewhere public before it reached CAMO. Watch for these:
 - **Bitcoin canary coins:** the early pay-to-public-key coins from 2009–2011 (about 1.7 million BTC, public keys on
   the chain, mostly dormant). Many of them moving at once would be a strong warning sign. A single one moving is
-  probably just its owner. Seal Watch or a "Seal Quantum" reads this from a public block explorer. **Not built yet:
-  after launch.**
+  probably just its owner. **Seal Quantum, LIVE since Dec 3, 2026** (`tools/seal_quantum.py`, daily in the
+  `camo-status` Actions, report `quantum.json` on branch `seals`): watches the coinbase coins of 200 blocks from 2009-10;
+  one moving = WARN, several moving at once = CRIT (go to ACT below). Seal Command reads it.
 - **Research milestones:** a public demonstration of breaking elliptic-curve keys of growing size, or a credible
   announcement of thousands of error-corrected logical qubits. Seal Scout checks monthly (LIVE since Dec 3, 2026).
 - **Monero's own warnings:** posts from the Monero Research Lab or a Monero security advisory about post-quantum
@@ -68,6 +69,40 @@ Levels:
 - **PREPARE:** a credible milestone, or a Monero post-quantum release. Plan the upgrade, test it on stagenet, update
   Ghillie, and brief exchanges.
 - **ACT:** canary coins moving in bulk, or a public break. Follow the playbook below.
+
+
+## Quantum-safe infrastructure (things we CAN build ourselves; Dec 3, 2026)
+These use only standard, audited, NIST-approved tools and never touch CAMO's consensus cryptography.
+1. **Quantum-safe release signature.** Each release's `SHA256SUMS` gets a second signature with **SLH-DSA**
+   (NIST FIPS 205, hash-based: secure against quantum computers because it relies only on hash functions), next to the
+   GPG signature. Tool: `contrib/camo/tools/pq_release.sh` (keygen / sign / verify / fingerprint; OpenSSL 3.5+, on
+   the Mac `OPENSSL=$(brew --prefix openssl@3)/bin/openssl`). The key is made once on Anthony's iMac, passphrase
+   protected, backed up on both encrypted USB sticks with the GPG key; the public key and its fingerprint go on
+   camocoin.org/verify.html and in the repo. Releases then ship `SHA256SUMS`, `SHA256SUMS.asc` (GPG) and
+   `SHA256SUMS.slhdsa`. Seal Vault and Ghillie check it later. First use: the v1.0.0 signing (Dec 5).
+2. **Quantum-safe server logins (SSH).** OpenSSH 9.0+ already uses a hybrid post-quantum key exchange
+   (sntrup761x25519) by default, and 10.0+ uses ML-KEM (mlkem768x25519). Check from the Mac:
+   `ssh -v <seed> exit 2>&1 | grep "kex: algorithm"` (want `sntrup761x25519` or `mlkem768x25519`). Once both seeds
+   and the Mac show it, pin it on each seed (keep the current session open while testing a new one):
+   `/etc/ssh/sshd_config.d/camo-pq.conf` with
+   `KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,sntrup761x25519-sha512`, then
+   `sudo sshd -t && sudo systemctl reload ssh`. This protects server access against "record now, decrypt later".
+3. **Quantum canary:** Seal Quantum (above).
+4. **Wallet habits:** Ghillie gives a fresh subaddress for each payment request by default, so the main address is
+   never published (a published address is what a future quantum attacker could study first).
+5. **Quantum HOLD drill** (below), on stagenet, before launch and once a year.
+
+## Quantum HOLD drill (stagenet; rehearses the ACT playbook)
+Takes ~30 min, Anthony + Claude, no real users affected.
+1. Pretend Seal Quantum went CRIT (Claude shows a sample CRIT report; nothing real is changed).
+2. Raise HOLD on one stagenet seed with the drill file (as in the Nov 24 HOLD drill); check
+   camocoin.org/status.html shows HOLD and the camo-swap maker pauses.
+3. Draft (don't post) the three warnings: website banner, X, BitcoinTalk/Telegram: "Possible quantum attack on
+   elliptic-curve keys reported. CAMO network on HOLD. Don't move large amounts; never type your seed into any site
+   or 'migration service'; wait for the official upgrade."
+4. Draft the exchange/pool notice (pause deposits and withdrawals).
+5. Walk through "ship the prepared upgrade": where the FCMP++ lab and Monero's migration release would come in.
+6. Clear HOLD (`sudo touch /run/camo-status/clear-hold`), check OK returns. Log the drill in PROJECT-LOG.md.
 
 ## Playbook if a quantum break looks real (ACT)
 Same order as the panic page in `MAINNET-LAUNCH.md`. Anthony decides each step.

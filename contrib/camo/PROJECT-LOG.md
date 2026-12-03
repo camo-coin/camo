@@ -526,6 +526,11 @@ Work moves to Claude Code from here; that session stops editing this repo.
   wallets deleted): founder seed -> CdffG2..., 489,600 at height 1; marketing seed -> Cfbe7E..., 54,400 at height 1.
   View keys written on paper (to publish at launch, as the [ANN] says). Note: with --password "" the CLI needs
   `set ask-password 0` before refresh, or key-image computation fails.
+  **Dec 3: quantum-safe infrastructure** (Anthony "Yes to all"): Seal Quantum canary (seal_quantum.py, 10 offline
+  tests, daily in camo-status Actions -> quantum.json); pq_release.sh (SLH-DSA FIPS 205 second release signature;
+  untested here: this sandbox has OpenSSL 3.0 and building/installing 3.5 was blocked, first real run on the iMac at the
+  Dec 5 signing); QUANTUM-PLAN sections "Quantum-safe infrastructure" (release sig, PQ SSH, canary, wallet habit) and
+  "Quantum HOLD drill"; MAINNET-LAUNCH steps for the PQ key and signature.
   **Dec 3: quantum update** (Anthony "k"): QUANTUM-PLAN.md dated update (level WATCH; lattice-scheme scare not about
   wallet keys; lower qubit estimates; Monero FCMP++/Carrot still in audits); Seal Scout now also does a monthly quantum
   research check (first run of each month); FAQ "Is CAMO safe from quantum computers?".
