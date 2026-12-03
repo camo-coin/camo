@@ -14,6 +14,22 @@ whenever Monero publishes post-quantum news.
 - We prepare the parts that don't touch cryptography: early warning, a ready playbook, honest wording and clear
   advice for users.
 
+## Update Dec 3, 2026 (level stays WATCH)
+- No quantum computer has broken any elliptic-curve key used by Bitcoin, Monero or CAMO.
+- Late Nov / early Dec scare: Anthropic research found a weakness in a *lattice-based* post-quantum scheme, i.e. the
+  new cryptography meant to replace elliptic curves, not today's wallet keys. It supports our rule: brand-new
+  "quantum-resistant" cryptography can fail on its own, so we only adopt what Monero has reviewed, audited and activated.
+- An NSA post-quantum advisory was widely misread as a Bitcoin warning (Adam Back: not a new threat).
+- Estimates are falling (the trend that matters): Google researchers (Mar 2026) estimated < 500,000 physical qubits
+  could break 256-bit elliptic-curve keys in minutes; a Caltech/Oratomic paper, ~26,000 neutral-atom qubits over
+  ~10 days. No such machine exists yet.
+- Bitcoin has started acting (Fireblocks post-quantum BTC format, Dec 1).
+- Monero: FCMP++ with Carrot still in testing/audits (draft activation ~spring 2027). Carrot's symmetric derivations
+  help privacy against a quantum attacker; the post-quantum "turnstile" for moving coins to quantum-safe keys is still
+  research. Our path above is unchanged.
+- Changes made today: the quantum research watch starts now instead of after launch (Seal Scout, monthly), and the
+  website FAQ answers "Is CAMO quantum-safe?" honestly.
+
 ## What a quantum computer could do to a Monero-style coin
 | Threat | What it means | How bad |
 |---|---|---|
@@ -43,7 +59,7 @@ A real quantum break would probably show up somewhere public before it reached C
   probably just its owner. Seal Watch or a "Seal Quantum" reads this from a public block explorer. **Not built yet:
   after launch.**
 - **Research milestones:** a public demonstration of breaking elliptic-curve keys of growing size, or a credible
-  announcement of thousands of error-corrected logical qubits. Seal Scout can check monthly.
+  announcement of thousands of error-corrected logical qubits. Seal Scout checks monthly (LIVE since Dec 3, 2026).
 - **Monero's own warnings:** posts from the Monero Research Lab or a Monero security advisory about post-quantum
   issues. Seal Code already reads Monero's changes weekly.
 
