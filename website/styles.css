@@ -9,7 +9,7 @@
 :root{
   --bg:#0B0F0C; --bg-deep:#080B09; --panel:#121A15; --line:#24332A; --line-2:#2E4034; --line-3:#1C2820;
   --text:#E7E9E2; --text-2:#B9C2B1; --text-3:#9AA593; --link:#C9D6B8;
-  --olive:#8FA37A; --olive-dim:#4A5E4E; --amber:#E0A63A;
+  --olive:#8FA37A; --olive-dim:#4A5E4E; --amber:#F58A1F; /* blaze orange, CAMO's accent (Dec 3, 2026; was amber #E0A63A) */
   --display:"Chakra Petch",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; --body:"Inter",system-ui,sans-serif;
   color-scheme:dark;
 }
@@ -48,7 +48,7 @@ p{margin:0}
 /* buttons */
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.1em;text-decoration:none;border:1px solid var(--olive)}
 .btn-sm{min-height:44px;padding:0 18px;font-size:14px}
-.btn-solid{background:var(--olive);color:var(--bg)}.btn-solid:hover{background:#A3B78E;color:var(--bg)}
+.btn-solid{background:var(--amber);color:var(--bg)}.btn-solid:hover{background:#FFA347;color:var(--bg)}
 .btn-ghost{border-color:var(--olive-dim);color:var(--text);font-weight:600}.btn-ghost:hover{border-color:var(--olive)}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -64,7 +64,7 @@ p{margin:0}
 .hero-copy{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .hero h1{display:flex;flex-direction:column;font-size:clamp(44px,7vw,92px);line-height:.92;letter-spacing:.01em;text-transform:uppercase}
 .h1-line{white-space:nowrap}
-.h1-outline{color:transparent;-webkit-text-stroke:2px var(--olive);text-shadow:0 0 28px rgba(143,163,122,.25)}
+.h1-outline{color:transparent;-webkit-text-stroke:2px var(--amber);text-shadow:0 0 28px rgba(245,138,31,.25)}
 .lede{max-width:560px;font-size:19px;line-height:1.55;color:var(--text-2)}
 .panel{position:relative;border:1px solid var(--line-2);background:rgba(18,26,21,.9)}
 .hero-panel{flex:1 1 360px;min-width:0;padding:26px;display:flex;flex-direction:column;gap:18px}
@@ -134,7 +134,7 @@ p{margin:0}
 .timeline li:last-child{border-bottom:0}
 .timeline .when{flex:0 0 160px;font-family:var(--mono);font-size:14px;color:var(--olive)}
 .timeline li>span:last-child{flex:1 1 320px}
-.timeline .hot{background:rgba(224,166,58,.06);font-weight:500}
+.timeline .hot{background:rgba(245,138,31,.06);font-weight:500}
 .timeline .hot .when{color:var(--amber);font-weight:600}
 
 /* footer */
@@ -197,11 +197,11 @@ body.entering .intro-top,body.entering .intro-bottom,body.entering .intro-vignet
 .doc-sec strong{color:var(--text)}
 .step{font-family:var(--mono);font-size:14px;color:var(--amber);letter-spacing:.1em;border:1px solid var(--line-2);padding:2px 8px;flex:none}
 code{font-family:var(--mono);font-size:.9em;color:var(--link);background:rgba(18,26,21,.9);border:1px solid var(--line);padding:1px 6px}
-pre{margin:0;padding:16px 18px;background:#080B09;border:1px solid var(--line-2);border-left:3px solid var(--olive);overflow-x:auto;line-height:1.6}
+pre{margin:0;padding:16px 18px;background:#080B09;border:1px solid var(--line-2);border-left:3px solid var(--amber);overflow-x:auto;line-height:1.6}
 pre code{background:none;border:0;padding:0;font-size:13px;color:var(--text);white-space:pre}
 .ph{color:var(--amber);font-family:var(--mono);font-size:.92em}
 .note{font-size:14px!important;color:var(--text-3)!important}
-.callout{border:1px solid var(--line-2);border-left:3px solid var(--amber);background:rgba(224,166,58,.05);padding:16px 20px}
+.callout{border:1px solid var(--line-2);border-left:3px solid var(--amber);background:rgba(245,138,31,.05);padding:16px 20px}
 .callout ul,.ticks{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .callout li,.ticks li{position:relative;padding-left:22px;font-size:16px;line-height:1.6;color:var(--text-2)}
 .callout li::before,.ticks li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:2px solid var(--olive)}

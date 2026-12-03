@@ -13,11 +13,13 @@
 
   var BG = [11, 15, 12];
   var PAL = [[46, 71, 44], [62, 91, 58], [86, 116, 76], [111, 138, 94]]; // logo greens, dark -> light
-  var AMBER = [224, 166, 58];
+  var AMBER = [245, 138, 31]; // blaze orange
   function mix(a, b, k) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(',') + ')'; }
   var DIM = PAL.map(function (c) { return mix(c, BG, 0.42); });
   var BRIGHT = PAL.map(function (c) { return mix(c, [255, 255, 255], 0.06); });
   var GLOW = [mix(AMBER, BG, 0.25), mix(AMBER, BG, 0.05)];
+  var THREAD = [mix(AMBER, BG, 0.6), mix(AMBER, BG, 0.2)]; // rare blaze-orange pixels woven into the camo (dim, in scope)
+  function thread(x, y) { return hash(x + 0.37, y + 0.71) > 0.988; }
 
   function hash(x, y) { var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
   function noise(x, y) {
@@ -84,7 +86,7 @@
     for (y = 0; y < rows; y++) for (x = 0; x < cols; x++) {
       i = y * cols + x; lv = levels[i];
       if (mask[i]) lv = lv < 3 ? lv + 1 : 3; // the word sits one shade lighter: there, if you look for it
-      ctx.fillStyle = DIM[lv];
+      ctx.fillStyle = !mask[i] && thread(x, y) ? THREAD[0] : DIM[lv];
       ctx.fillRect(x * C, y * C, C, C);
     }
     var R = scope.r, sx = scope.x, sy = scope.y, seen = 0;
@@ -98,7 +100,7 @@
         ctx.fillStyle = GLOW[levels[i] & 1];
         var dx = (x + 0.5) * C - sx, dy = (y + 0.5) * C - sy;
         if (dx * dx + dy * dy < R * R) seen++;
-      } else ctx.fillStyle = BRIGHT[levels[i]];
+      } else ctx.fillStyle = thread(x, y) ? THREAD[1] : BRIGHT[levels[i]];
       ctx.fillRect(x * C, y * C, C, C);
     }
     ctx.fillStyle = 'rgba(8,11,9,0.22)';
@@ -114,7 +116,7 @@
     if (entering) return;
 
     // reticle
-    var ink = locked ? 'rgba(224,166,58,0.95)' : 'rgba(201,214,184,0.8)';
+    var ink = locked ? 'rgba(245,138,31,0.95)' : 'rgba(201,214,184,0.8)';
     ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(sx, sy, R + 6, -0.35, 0.35); ctx.stroke();
