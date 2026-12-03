@@ -92,10 +92,17 @@ allows 22, 19740, 39740 and 39749. Without the console:
   rehearsal PASS. Re-run all at the freeze commit.
 - [ ] Tag `v1.0.0` (owner, signed) and run the gitian workflow (`contrib/gitian/CAMO-RELEASE.md`). A second builder
   compares hashes.
+- [ ] Dec 2-3 changes since the Dec 1 test pass: the block-rate warning fix (`cryptonote_core.cpp`, log only) and
+  docs/website. Re-run unit tests + regtest-demo + health at the freeze commit (Claude, before the tag).
+- [ ] Quantum-safe release key (once, on the iMac, QUANTUM-PLAN.md "Quantum-safe infrastructure"):
+  `OPENSSL=$(brew --prefix openssl@3)/bin/openssl bash contrib/camo/tools/pq_release.sh keygen ~/camo-pq`; back up
+  `camo-release-pq.key` on both USB sticks; publish `camo-release-pq.pub` + fingerprint (repo + verify.html).
 
 ### Dec 7: signed release
 - [ ] GitHub release `v1.0.0`: Linux/Windows/macOS packages, `SHA256SUMS`, `SHA256SUMS.asc` (signed with
   `5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857`). Website download page links them.
+  Plus `SHA256SUMS.slhdsa`, the quantum-safe SLH-DSA signature: `pq_release.sh sign ~/camo-pq/camo-release-pq.key
+  SHA256SUMS`, checked with `pq_release.sh verify`.
 - [ ] Ghillie desktop 0.9 builds against v1.0.0 (bundled `camod`), uploaded next to it.
 
 ### Dec 14: seeds to mainnet (about 1 hour, one step at a time)
