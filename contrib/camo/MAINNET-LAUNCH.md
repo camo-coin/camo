@@ -92,8 +92,14 @@ allows 22, 19740, 39740 and 39749. Without the console:
   rehearsal PASS. Re-run all at the freeze commit.
 - [ ] Tag `v1.0.0` (owner, signed) and run the gitian workflow (`contrib/gitian/CAMO-RELEASE.md`). A second builder
   compares hashes.
-- [ ] Dec 2-3 changes since the Dec 1 test pass: the block-rate warning fix (`cryptonote_core.cpp`, log only) and
-  docs/website. Re-run unit tests + regtest-demo + health at the freeze commit (Claude, before the tag).
+- [x] Dec 4: re-test after the block-rate fix AND Monero v0.18.5.5 (released Dec 3): 12 of its fixes cherry-picked
+  with -x (p2p handshake/pingback/peerlist hardening, DNS seed discovery removed, truncated varints rejected,
+  INT64_MIN in portable archive, HTTP header scan, ZMQ exposure warning, alt-chain timestamp validation aligned,
+  wallet2 omitted key images, supercop update); 3 were already in CAMO; release-version bump skipped (CAMO stays
+  1.0.0). Results: unit 1284 passed + the 7 known (6 DNS, portability_wallet); regtest-demo; attack_block1 4/4;
+  health ALL PASS; double-spend 6/6; proofs 8/8; rig agent; seal tools (rules, harbor, vault, quantum); 3-node regtest
+  network sync + relay. node_server.race_condition aborted once while other local nodes were running (port clash);
+  passed 3/3 alone and 8/8 in its suite, and in the clean full run.
 - [ ] Quantum-safe release key (once, on the iMac, QUANTUM-PLAN.md "Quantum-safe infrastructure"):
   `OPENSSL=$(brew --prefix openssl@3)/bin/openssl bash contrib/camo/tools/pq_release.sh keygen ~/camo-pq`; back up
   `camo-release-pq.key` on both USB sticks; publish `camo-release-pq.pub` + fingerprint (repo + verify.html).
