@@ -526,6 +526,9 @@ Work moves to Claude Code from here; that session stops editing this repo.
   wallets deleted): founder seed -> CdffG2..., 489,600 at height 1; marketing seed -> Cfbe7E..., 54,400 at height 1.
   View keys written on paper (to publish at launch, as the [ANN] says). Note: with --password "" the CLI needs
   `set ask-password 0` before refresh, or key-image computation fails.
+  **Dec 3-4: blaze orange** (Anthony: "add that throughout everything", "Perfect let's go"): accent #F58A1F (hunter's
+  blaze orange; near, not equal to, Bitcoin's #F7931A) replaces amber on the website (buttons, headings, highlights,
+  intro scope + rare orange camo threads); green camo base and green logo unchanged. Card mockup in camo-seals.
   **Dec 3: quantum-safe infrastructure** (Anthony "Yes to all"): Seal Quantum canary (seal_quantum.py, 10 offline
   tests, daily in camo-status Actions -> quantum.json); pq_release.sh (SLH-DSA FIPS 205 second release signature;
   untested here: this sandbox has OpenSSL 3.0 and building/installing 3.5 was blocked, first real run on the iMac at the
