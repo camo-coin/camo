@@ -15,6 +15,8 @@ roadmap after launch: `contrib/camo/ROADMAP.md`.
 - Keep it free (no paid servers). Never commit with a personal email (camo-website / ghillie-mobile commits:
   `Anthony <camocoin@proton.me>`). Treat his name/email as private; the ntfy topic stays out of repos.
 - Never ask for seed words or private keys (public addresses only).
+- Long sessions cost more: at a natural break (or when context gets large) write a handoff note to camo-seals
+  `ops/HANDOFF.md`, start a fresh session with it, give Anthony the link, and stop working in the old one.
 
 ## Hard rules
 - **Never change cryptography.** Changes are parameters only. Crypto/consensus change → stop and explain the risk.
