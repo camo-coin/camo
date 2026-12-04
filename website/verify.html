@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#0B0F0C">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261204">
-<script src="seals.js?v=20261204" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261204b">
+<script src="seals.js?v=20261204b" defer></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to content</a>
@@ -74,6 +74,13 @@ gpg --verify SHA256SUMS.asc</code></pre>
       <dt>And on phones?</dt>
       <dd>Install Ghillie for iPhone or Android only from the official app stores once it is released (Q1 2027), from the publisher named on this site. Never from a link someone sends you.</dd>
     </dl>
+  </section>
+  <section class="doc-sec">
+    <h2><span class="step">05</span> Optional: check the quantum-safe signature</h2>
+    <p>From v1.0.0, every release also has <code>SHA256SUMS.slhdsa</code>: a second signature on the same fingerprint list, made with <strong>SLH-DSA</strong> (NIST FIPS 205), a hash-based signature that stays secure even against future quantum computers. CAMO's quantum-safe release key is <a href="assets/camo-release-pq.pub"><code>camo-release-pq.pub</code></a>, fingerprint <code>573180D3 C3BA4835 0115AE79 5A3C1603 D4975B46 AC4772F5 F60C359B 9CE072FF</code>. You need OpenSSL 3.5 or newer (Mac: <code>brew install openssl@3</code>). Download <code>SHA256SUMS</code> and <code>SHA256SUMS.slhdsa</code> from the release and the key from this site, then:</p>
+<pre><code>openssl pkey -pubin -in camo-release-pq.pub -outform DER | openssl dgst -sha256
+openssl pkeyutl -verify -pubin -inkey camo-release-pq.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.slhdsa</code></pre>
+    <p>The first line must print the fingerprint above (without spaces, lower case). The second must print <strong>Signature Verified Successfully</strong>. Anything else: stop and delete the download. (On a Mac, use <code>$(brew --prefix openssl@3)/bin/openssl</code> in place of <code>openssl</code>.)</p>
   </section>
 </main>
 

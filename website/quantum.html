@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#0B0F0C">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261204">
-<script src="seals.js?v=20261204" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261204b">
+<script src="seals.js?v=20261204b" defer></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to content</a>
@@ -41,7 +41,7 @@
 
   <section class="doc-sec peek-host"><span class="seal-peek" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-vault-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Vault"></span></span>
     <h2><span class="step">01</span> Quantum-safe signatures on every download</h2>
-    <p>From v1.0.0, each release's fingerprint list (<code>SHA256SUMS</code>) carries two signatures: the usual GPG signature, and a second one made with <strong>SLH-DSA</strong>, the hash-based signature standard published by NIST (FIPS 205). Hash-based signatures rely only on hash functions, the building block experts trust most against quantum computers. Even a future quantum attacker could not forge a CAMO download. Step-by-step checking instructions go on the <a href="verify.html">verify page</a> with the v1.0.0 release.</p>
+    <p>From v1.0.0, each release's fingerprint list (<code>SHA256SUMS</code>) carries two signatures: the usual GPG signature, and a second one made with <strong>SLH-DSA</strong>, the hash-based signature standard published by NIST (FIPS 205). Hash-based signatures rely only on hash functions, the building block experts trust most against quantum computers. Even a future quantum attacker could not forge a CAMO download. Quantum-safe release key: <a href="assets/camo-release-pq.pub"><code>camo-release-pq.pub</code></a>, fingerprint <code>573180D3 C3BA4835 0115AE79 5A3C1603 D4975B46 AC4772F5 F60C359B 9CE072FF</code>. How to check: <a href="verify.html">verify your download</a>, step 05.</p>
   </section>
 
   <section class="doc-sec">

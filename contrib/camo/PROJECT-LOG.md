@@ -526,6 +526,8 @@ Work moves to Claude Code from here; that session stops editing this repo.
   wallets deleted): founder seed -> CdffG2..., 489,600 at height 1; marketing seed -> Cfbe7E..., 54,400 at height 1.
   View keys written on paper (to publish at launch, as the [ANN] says). Note: with --password "" the CLI needs
   `set ask-password 0` before refresh, or key-image computation fails.
+  **Dec 4: quantum-safe release key created** on the iMac (SLH-DSA-SHA2-256s, fingerprint 573180D3 ... 9CE072FF;
+  test signature GOOD; backed up on both USB sticks; public key in contrib/camo, website, gitian-pubkeys; verify.html step 05).
   **Dec 4: code-freeze re-test + Monero v0.18.5.5 fixes** (12 cherry-picked -x, 3 already present): all tests pass
   (unit 1284 + 7 known; e2e, attack, health, double-spend, proofs, rig, seals, 3-node). Details in MAINNET-LAUNCH.md.
   **Dec 3-4: blaze orange** (Anthony: "add that throughout everything", "Perfect let's go"): accent #F58A1F (hunter's
