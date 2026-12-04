@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMO quantum readiness</title>
+<meta name="description" content="What CAMO has done about quantum computers, honestly: quantum-safe release signatures, a quantum canary, wallet habits, a tested upgrade path and an emergency playbook.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0F0C">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261203">
+<script src="seals.js?v=20261203" defer></script>
+</head>
+<body>
+<a class="skip" href="#start">Skip to content</a>
+<div class="grid-bg">
+
+<header class="topbar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="home.html">
+      <img src="assets/camo-logo.svg" alt="" width="36" height="36">
+      <span>CAMO</span>
+    </a>
+    <div class="nav-links">
+      <a href="home.html">HOME</a>
+      <a href="stagenet.html">STAGENET</a>
+      <a href="mine.html">MINING GUIDE</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <a class="btn btn-solid btn-sm" href="stagenet.html">JOIN STAGENET</a>
+  </nav>
+</header>
+
+<main class="wrap doc" id="start">
+  <p class="kicker">// QUANTUM READINESS · CALM, HONEST, PREPARED</p>
+  <h1>Prepared for the quantum future</h1>
+  <p class="lede">Nobody can break CAMO, Monero or Bitcoin with a quantum computer today. Estimates of when a large enough machine could exist keep coming down, so we prepare now. This page lists exactly what CAMO does, and what it doesn't claim.</p>
+  <p class="note"><strong>The honest line:</strong> CAMO is not "quantum-proof", and no privacy coin of its kind is yet. Like Bitcoin and Monero, its keys use elliptic-curve cryptography. We never invent our own cryptography: new, unreviewed cryptography is a bigger and nearer risk than a quantum computer. What follows is the work we can do safely, today.</p>
+
+  <section class="doc-sec peek-host"><span class="seal-peek" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-vault-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Vault"></span></span>
+    <h2><span class="step">01</span> Quantum-safe signatures on every download</h2>
+    <p>From v1.0.0, each release's fingerprint list (<code>SHA256SUMS</code>) carries two signatures: the usual GPG signature, and a second one made with <strong>SLH-DSA</strong>, the hash-based signature standard published by NIST (FIPS 205). Hash-based signatures rely only on hash functions, the building block experts trust most against quantum computers. Even a future quantum attacker could not forge a CAMO download. Step-by-step checking instructions go on the <a href="verify.html">verify page</a> with the v1.0.0 release.</p>
+  </section>
+
+  <section class="doc-sec">
+    <h2><span class="step">02</span> A quantum canary, watching every day</h2>
+    <p>Bitcoin's first blocks paid their rewards to bare public keys, and most of those coins have never moved. Anyone able to break elliptic-curve keys could take them. The Seals, CAMO's watch team, check a sample of them every day. Several moving at once would be the strongest public sign that such a computer exists, long before it could reach CAMO. Its daily report is public: <a href="https://raw.githubusercontent.com/thedifference7717-sys/camo-status/seals/quantum.json" rel="noopener">quantum canary report</a>.</p>
+  </section>
+
+  <section class="doc-sec peek-host"><span class="seal-peek l" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-scout-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Scout"></span></span>
+    <h2><span class="step">03</span> A wallet that keeps your main address private</h2>
+    <p>Ghillie gives every payer a fresh address and never shows your main one. Payers can't link your payments today, and a future quantum computer has less to study. For long-term savings: keep them at an address you have never published.</p>
+  </section>
+
+  <section class="doc-sec">
+    <h2><span class="step">04</span> An upgrade path, already tested</h2>
+    <p>Monero's next big upgrade (FCMP++ with its new address system) hides each payment among all outputs on the chain, and adds protections against a quantum attacker for people whose address isn't public, plus a planned way to move coins to quantum-safe keys later. CAMO has already run it in a private test with CAMO's own rules: old coins moved into the new system, and the supply added up to the last digit. CAMO adopts it only after Monero has audited and activated it, and once every privacy feature, including payment proofs, works.</p>
+  </section>
+
+  <section class="doc-sec">
+    <h2><span class="step">05</span> A rehearsed emergency plan</h2>
+    <p>If a quantum break ever looks real, there's a written, rehearsed playbook: the network status flag goes to HOLD so exchanges and swap services pause automatically, warnings go out on every official channel, and the prepared upgrade ships. Rule number one for everyone: <strong>never type your recovery words into any website or "migration service"</strong>. A real upgrade only ever comes as a wallet update from this site.</p>
+  </section>
+
+  <section class="doc-sec">
+    <h2><span class="step">06</span> Keeping watch on the research</h2>
+    <dl class="faq">
+      <dt>What about STARKs, Zcash or lattice-based schemes?</dt>
+      <dd>We follow them closely. STARK proofs and Zcash's upgrades rely on hash functions and are promising. New lattice-based schemes have shown weaknesses this year, which is exactly why we wait for audited, battle-tested designs instead of rushing. The Seals review quantum and post-quantum research every month.</dd>
+      <dt>Should I worry about my coins now?</dt>
+      <dd>No. No quantum computer today comes close. The steps on this page exist so that, if that ever changes, CAMO already knows what to do.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="stack-xs">
+      <div class="brand brand-sm"><img src="assets/camo-logo.svg" alt="" width="28" height="28"><span>CAMO</span></div>
+      <p class="fine">Open-source software built on Monero. Not an offer to sell anything and not investment advice. Follow the laws where you live.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="home.html">HOME</a>
+      <a href="stagenet.html">STAGENET</a>
+      <a href="faq.html">FAQ</a>
+      <a href="status.html">NETWORK STATUS</a>
+      <a href="verify.html">VERIFY DOWNLOADS</a>
+      <a href="quantum.html">QUANTUM READINESS</a>
+      <a href="assets/CAMO-White-Paper.pdf">WHITE PAPER</a>
+      <a href="https://github.com/thedifference7717-sys/camo" rel="noopener">GITHUB</a>
+      <a href="https://x.com/CAMO_Coin" rel="noopener">X · @CAMO_Coin</a>
+      <a href="https://bitcointalk.org/index.php?topic=5601453.0" rel="noopener">BitcoinTalk [ANN]</a>
+      <a href="https://t.me/CAMO_Coin" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
