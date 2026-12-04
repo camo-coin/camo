@@ -100,7 +100,8 @@ allows 22, 19740, 39740 and 39749. Without the console:
   health ALL PASS; double-spend 6/6; proofs 8/8; rig agent; seal tools (rules, harbor, vault, quantum); 3-node regtest
   network sync + relay. node_server.race_condition aborted once while other local nodes were running (port clash);
   passed 3/3 alone and 8/8 in its suite, and in the clean full run.
-- [ ] Quantum-safe release key (once, on the iMac, QUANTUM-PLAN.md "Quantum-safe infrastructure"):
+- [x] Dec 4: quantum-safe key made on the iMac (OpenSSL 3.5.10), test sign/verify GOOD (29,792-byte signature), on both USB
+  sticks (stick 1 checksum re-verified), public key published, fingerprint `573180D3 C3BA4835 0115AE79 5A3C1603 D4975B46 AC4772F5 F60C359B 9CE072FF`. Was: Quantum-safe release key (once, on the iMac, QUANTUM-PLAN.md "Quantum-safe infrastructure"):
   `OPENSSL=$(brew --prefix openssl@3)/bin/openssl bash contrib/camo/tools/pq_release.sh keygen ~/camo-pq`; back up
   `camo-release-pq.key` on both USB sticks; publish `camo-release-pq.pub` + fingerprint (repo + verify.html).
 
