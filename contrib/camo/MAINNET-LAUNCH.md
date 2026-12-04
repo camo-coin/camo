@@ -90,8 +90,9 @@ allows 22, 19740, 39740 and 39749. Without the console:
   (`allocation-spend-test.sh` needs a test-key build: not applicable to the release build.) Re-run if anything changes.
   Early run Nov 18-20 on main: unit tests (only the 7 known failures), regtest demo, attack_block1 4/4, health 12+rules,
   rehearsal PASS. Re-run all at the freeze commit.
-- [ ] Tag `v1.0.0` (owner, signed) and run the gitian workflow (`contrib/gitian/CAMO-RELEASE.md`). A second builder
-  compares hashes.
+- [x] Dec 4: tag `v1.0.0` on efebe06ad, GPG-signed by the release key, tagger `Anthony <camocoin@proton.me>` (first
+  push carried the Mac's default name; deleted and re-tagged within 2 minutes). GitHub gitian + depends started; iMac
+  second build started (`OPT="-c -j 2 -m 5000"`). Next: compare hashes, sign SHA256SUMS (GPG + SLH-DSA), publish.
 - [x] Dec 4: re-test after the block-rate fix AND Monero v0.18.5.5 (released Dec 3): 12 of its fixes cherry-picked
   with -x (p2p handshake/pingback/peerlist hardening, DNS seed discovery removed, truncated varints rejected,
   INT64_MIN in portable archive, HTTP header scan, ZMQ exposure warning, alt-chain timestamp validation aligned,
