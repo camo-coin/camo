@@ -4,7 +4,7 @@
 # (watch, code, scout) are unchanged from Nov 25.
 import math, random
 greens=['#3E5236','#4A5E3E','#56693F','#647A45','#728A4E','#5B5233','#6B6038','#3A4A30']
-AMBER='#E0A63A'; AMBER_HI='#FFD27A'; MINT='#7FD3A0'; MINT_HI='#D8F5D0'
+AMBER='#F58A1F'; AMBER_HI='#FFC27A'; MINT='#7FD3A0'; MINT_HI='#D8F5D0'  # AMBER = blaze orange (Dec 2026; was #E0A63A / #FFD27A)
 # accent, highlight, body tint, name, seed. Order = roster order.
 SEALS={
     'command':('#F2C14E','#FFF0B8','#7E7A5E','Seal Command',1100),
