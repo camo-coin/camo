@@ -19,7 +19,7 @@ roadmap after launch: `contrib/camo/ROADMAP.md`.
 ## Hard rules
 - **Never change cryptography.** Changes are parameters only. Crypto/consensus change → stop and explain the risk.
 - Keep Monero/CryptoNote copyright headers and `LICENSE` (BSD-3). Cherry-picks: `-x`, original authors kept.
-- Merge upstream security fixes (`bash contrib/camo/tools/check_upstream.sh`; base v0.18.5.4).
+- Merge upstream security fixes (`bash contrib/camo/tools/check_upstream.sh`; base v0.18.5.4, plus the v0.18.5.5 fixes since Dec 4).
 - Never commit a test allocation header or test checkpoints.
 - One editor at a time: before changing code run `git status` / `git log -3`; unknown uncommitted changes → ask.
 
