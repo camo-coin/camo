@@ -127,8 +127,12 @@ sudo bash deploy-seed-node.sh --binary ~/camod --limit-up 4           # Google (
 - [ ] Check: `journalctl -u camod -f` shows the node waiting at height 1 (genesis only); `curl http://3.134.132.214:19749/get_info`
   from the Mac shows `"mainnet"` / `"restricted": true`.
 
-### Dec 15, ~16:00 UTC: mining effectively opens (announced openly, decided Nov 16)
-Blocks dated 18:00+ are accepted from about 16:00 (2-hour future limit). Anthony may start then like anyone else.
+### Dec 15, 18:00 UTC: mining opens (v1.0.1; was ~16:00 until Dec 5)
+v1.0.1 (Dec 5, reported by Netzfehler): until 20:00 UTC by the node's clock, blocks may be dated at most 2 minutes ahead
+(`CAMO_LAUNCH_FUTURE_TIME_LIMIT`). The old 2-hour limit let anyone pre-mine ~1,000+ blocks dated 18:00-20:00 for very
+little work and release them at 18:00, and only miners with clocks set ahead could mine from 16:00. Both seeds must run
+v1.0.1 (Dec 14). A node more than 2 minutes off rejects launch blocks and blocks the sender for 24 h: fix the clock,
+restart camod (bans are not kept across restarts).
 
 ### Dec 15, 18:00 UTC: launch
 - [ ] Anyone may start mining (it is a fair launch: no one gets a head start). Anthony mines like everyone else:

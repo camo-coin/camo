@@ -1339,6 +1339,17 @@ bool Blockchain::camo_launch_time_ok(uint64_t height, uint64_t timestamp) const
   return timestamp >= ::config::CAMO_LAUNCH_TIMESTAMP;
 }
 //------------------------------------------------------------------
+bool Blockchain::camo_launch_future_ok(uint64_t timestamp) const
+{
+  // CAMO launch-day clock rule: see CAMO_LAUNCH_FUTURE_TIME_LIMIT in cryptonote_config.h. Mainnet only.
+  if (m_nettype != MAINNET)
+    return true;
+  const uint64_t now = (uint64_t)time(NULL);
+  if (now >= ::config::CAMO_LAUNCH_TIMESTAMP + ::config::CAMO_LAUNCH_STRICT_PERIOD)
+    return true;
+  return timestamp <= now + ::config::CAMO_LAUNCH_FUTURE_TIME_LIMIT;
+}
+//------------------------------------------------------------------
 bool Blockchain::camo_allocation_tx(transaction& tx) const
 {
   blobdata blob;
@@ -1990,6 +2001,15 @@ bool Blockchain::handle_alternative_block(const block& b, const crypto::hash& id
     if (!camo_launch_time_ok(bei.height, b.timestamp))
     {
       MERROR_VER("Block with id: " << id << std::endl << " for alternative chain, is dated before the CAMO launch time: " << b.timestamp);
+      bvc.m_verifivation_failed = true;
+      return false;
+    }
+    // CAMO: launch-day clock rule (at most 2 minutes in the future until 2 hours after launch)
+    if (!camo_launch_future_ok(b.timestamp))
+    {
+      MERROR_VER("Block with id: " << id << std::endl << " for alternative chain, is dated more than "
+        << ::config::CAMO_LAUNCH_FUTURE_TIME_LIMIT << " s ahead of local time during the CAMO launch: " << b.timestamp
+        << " (if this keeps happening, check that this computer's clock is set automatically, then restart camod)");
       bvc.m_verifivation_failed = true;
       return false;
     }
@@ -4179,6 +4199,16 @@ leave:
   {
     MERROR_VER("Block with id: " << id << std::endl << "is dated before the CAMO launch time: " << bl.timestamp
       << " < " << config::CAMO_LAUNCH_TIMESTAMP);
+    bvc.m_verifivation_failed = true;
+    goto leave;
+  }
+
+  // CAMO: launch-day clock rule (at most 2 minutes in the future until 2 hours after launch)
+  if (!camo_launch_future_ok(bl.timestamp))
+  {
+    MERROR_VER("Block with id: " << id << std::endl << "is dated more than " << config::CAMO_LAUNCH_FUTURE_TIME_LIMIT
+      << " s ahead of local time during the CAMO launch: " << bl.timestamp
+      << " (if this keeps happening, check that this computer's clock is set automatically, then restart camod)");
     bvc.m_verifivation_failed = true;
     goto leave;
   }

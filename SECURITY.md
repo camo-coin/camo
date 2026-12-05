@@ -80,5 +80,9 @@ Hall of fame: (none yet)
 
 ## Fair launch
 On mainnet, every block after genesis must be dated at or after Dec 15 2026 18:00 UTC (`CAMO_LAUNCH_TIMESTAMP`).
-Nodes already refuse blocks dated more than 2 hours ahead, so nobody can mine mainnet privately before launch and
-publish the chain afterwards. The most anyone can gain is about 2 hours of blocks dated just after the launch time.
+From v1.0.1, until 2 hours after the launch time (by the node's own clock), nodes refuse blocks dated more than
+2 minutes ahead of their clock (`CAMO_LAUNCH_FUTURE_TIME_LIMIT`; the normal limit is 2 hours). With the old 2-hour limit,
+blocks dated 18:00-20:00 could be mined days ahead and released at 18:00 (on our difficulty formula, about a thousand
+blocks for very little work), and only miners with clocks set ahead could start at 16:00 (reported privately by
+Netzfehler, Dec 5, 2026). Now a pre-mined chain must be dated within 2 minutes of its release, which keeps it to a few
+dozen blocks and makes its difficulty climb fast. Mining opens at 18:00 UTC for everyone.

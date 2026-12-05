@@ -1,7 +1,7 @@
 # CAMO — project guide for Claude Code
 
 CAMO is a privacy coin: a rebranded fork of **Monero v0.18.5.4** (C++), owned by Anthony (GitHub thedifference7717-sys).
-Mainnet **Dec 15, 2026 18:00 UTC** (mining effectively opens ~16:00, announced). Public stagenet since Nov 11.
+Mainnet **Dec 15, 2026 18:00 UTC** (mining opens 18:00 for everyone from v1.0.1: launch-day 2-minute future limit). Public stagenet since Nov 11.
 **Full history, decisions, server details and test results: `contrib/camo/PROJECT-LOG.md`** (read the part you need).
 Runbooks: `contrib/camo/MAINNET-LAUNCH.md`, `STAGENET-LAUNCH.md`; security: `SECURITY.md`; swaps: `contrib/camo/SWAPS-PLAN.md`; quantum: `contrib/camo/QUANTUM-PLAN.md`; compliance: `contrib/camo/COMPLIANCE.md`;
 roadmap after launch: `contrib/camo/ROADMAP.md`.

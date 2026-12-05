@@ -107,8 +107,8 @@ change or reverse the chain, and nobody can. It contains only public chain data 
 
 - **Block 1** pays a fixed, consensus-enforced allocation (489,600 founder, 54,400 marketing, 96,000 provably burned).
   Every block after that is mined normally. Details: `contrib/camo/ALLOCATION.md` and the white paper.
-- **Fair launch:** mainnet blocks dated before Dec 15, 2026 18:00 UTC are invalid (nodes accept blocks dated up to two
-  hours ahead, so mining effectively opens around 16:00 UTC).
+- **Fair launch:** mainnet blocks dated before Dec 15, 2026 18:00 UTC are invalid (from v1.0.1, nodes accept blocks dated
+  at most 2 minutes ahead during the first two hours, so mining opens at 18:00 UTC; run v1.0.1 or newer).
 - **Upgrades:** CAMO follows Monero's security fixes. Watch the GitHub releases (signed) and the website. There are no
   automatic update checks in the software.
 - **Privacy tools you already use with Monero work the same:** view keys for audits, `get_tx_proof` / `check_tx_proof`

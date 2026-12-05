@@ -396,6 +396,15 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   time, mainnet refused them, and it hung). PR #47 merged. Residual: up to ~2 h head start for someone who dates blocks just after 18:00.
   **D2-D4 decided Nov 15 (Anthony: "yes to all three")**: both seeds (Google 34.171.218.2, AWS 3.134.132.214) switch to
   mainnet on Dec 14 (stagenet then only on volunteers' machines); Google seed `--limit-up 4`; AWS seed `--public-rpc` on 19749.
+  **Dec 5: v1.0.1 launch-day clock rule** (private report by "Netzfehler", Anthony: "go v1.0.1"): with the 2-hour
+  future limit, blocks dated 18:00-20:00 could be pre-mined days ahead (first block 18:00, the rest 20:00 keeps
+  difficulty at work*60/7200: ~1,100 blocks for 1e6 hashes, ~2,800 for 1e12) and released at 18:00; and only miners with
+  clocks set ahead could mine from 16:00 (a correct-clock node rejects its own blocks). Fix: mainnet, until launch+2 h by
+  the node's clock, blocks may be dated at most 120 s ahead (`camo_launch_future_ok`). Pre-mine bound now ~35-70 blocks.
+  Tested with faketime on local mainnet nodes (v1.0.0 vs v1.0.1): reporter's case and the pre-mine accepted by
+  v1.0.0, refused by v1.0.1; honest launch blocks accepted; a 3.5-min-fast miner refused; after 20:00 normal 2-hour
+  rule. Side effect (Monero behavior): a refused block blocks the sending host for 24 h (in memory, cleared by a
+  restart), so clocks must be right at launch. Website/FAQ/runbook now say mining opens at 18:00.
   **Nov 16 (Anthony: "yes, announce 16:00")**: website (home, mine, FAQ), ANNOUNCE-DRAFT and the runbook say openly that
   mining effectively opens ~16:00 UTC (blocks dated 18:00+ accepted up to 2 h early), so nobody has an insider edge.
 - Launch tooling: `contrib/camo/STAGENET-LAUNCH.md` (Nov 10 runbook), `tools/set_seed_nodes.py` (seed IPs into code +
