@@ -3,9 +3,9 @@
 Written Nov 14. Companion to `STAGENET-LAUNCH.md`, `contrib/gitian/CAMO-RELEASE.md` and the launch security plan
 (https://claude.ai/artifact/AHygfcMjwU5uDsKgqCKvr1). Times are UTC. Commands run from the `camo` repo root unless noted.
 
-## Decisions for Anthony (before Dec 1)
+## Decisions for Gh0st (before Dec 1)
 
-### D1. Pre-mining guard: DONE Nov 14 (option 1, approved by Anthony)
+### D1. Pre-mining guard: DONE Nov 14 (option 1, approved by Gh0st)
 `CAMO_LAUNCH_TIMESTAMP` in `src/cryptonote_config.h`, `Blockchain::camo_launch_time_ok`. Tested: before launch a
 mainnet node refuses every block it mines; with the clock set to Dec 15 18:05 UTC it mines normally; stagenet unaffected.
 Keep the original reasoning below for reviewers.
@@ -32,10 +32,10 @@ Monero never had this problem because it launched before its code was public.
    bundled `camod`) into launch-day hours, which is risky for a one-person team.
 3. Do nothing and watch with `camo_health.py`. Not recommended: detection does not undo a pre-mined chain.
 
-### D2. Which servers become mainnet seeds: DECIDED Nov 15 (Anthony: yes)
+### D2. Which servers become mainnet seeds: DECIDED Nov 15 (Gh0st: yes)
 Plan (free): switch both current stagenet seeds to mainnet on **Dec 14**: Google `34.171.218.2` and AWS
 `3.134.132.214`. A 1 GB server cannot run two nodes, so public stagenet then continues only on volunteers' machines (and
-Anthony's iMac if he wants). If the Oracle ARM script ever wins a server, it becomes seed 3 (and can host the explorer
+Gh0st's iMac if he wants). If the Oracle ARM script ever wins a server, it becomes seed 3 (and can host the explorer
 and pool).
 
 ### D3. Google upload cost: DECIDED Nov 15 (`--limit-up 4` on Google; AWS carries most traffic)
@@ -69,7 +69,7 @@ allows 22, 19740, 39740 and 39749. Without the console:
 - [x] USB backup 1 (Nov 17, encrypted stick): release signing key + revocation cert, `~/.ssh/camo-seed-2.pem`, Google SSH key. - [x] Second copy `CAMO-Keys-2` (Nov 17), kept in another place.
 
 ### ~Dec 1: announce
-- [x] Dec 1: [ANN] posted by Anthony: https://bitcointalk.org/index.php?topic=5601453.0 (`contrib/camo/ANNOUNCE-DRAFT.md`). Link the stagenet page, mining guide, FAQ.
+- [x] Dec 1: [ANN] posted by Gh0st: https://bitcointalk.org/index.php?topic=5601453.0 (`contrib/camo/ANNOUNCE-DRAFT.md`). Link the stagenet page, mining guide, FAQ.
 
 ### By Dec 5: code freeze
 - [x] Mainnet seed IPs into the code and website (parameters only; in the code since Nov 15, re-checked Dec 1):
@@ -77,7 +77,7 @@ allows 22, 19740, 39740 and 39749. Without the console:
 - [x] Dec 1 DONE (offline, seeds restored once with Wi-Fi off into a temp folder, then deleted): founder seed restores
   CdffG2... and receives 489,600 at height 1; marketing seed restores Cfbe7E... and receives 54,400 at height 1 (local
   regtest, Mac camod 845a54633 whose camo_allocation.h is identical to main). Both view keys written on paper for launch.
-  Founder/marketing outputs vs Anthony's real wallets (Nov 20: amounts 489,600/54,400/96,000 at height 1, the three
+  Founder/marketing outputs vs Gh0st's real wallets (Nov 20: amounts 489,600/54,400/96,000 at height 1, the three
   mainnet addresses and the burn output (via its public view key) verified from the header; founder/marketing need
   their view keys): on his Mac, a local `camod --regtest --offline --fixed-difficulty 1` (regtest uses the mainnet
   allocation), `generateblocks 1`, then view-only wallets (address + view key, never the seed) for founder and
@@ -90,7 +90,7 @@ allows 22, 19740, 39740 and 39749. Without the console:
   (`allocation-spend-test.sh` needs a test-key build: not applicable to the release build.) Re-run if anything changes.
   Early run Nov 18-20 on main: unit tests (only the 7 known failures), regtest demo, attack_block1 4/4, health 12+rules,
   rehearsal PASS. Re-run all at the freeze commit.
-- [x] Dec 4: tag `v1.0.0` on efebe06ad, GPG-signed by the release key, tagger `Anthony <camocoin@proton.me>` (first
+- [x] Dec 4: tag `v1.0.0` on efebe06ad, GPG-signed by the release key, tagger `Gh0st <camocoin@proton.me>` (first
   push carried the Mac's default name; deleted and re-tagged within 2 minutes). GitHub gitian + depends started; iMac
   second build started (`OPT="-c -j 2 -m 5000"`). Next: compare hashes, sign SHA256SUMS (GPG + SLH-DSA), publish.
 - [x] Dec 4: re-test after the block-rate fix AND Monero v0.18.5.5 (released Dec 3): 12 of its fixes cherry-picked
@@ -108,7 +108,7 @@ allows 22, 19740, 39740 and 39749. Without the console:
 
 ### Dec 7: signed release
 - [x] Dec 4: DONE (9 archives from the iMac gitian build, contents identical to GitHub's build of the tag; signed with
-  GPG + SLH-DSA; published by Anthony; links on camocoin.org). Was: GitHub release `v1.0.0`: Linux/Windows/macOS packages, `SHA256SUMS`, `SHA256SUMS.asc` (signed with
+  GPG + SLH-DSA; published by Gh0st; links on camocoin.org). Was: GitHub release `v1.0.0`: Linux/Windows/macOS packages, `SHA256SUMS`, `SHA256SUMS.asc` (signed with
   `5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857`). Website download page links them.
   Plus `SHA256SUMS.slhdsa`, the quantum-safe SLH-DSA signature: `pq_release.sh sign ~/camo-pq/camo-release-pq.key
   SHA256SUMS`, checked with `pq_release.sh verify`.
@@ -137,7 +137,7 @@ v1.0.1 (Dec 14). A node more than 2 minutes off rejects launch blocks and blocks
 restart camod (bans are not kept across restarts).
 
 ### Dec 15, 18:00 UTC: launch
-- [ ] Anyone may start mining (it is a fair launch: no one gets a head start). Anthony mines like everyone else:
+- [ ] Anyone may start mining (it is a fair launch: no one gets a head start). Gh0st mines like everyone else:
   `./camod --start-mining <C... address> --mining-threads 2` (mainnet = no `--stagenet`).
 - [ ] Block 1 carries the allocation and pays its miner nothing. Verify on a node: `print_block 1` shows outputs
   489,600 / 54,400 / 96,000 CAMO.
@@ -152,17 +152,17 @@ restart camod (bans are not kept across restarts).
   `python3 contrib/camo/tools/make_checkpoints.py --write seed1=ssh://... seed2=ssh://...` (only blocks 720+ deep, all
   seeds must agree), gitian build, sign, release. Then each point release for 3 months.
 
-## The Seals: watch team (decided Nov 19, Anthony: "k")
-Watch and report only. No Seal changes servers, code or public posts by itself: Anthony decides. No Seal tries to
+## The Seals: watch team (decided Nov 19, Gh0st: "k")
+Watch and report only. No Seal changes servers, code or public posts by itself: Gh0st decides. No Seal tries to
 identify users (watching the network is fine, tracking people is not).
 
 | Seal | Watches | How often | Where / cost |
 |---|---|---|---|
 | **Seal Watch** | 51% risk (one miner's share of recent blocks), deep reorgs, chain splits, stalls, odd timestamps, block-1 allocation, node down | every 2 min, phone alert at once | `camo_health.py` + ntfy alarm on both seeds; free (plain code, no AI) |
 | **GitHub alarms** | known-vulnerable dependencies, leaked secrets, force-push / deletion of `main` | instant | GitHub security alerts, secret scanning, branch protection; free |
-| **Seal Code** | new Monero security fixes (`check_upstream.sh`), dependency advisories, outside PRs | daily Dec 10-22, weekly after | scheduled Claude session, report to Anthony; uses plan allowance |
-| **Seal Scout** | fake CAMO sites, fake Ghillie apps, impersonating accounts, fake "CAMO" tokens | daily Dec 10-22, weekly after | scheduled Claude session, report to Anthony; uses plan allowance |
-| **Seal Command** (leader, Nov 30) | reads every Seal's report, sends Anthony one daily brief | daily | scheduled Claude session; repo `camo-seals` (private) |
+| **Seal Code** | new Monero security fixes (`check_upstream.sh`), dependency advisories, outside PRs | daily Dec 10-22, weekly after | scheduled Claude session, report to Gh0st; uses plan allowance |
+| **Seal Scout** | fake CAMO sites, fake Ghillie apps, impersonating accounts, fake "CAMO" tokens | daily Dec 10-22, weekly after | scheduled Claude session, report to Gh0st; uses plan allowance |
+| **Seal Command** (leader, Nov 30) | reads every Seal's report, sends Gh0st one daily brief | daily | scheduled Claude session; repo `camo-seals` (private) |
 | **Seal Ledger** (Nov 30) | supply audit: every block's new coins vs the emission curve; block 1; HOLD if more coins than allowed | every 2 min | in `camo_health.py` on both seeds; free |
 | **Seal Harbor** (Nov 30) | camocoin.org DNS/hijack, HTTPS certificate, pages, seeds reachable; seed disk space | hourly / 2 min | GitHub Actions in `camo-status` + `camo_health.py --disk`; free |
 | **Seal Vault** (Nov 30) | release key on the site, download links, signed release files match | daily | GitHub Actions in `camo-status`; free |
@@ -176,20 +176,20 @@ Full roster, schedules and prompts: private (camo-seals `ops/`); public summary 
 - [ ] Dec 14: `install-alarm.sh --mainnet` on both seeds (pulls the new `camo_health.py`).
 - [ ] Dec 14: in `camo-status/.github/workflows/seals.yml` set `SEEDS` to the mainnet P2P port
       (`34.171.218.2:19740 3.134.132.214:19740`), so Seal Harbor tests mainnet; check `harbor.json` on branch `seals`.
-- [ ] Status feed (HOLD flag): Anthony creates the PUBLIC repo `camo-status` (with a README) before Dec 14; each seed's
+- [ ] Status feed (HOLD flag): Gh0st creates the PUBLIC repo `camo-status` (with a README) before Dec 14; each seed's
       `install-alarm.sh ... --status seed1|seed2` prints a deploy key to add there with write access. Check
       https://camocoin.org/status.html shows ALL CLEAR from both seeds. HOLD (possible double-spend, split, deep reorg)
       lasts 2 h; after checking the network, clear it early on each seed with `sudo touch /run/camo-status/clear-hold`.
       Tell exchanges/pools about the feed when listing (status.html has the URLs and the suggested rule).
 - [x] Nov 19: ruleset "protect main" (Active; restrict deletions, block force pushes) on the default branch of `camo`,
-      `ghillie-mobile` (both verified via the API), `ghillie` (screenshot) and `camo-website` (Anthony).
+      `ghillie-mobile` (both verified via the API), `ghillie` (screenshot) and `camo-website` (Gh0st).
 - [x] Nov 19: on the same four public repos: private vulnerability reporting, Dependabot alerts, malware alerts,
       secret protection, push protection (AI Scan left off: paid credits).
 - [ ] Private repos (`camo-explorer`, `camo-pool`, `camo-swap`): Dependabot alerts (secret scanning is paid on private).
-- [x] Nov 22 (Anthony: "start seal code and scout"): weekly scheduled tasks, fresh session each, push notification:
+- [x] Nov 22 (Gh0st: "start seal code and scout"): weekly scheduled tasks, fresh session each, push notification:
       Seal Code and Seal Scout weekly (exact schedules private). Prompts in
       camo-seals `ops/SEALS-FULL.md`. They run without connector tools, so GitHub alerts/PR checks may be partial (they say so).
-- [x] Dec 5 (Anthony: "ok"): both daily now until Dec 22, back to weekly on Dec 23 (reminder set).
+- [x] Dec 5 (Gh0st: "ok"): both daily now until Dec 22, back to weekly on Dec 23 (reminder set).
 
 ## If something goes wrong: the panic page
 **The CAMO chain cannot be paused** (by design: no one controls it, and a pause switch would be a consensus change and a

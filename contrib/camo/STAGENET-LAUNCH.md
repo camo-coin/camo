@@ -3,7 +3,7 @@
 Everything that can be prepared ahead is done; this is the order of operations once servers exist.
 Times are rough. Commands run from the `camo` repo root unless noted.
 
-## 0. Decide (Anthony)
+## 0. Decide (Gh0st)
 - [ ] Servers: 2-3 Ubuntu 22.04/24.04 VPSes (Oracle Always Free ARM is fine for stagenet). Note each public IPv4.
 - [x] Security contact email: camocoin@proton.me (Nov 9; Proton Mail, 2FA on).
 - [x] Pool minimum payout: **0.25 CAMO** (decided Nov 5).
@@ -23,7 +23,7 @@ Download from the workflow run's Artifacts: `camo-x86_64-unknown-linux-gnu-<comm
 from libc, so they run on any current Linux.
 
 ## 3. Seed nodes (15 min each)
-Step-by-step for Anthony (SSH key, Oracle/Hetzner, ports, commands): https://claude.ai/artifact/Bo8C3gMDsscMF5ETi9d3Cb .
+Step-by-step for Gh0st (SSH key, Oracle/Hetzner, ports, commands): https://claude.ai/artifact/Bo8C3gMDsscMF5ETi9d3Cb .
 Once the repo is public, the simplest install builds on the server (works on ARM too):
 `ssh ubuntu@<IP> 'curl -fsSL https://raw.githubusercontent.com/thedifference7717-sys/camo/main/contrib/camo/deploy-seed-node.sh -o deploy-seed-node.sh && sudo bash deploy-seed-node.sh --repo https://github.com/thedifference7717-sys/camo.git --stagenet'`
 (Oracle logs in as `ubuntu`, Hetzner as `root`). While the repo is still private, use a prebuilt binary instead:
@@ -36,10 +36,10 @@ Make sure your SSH key is in `/root/.ssh/authorized_keys` first (the script then
 Check: `ssh root@<IP> journalctl -u camod -f` shows peers and, once someone mines, new blocks.
 
 ## 3b. Explorer and pool (on one of the seed nodes; 1-1.5 h, mostly the build)
-Nov 10 options, since `camo-explorer` and `camo-pool` are separate PRIVATE repos (Anthony's Mac has no checkout):
+Nov 10 options, since `camo-explorer` and `camo-pool` are separate PRIVATE repos (Gh0st's Mac has no checkout):
 (a) make both public too (BSD-3 forks, licenses kept) and pass `--camo-src/--explorer-src/--pool-src` GitHub URLs, or
 (b) Claude builds the bundle in its session (`make_source_bundle.sh`, ~17 MB, checked Nov 5) and sends it as a file;
-Anthony copies it to the server with `scp`. Commands below are for (b).
+Gh0st copies it to the server with `scp`. Commands below are for (b).
 While the repos are private, bundle the sources on a machine that has all three repos checked out:
 ```bash
 bash contrib/camo/tools/make_source_bundle.sh --explorer ../camo-explorer --pool ../camo-pool

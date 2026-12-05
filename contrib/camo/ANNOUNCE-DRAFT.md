@@ -1,4 +1,4 @@
-<!-- DRAFT for Anthony to review. BBCode to paste: contrib/camo/ANNOUNCE-BBCODE.txt (regenerate with tools/ann_to_bbcode.py). Not posted anywhere. Numbers match CLAUDE.md, ALLOCATION.md and the website.
+<!-- DRAFT for Gh0st to review. BBCode to paste: contrib/camo/ANNOUNCE-BBCODE.txt (regenerate with tools/ann_to_bbcode.py). Not posted anywhere. Numbers match CLAUDE.md, ALLOCATION.md and the website.
      Placeholders filled Nov 13; progress section updated Nov 23; re-check numbers and links before posting. BitcoinTalk uses BBCode; this is plain text with light formatting
      that pastes cleanly, convert headings to [b]...[/b] if you like. -->
 

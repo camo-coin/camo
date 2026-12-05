@@ -1,10 +1,10 @@
 # CAMO project log (full history; moved out of CLAUDE.md on Nov 17, 2026 to save context)
 
-CAMO is a privacy cryptocurrency: a rebranded fork of **Monero v0.18** (C++), owned by Anthony
+CAMO is a privacy cryptocurrency: a rebranded fork of **Monero v0.18** (C++), owned by Gh0st
 (GitHub: thedifference7717-sys). Overview and launch checklist: `CAMO.md`. White paper: `docs/CAMO-White-Paper.pdf`.
 
 ## Ground rules
-- **Working with Anthony (Nov 11): ONE step at a time, for everything** (not just servers): one small action per
+- **Working with Gh0st (Nov 11): ONE step at a time, for everything** (not just servers): one small action per
   message, then wait for his screenshot or "k". He doesn't want to type "done". Routine merges of our own PRs: go ahead
   (he asked for "auto"); still ask before anything that costs money, can't be undone, or posts publicly as him.
   **Replies (Nov 16): NO AskUserQuestion choice boxes** (he dislikes them). He wants the Claude app's suggested replies in
@@ -48,12 +48,12 @@ CAMO is a privacy cryptocurrency: a rebranded fork of **Monero v0.18** (C++), ow
 | `src/version.cpp.in` | release name "CAMO Genesis"; version **1.0.0** (Nov 5; code base Monero 0.18.5.4). Keep it when merging Monero version bumps |
 | `src/wallet/wallet2.cpp`, `src/simplewallet/simplewallet.cpp` | payment URI scheme `camo:` (Nov 4); `monero:` links are rejected |
 | `src/cryptonote_config.h` `DIFFICULTY_TARGET_V2` | **1-minute blocks** (60 s). Emission per minute is unchanged: the reward formula scales by block time, so blocks pay ~17.25 CAMO at start and the tail is 0.3 CAMO/block |
-| `src/cryptonote_config.h` `CAMO_LAUNCH_TIMESTAMP`, `blockchain.cpp` `camo_launch_time_ok` | **Fair-launch rule (Nov 14, Anthony approved):** on MAINNET, blocks above genesis dated before 1797357600 (Dec 15 2026 18:00 UTC) are invalid (main and alt chains). With the 2 h future limit, nobody can pre-mine before launch. Testnet/stagenet/regtest unaffected |
+| `src/cryptonote_config.h` `CAMO_LAUNCH_TIMESTAMP`, `blockchain.cpp` `camo_launch_time_ok` | **Fair-launch rule (Nov 14, Gh0st approved):** on MAINNET, blocks above genesis dated before 1797357600 (Dec 15 2026 18:00 UTC) are invalid (main and alt chains). With the 2 h future limit, nobody can pre-mine before launch. Testnet/stagenet/regtest unaffected |
 
 Launch plan: mainnet **Dec 15, 2026 18:00 UTC**; public stagenet from Nov 10. Roadmap doc: https://claude.ai/artifact/Afc9iNZRfzU3dqgiZ3QsDc
 
 **Allocation (disclosed, decided Nov 2) lives in BLOCK 1, not genesis.** Block 1's coinbase is fixed by consensus to
-the transaction in `src/cryptonote_core/camo_allocation.h`: 489,600 CAMO to Anthony's founder wallet, 54,400 to the
+the transaction in `src/cryptonote_core/camo_allocation.h`: 489,600 CAMO to Gh0st's founder wallet, 54,400 to the
 public marketing wallet, 96,000 (15%) to the provable burn address (`contrib/camo/tools/make_burn_address.py`).
 Founder + marketing = 3.0% of main emission. Whoever mines block 1 gets no reward; the block template swaps in the
 published outputs and tx key, and `Blockchain::validate_miner_transaction` rejects any other block-1 coinbase.
@@ -63,12 +63,12 @@ placeholder that burns 17.59 CAMO to a nothing-up-my-sleeve key. Why block 1: wa
 genesis output can't be ring-signed. Verified end to end Nov 3 (`contrib/camo/allocation-spend-test.sh` with test keys):
 stranger-mined block 1 still pays the allocation; a founder-style wallet restored from height 0 sees and spends it
 with ring 16; marketing view-only and burn view key see their amounts.
-**Wallet restore note for Anthony:** restore founder/marketing wallets with restore height **0** or 1.
+**Wallet restore note for Gh0st:** restore founder/marketing wallets with restore height **0** or 1.
 The official pool's 1% fee goes to the marketing wallet (pool config, not consensus). `make_genesis.py` is no longer
 used for the allocation. Keep the white paper and website in sync.
 
 **One editor at a time.** On Nov 2 two sessions edited this repo at once and one overwrote the other. Before changing
-code: run `git status` and `git log -3`; if there are uncommitted changes you didn't make, stop and ask Anthony.
+code: run `git status` and `git log -3`; if there are uncommitted changes you didn't make, stop and ask Gh0st.
 Commit small, accurate commits as you go.
 
 ## Build
@@ -127,12 +127,12 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
 - [x] Pushed to GitHub `thedifference7717-sys/camo` (PUBLIC since Nov 10; secrets scan of all CAMO commits clean first). Branch `main`;
       Monero's repo is remote `upstream`. Seed servers can't clone a private repo: copy built binaries to them instead.
 - [ ] Rent 2–3 VPS seed nodes, add their IPs to `get_ip_seed_nodes()`
-      Server setup guide for Anthony (Nov 4): https://claude.ai/artifact/Bo8C3gMDsscMF5ETi9d3Cb (SSH key, Oracle free ARM or
-      Hetzner, port 39740/19740, send IPs only). **Cloud sessions cannot SSH to servers** (outbound SSH blocked): Anthony runs
+      Server setup guide for Gh0st (Nov 4): https://claude.ai/artifact/Bo8C3gMDsscMF5ETi9d3Cb (SSH key, Oracle free ARM or
+      Hetzner, port 39740/19740, send IPs only). **Cloud sessions cannot SSH to servers** (outbound SSH blocked): Gh0st runs
       the commands from his Mac and pastes output back. On Nov 10, after the repo is public, each server installs with
       `deploy-seed-node.sh --repo https://github.com/thedifference7717-sys/camo.git --stagenet` (builds on the server;
       picks armv8-a on ARM; opens Oracle's own iptables REJECT rule for the P2P port; Oracle logs in as `ubuntu` + sudo).
-      **Anthony asked (Nov 4) to be walked through server setup ONE STEP AT A TIME** when he says he's ready: give one step
+      **Gh0st asked (Nov 4) to be walked through server setup ONE STEP AT A TIME** when he says he's ready: give one step
       (what to do, the exact command, what he should see), wait for "done" + output, check it, then the next step.
 - [ ] Public stagenet 2–4 weeks → signed reproducible binaries (`contrib/gitian`; Monero 0.18 has no guix) → announced fair launch
       Gitian is set up for CAMO (Nov 4): recipes and scripts build `camo-<host>-<tag>` from this repo, sigs repo
@@ -140,7 +140,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       (Linux/Win/Mac). Checklist: `contrib/gitian/CAMO-RELEASE.md`. **First full run PASSED Nov 10** (workflow on branch,
       commit 4d156bee4: Linux 1h35, Win 43 min, Mac 47 min) after the recipes got `git describe --always` (repo has no tags
       before v1.0.0). **Nov 18 rehearsal on main `a9371c3b42c013a36a220f79ca3c3b5d1f513d5d`** (run 44367910575: Linux 1h16,
-      Win 26 min, Mac 1h03, all PASS). Second builder = Anthony's Intel iMac (Docker Desktop 19.03, 6 CPUs / 6 GB,
+      Win 26 min, Mac 1h03, all PASS). Second builder = Gh0st's Intel iMac (Docker Desktop 19.03, 6 CPUs / 6 GB,
       `dockrun.sh` with OPT="-c -j 6 -m 5000"; started Nov 18 ~19:30 UTC). GitHub's hashes to compare:
       ```
       20e6c9ab5bc8bf5b2dc9a24052a93cf28a8b3c0346a321c0e31ce8f83e47196d  camo-aarch64-linux-gnu-a9371c3b4.tar.bz2
@@ -173,7 +173,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       rehearsal chain: block 1 allocation, ring 16 + hidden amounts, view-key decode finds exactly 5 CAMO, Monero
       addresses rejected. Code: PRIVATE repo `thedifference7717-sys/camo-explorer` (branch `main`, full upstream
       history kept for BSD-3 attribution; see its README). Still needs a server: deploy with
-      `contrib/camo/deploy-services.sh --explorer [--tor] [--explorer-domain D]` (bundle from `tools/make_source_bundle.sh`). **Nov 20 plan (Anthony: k): host it on the AWS seed** (only free
+      `contrib/camo/deploy-services.sh --explorer [--tor] [--explorer-domain D]` (bundle from `tools/make_source_bundle.sh`). **Nov 20 plan (Gh0st: k): host it on the AWS seed** (only free
       server with real egress; the mainnet chain starts small). Built HERE (same Ubuntu 24.04) with
       `tools/make_explorer_prebuilt.sh` (needs libasio-dev, libminiupnpc-dev) and installed with
       `deploy-services.sh --explorer --explorer-prebuilt <tar.gz> --explorer-domain explorer.camocoin.org` (no compiling,
@@ -194,7 +194,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       computers. Phones never mine (Apple and Google Play ban on-device mining; RandomX is weak on phones).
       **Mockups (Nov 4):** https://claude.ai/artifact/RfFeusuAaxrHQnLayoFgVM (design canvas; opens on the phone home
       screen, tap-through prototype). Screens: mobile wallet home, send, receive, remote mining (start/stop per rig),
-      pair a computer; desktop wallet + "mine while idle". Look decided by Anthony: **retro but very readable**. VT323
+      pair a computer; desktop wallet + "mine while idle". Look decided by Gh0st: **retro but very readable**. VT323
       pixel font (smoothing off) for headings, labels, big numbers, addresses and pixel buttons; Inter for body text;
       **notched 4 px corners** on cards/buttons/inputs (no drop shadows); dark pixel-camo texture on key cards; colors
       from the website. **The Ghillie logo stays clean and smooth** (`website/assets/ghillie-icon-512.png`, never
@@ -206,7 +206,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       desktop wallet monero-gui `v0.18.5.4` (full history kept), rebranded/restyled; wallet logic untouched (libwallet
       from this repo). Plan + status: `GHILLIE.md` in that repo. Nov 11: CAMO text/ports/URIs, no price lookups, no
       update checks, no P2Pool (not compiled yet). Nov 12: plumbing done (submodule -> camo, starts camod, CI builds incl.
-      Intel Mac); **first test PASSED on Anthony's Intel Mac** (friend-stagenet, 5.0 CAMO). Network-from-address bug fixed
+      Intel Mac); **first test PASSED on Gh0st's Intel Mac** (friend-stagenet, 5.0 CAMO). Network-from-address bug fixed
       (Q = stagenet, K/L = testnet). **Nov 12 later: v0.9.0 feature-complete** (see GHILLIE.md): name Ghillie
       (Ghillie.app / ghillie / ghillie.exe), Ghillie icons, mockup look (website palette, amber, Inter/JetBrains Mono,
       VT323 headings + balance, pixel-camo card), "Ghillie fee: 0 · never", Monero text -> CAMO, Donate -> marketing
@@ -216,11 +216,11 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       Ghillie, received exactly 5.0. **Caution (same as Monero GUI):** a wallet made by camo-wallet-cli and never synced
       is treated as new when first opened in Ghillie and skips existing blocks; fix: Settings > Info > restore height 0.
       Applies to the founder/marketing wallets. **Nov 12: CI all green** (Intel + Apple-silicon Mac bundles, Windows,
-      Linux, QML tests); **v0.9.0 tested on Anthony's Intel Mac**: friend-stagenet opened without picking the network
+      Linux, QML tests); **v0.9.0 tested on Gh0st's Intel Mac**: friend-stagenet opened without picking the network
       (address-prefix fix confirmed), 5.0 CAMO on the pixel-camo card, "Ghillie fee: 0 · never" shown, synced at 2085.
       Mac test builds: CI artifact `macos-bundle-intel` -> `~/Downloads/Ghillie.tar` -> unpack to `~/ghillie-new`
       (chmod -R u+w, xattr -cr). **Nov 16: rebuilt on camo main 03be81d92 (12 upstream fixes), CI all green (run 43804499227);
-      tested on Anthony's Intel Mac**: friend-stagenet opened (empty password), 5.0 CAMO, synced at 7163, "Connected + Mining"
+      tested on Gh0st's Intel Mac**: friend-stagenet opened (empty password), 5.0 CAMO, synced at 7163, "Connected + Mining"
       via his running camod. Still to do: signed builds, translations.
 - [~] **Ghillie mobile groundwork (Nov 13-14)**: Flutter app (iOS/iPadOS/Android from one codebase), approved mockup
       screens on DEMO data (home, send w/ review + "Ghillie fee: 0 · never", receive w/ QR + camo: links + fresh subaddress
@@ -238,7 +238,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       (`android-lib.yml`, contrib/depends NDK r17b) and iOS (`ios-lib.yml`, `native/ios/build-ios-lib.sh`, pinned
       checksummed sources, Boost 1.84). **Phone node:** `deploy-seed-node.sh --public-rpc` (Nov 14) adds a restricted
       view-only RPC on 19749 / stagenet 39749 (4 conns per IP, 64 total; full RPC stays local); tested on regtest with
-      the app syncing and sending through it. **Nov 14 (Anthony approved): ENABLED on seed 2** (AWS security group rule
+      the app syncing and sending through it. **Nov 14 (Gh0st approved): ENABLED on seed 2** (AWS security group rule
       tcp 39749 0.0.0.0/0 "CAMO stagenet phone wallets"; flags appended to /etc/default/camod; ufw allow 39749). Verified
       from his Mac: `curl http://3.134.132.214:39749/get_info` -> stagenet, restricted true; survives reboot (seed rebooted
       for pending updates). The app suggests `3.134.132.214:39749` as the stagenet node. Cloud sessions can't reach it
@@ -249,7 +249,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       (`native/ios/camo-ios-miner.patch`: miner.cpp's macOS battery API) and `ios_shims.c` (`__clear_cache` for
       RandomX's JIT, unused by wallets); camo itself unchanged. Settings > Node switches nodes on a live wallet; sends run
       on a background isolate and broadcast exactly the reviewed tx. **Nov 14 ~11:08 local: FIRST REAL iOS RUN PASSED** on
-      Anthony's Intel iMac in the iOS simulator (iPhone 17, iOS 26.5; Xcode 26.5 runs on his Intel Mac despite the App
+      Gh0st's Intel iMac in the iOS simulator (iPhone 17, iOS 26.5; Xcode 26.5 runs on his Intel Mac despite the App
       Store's "not compatible" banner; Flutter 3.50.0 in ~/flutter, Swift Package Manager on instead of CocoaPods; app in
       ~/ghillie-mobile; engines in ios/Engine (device) and ios/Engine/sim (x86_64 sim build, `ios-lib.yml` matrix target
       sim-x86_64) wired by the git-ignored ios/Flutter/Engine.xcconfig with [sdk=iphoneos*]/[sdk=iphonesimulator*] lines):
@@ -258,14 +258,14 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       the miner (review screen: real fee 0.00086355, Ghillie fee 0; balance 3.99 with change unlocking): both directions work.
       Later Nov 14 (CI green on Android + iOS): seed screens protected (Android FLAG_SECURE via MainActivity channel,
       words covered whenever the app leaves the foreground) and QR scanning on Send (mobile_scanner, on-device; camera
-      text in Info.plist). **Face ID / fingerprint unlock (Anthony chose it, Nov 14; CI green):** opt-in checkbox when typing
+      text in Info.plist). **Face ID / fingerprint unlock (Gh0st chose it, Nov 14; CI green):** opt-in checkbox when typing
       the password; flutter_secure_storage 11 (Swift Package Manager OK; biometric_storage was rejected: no SPM, would force
       CocoaPods): iOS Keychain biometryCurrentSet + passcode-only + this device; Android Keystore, strong biometrics per read
       (MainActivity is a FlutterFragmentActivity); refusal falls back to the password; a stale saved password is deleted;
       Settings turns it off. Linux dev builds need libsecret-1-dev. Settings also has LOCK WALLET and "turn on" for Face ID (the
-      password typed once proves it). Bug found by Anthony and fixed: after Lock, Face ID auto-prompted and reopened the
-      wallet instantly; now auto-prompt only at app start, after Lock it waits for a tap. **Verified by Anthony in the
-      simulator Nov 14 ("works great")** (simulator Face ID: Features > Face ID > Enrolled / Matching Face). **Nov 16: REAL iPhone PASSED** (iPhone 15 Pro, iOS 27.2, Xcode 26.5 on the Intel iMac, free Personal Team signing, Developer Mode, `flutter run --release -d iPhone`): wallet created with the real engine, synced via 3.134.132.214:39749 to 7,207, **Face ID unlock works on hardware**. Release builds needed `ios/Flutter/Release.xcconfig`: DEAD_CODE_STRIPPING = NO + STRIP_STYLE = non-global (else the static engine is stripped and the app silently falls back to DEMO; check with `nm -gU build/ios/iphoneos/Runner.app/Runner | grep -c _camo_` = 33). App icons = Ghillie logo (were Flutter default). Free-team installs expire after 7 days (re-run flutter run). Nov 17 on the real iPhone: received 5 CAMO from the miner (fee 0.00124773), sent 1 CAMO back: both directions work. Added Nov 17: iOS screenshot warning + cover while recording on the words screen; **auto-lock after 7 min 17 s** idle or in background (Anthony; was 13 min); **Subscriptions** (Anthony): saved monthly payments (name, address, amount, monthly day) in the Keychain per wallet, shown as due on their day, paid with one tap through the normal Send review (first date picked on a calendar, any day 1-31, 29-31 = last day of shorter months; **verified on the real iPhone Nov 17**: test 1 CAMO paid, then "Next: Dec 17 · paid this month"): NEVER automatic (would need keys unlocked in the background). Declined (advised Nov 17): storing Kalshi/Hyperliquid API keys in the wallet. USDC swap: v1.2 idea via non-custodial atomic swaps only, after a lawyer (custodial swaps = money transmission). Nov 17 later: **payment reminders** (flutter_local_notifications 23: one notification at 9:00 on the due day, no name/amount on the lock screen; iOS permission asked when the first subscription is saved; Android compileSdk 37 + desugaring; CI green) and **Saved addresses** (Anthony; home tile + Settings + "Saved" on Send; types Exchange/Person/Shop/Other; exchanges typed in, NONE pre-loaded until one lists CAMO; deposit-address-may-change warning; verified on the real iPhone). **Payment requests** (Nov 17, verified on the real iPhone): Receive has amount + note (tx_description) + "Share request" (share_plus); the shared text is "Please pay 2 CAMO · gift" + `https://camocoin.org/pay#<camo: link>` (iMessage shows a clean "CAMO payment request" card; `website/pay.html` + `pay.js` show amount/note/address + OPEN IN GHILLIE; the request stays after `#`, never sent to the server, no network requests); Ghillie registers the `camo:` URL scheme (iOS CFBundleURLTypes + FlutterDeepLinkingEnabled false, Android VIEW intent filter, app_links) and opens Send filled in with "For: <note>" after unlock; monero: links ignored. **Recovery sheet + print (Nov 17, verified on the real iPhone)**: camocoin.org/recovery has blank sheets
+      password typed once proves it). Bug found by Gh0st and fixed: after Lock, Face ID auto-prompted and reopened the
+      wallet instantly; now auto-prompt only at app start, after Lock it waits for a tap. **Verified by Gh0st in the
+      simulator Nov 14 ("works great")** (simulator Face ID: Features > Face ID > Enrolled / Matching Face). **Nov 16: REAL iPhone PASSED** (iPhone 15 Pro, iOS 27.2, Xcode 26.5 on the Intel iMac, free Personal Team signing, Developer Mode, `flutter run --release -d iPhone`): wallet created with the real engine, synced via 3.134.132.214:39749 to 7,207, **Face ID unlock works on hardware**. Release builds needed `ios/Flutter/Release.xcconfig`: DEAD_CODE_STRIPPING = NO + STRIP_STYLE = non-global (else the static engine is stripped and the app silently falls back to DEMO; check with `nm -gU build/ios/iphoneos/Runner.app/Runner | grep -c _camo_` = 33). App icons = Ghillie logo (were Flutter default). Free-team installs expire after 7 days (re-run flutter run). Nov 17 on the real iPhone: received 5 CAMO from the miner (fee 0.00124773), sent 1 CAMO back: both directions work. Added Nov 17: iOS screenshot warning + cover while recording on the words screen; **auto-lock after 7 min 17 s** idle or in background (Gh0st; was 13 min); **Subscriptions** (Gh0st): saved monthly payments (name, address, amount, monthly day) in the Keychain per wallet, shown as due on their day, paid with one tap through the normal Send review (first date picked on a calendar, any day 1-31, 29-31 = last day of shorter months; **verified on the real iPhone Nov 17**: test 1 CAMO paid, then "Next: Dec 17 · paid this month"): NEVER automatic (would need keys unlocked in the background). Declined (advised Nov 17): storing Kalshi/Hyperliquid API keys in the wallet. USDC swap: v1.2 idea via non-custodial atomic swaps only, after a lawyer (custodial swaps = money transmission). Nov 17 later: **payment reminders** (flutter_local_notifications 23: one notification at 9:00 on the due day, no name/amount on the lock screen; iOS permission asked when the first subscription is saved; Android compileSdk 37 + desugaring; CI green) and **Saved addresses** (Gh0st; home tile + Settings + "Saved" on Send; types Exchange/Person/Shop/Other; exchanges typed in, NONE pre-loaded until one lists CAMO; deposit-address-may-change warning; verified on the real iPhone). **Payment requests** (Nov 17, verified on the real iPhone): Receive has amount + note (tx_description) + "Share request" (share_plus); the shared text is "Please pay 2 CAMO · gift" + `https://camocoin.org/pay#<camo: link>` (iMessage shows a clean "CAMO payment request" card; `website/pay.html` + `pay.js` show amount/note/address + OPEN IN GHILLIE; the request stays after `#`, never sent to the server, no network requests); Ghillie registers the `camo:` URL scheme (iOS CFBundleURLTypes + FlutterDeepLinkingEnabled false, Android VIEW intent filter, app_links) and opens Send filled in with "For: <note>" after unlock; monero: links ignored. **Recovery sheet + print (Nov 17, verified on the real iPhone)**: camocoin.org/recovery has blank sheets
       (letter/A4 PDFs); Ghillie has PRINT RECOVERY SHEET on the words screen and on Settings > Recovery words (password
       typed again, or Face ID; only a salted hash of the password is kept in memory while unlocked): one page with the
       words, date made and restore height filled in, built in memory and sent to the system print dialog (pdf/printing
@@ -275,7 +275,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       self-signed cert pinned by SHA-256 in the pairing code, 256-bit secret, 5-strike lockout; phone can only
       status/start (threads capped)/stop; payout fixed on the computer; camod RPC on 127.0.0.1 only;
       `test_rig_agent.py` 15/15 on regtest) + Ghillie Rigs screen (pair by paste/QR, pinned HttpClient with no trusted
-      roots; real-helper test via CAMO_RIG_AGENT); guide: camocoin.org/mine#rigs. **Verified Nov 17 on Anthony's iMac + iPhone**: paired (Universal Clipboard
+      roots; real-helper test via CAMO_RIG_AGENT); guide: camocoin.org/mine#rigs. **Verified Nov 17 on Gh0st's iMac + iPhone**: paired (Universal Clipboard
       paste; macOS asked Python for local-network access: Allow), card showed MINING 1139 H/s 2 of 9 threads, thread
       change from the phone works. Bugs found and fixed that day: his Mac's python3 is **3.7.7** (no removeprefix /
       dict |; the helper is now 3.7+ and test_rig_agent.py takes RIG_PYTHON), Dart sent chunked bodies the helper
@@ -287,7 +287,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       before Ghillie recorded it fill the sheet in automatically; the date is estimated on the phone from the block count
       (60 s) and printed "about <date>" (asking the node for that block would tell it roughly when the wallet was made).
       flutter test 46 pass; native regtest smoke passes with the new check. New engine on the iPhone Nov 18 (nm check = 1).
-      **Nov 18 (Anthony found it): leaving the app closes Settings > Recovery words** (ghillie-mobile PR #2; Sensitive
+      **Nov 18 (Gh0st found it): leaving the app closes Settings > Recovery words** (ghillie-mobile PR #2; Sensitive
       onLeave on hidden/paused, not inactive; covered until gone; 47 tests). **Verified on his iPhone Nov 18** (words gone after
       leaving and reopening).
       **Nov 22: iPhone not found over Wi-Fi** ("unable to connect after 30 seconds"; Xcode Devices: "Disconnected",
@@ -297,7 +297,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       Mac cleanup same day (8 GB, it ran out of memory): Docker removed from login items (start by hand for gitian
       builds), MacKeeper uninstalled, XQuartz background item off, desktop Stacks. Grass (bandwidth sharing) kept by choice.
       The new-wallet setup words screen still only covers itself.
-      Nov 17: Anthony's stagenet test wallet's words were shown in a chat screenshot: test only, never for real coins.
+      Nov 17: Gh0st's stagenet test wallet's words were shown in a chat screenshot: test only, never for real coins.
       Lesson: copying a command from chat overwrites the clipboard (and the simulator's);
       save addresses to a file first (`xcrun simctl pbpaste booted`). Code: PUBLIC repo `thedifference7717-sys/ghillie-mobile`
       (created Nov 13, branch `main`). Plan in its README:
@@ -306,7 +306,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
 - [ ] v1.2 (Q2 2027): built-in BTC↔CAMO atomic swaps; merchant checkout plugins. **Swap plan: `contrib/camo/SWAPS-PLAN.md`**
       (Nov 17): fork eigenwallet/core (GPL-3.0, keep it a separate process from Ghillie); change prefixes, wallet lib -> camo,
       and **monero-oxide's decoy BLOCK_TIME 120 s -> 60 s (privacy-critical)**; regtest -> stagenet -> outside review;
-      lawyer before Anthony runs a maker. USDC later via AthanorLabs/atomic-swap (LGPL-3.0).
+      lawyer before Gh0st runs a maker. USDC later via AthanorLabs/atomic-swap (LGPL-3.0).
       **Nov 17: prototype BUILT and the first BTC<->CAMO swap PASSED** (`happy_path`, regtest, 191 s) in PRIVATE repo
       `thedifference7717-sys/camo-swap` (branch `main`; setup + status in its `CAMO.md`). Build here with
       `CAMO_SWAP_SYSTEM_DEPS=1` (system libs; depends hosts are blocked) and `CARGO_PROFILE_DEV_DEBUG=0` (debug target was
@@ -314,7 +314,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       Docker works in cloud sessions after starting `dockerd`; bitcoin/bitcoin:28.1 + vulpemventures/electrs pulled
       (Docker Hub rate-limits: retry or use mirror.gcr.io); CAMO image `camo-local/camo:dev` = camod + camo-wallet-rpc
       from build/release with ldd libs, FROM scratch, EXPOSE 18080-18083 18089. Nov 17: the 7 tests that failed on Monero test addresses all PASS after the CAMO-address fix; the other 32 docker tests (refund, punish, restarts, concurrent) were started in the cloud session. **Nov 18: all 42 of 42 docker tests PASS** (last one, happy_path_hermes_disabled, 187 s).
-      **Nov 18: FIRST STAGENET SWAP PASSED** on Anthony's Intel iMac (camo-swap CAMO.md has details): `camo-taker`
+      **Nov 18: FIRST STAGENET SWAP PASSED** on Gh0st's Intel iMac (camo-swap CAMO.md has details): `camo-taker`
       (new headless buyer, PR #1, stagenet/regtest only; docker test camo_headless_taker PASS) bought 0.1206 CAMO for
       0.001 testnet3 BTC (coinfaucet.eu) from an `asb` on his local stagenet camod, ~22 min. iMac build 79 min (Homebrew
       cmake/autotools after fresh CLT for macOS 26, rustup 1.92, monero-depends submodule, no fat LTO); fixed the
@@ -329,11 +329,11 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   workflow's stuck test jobs ran for hours. Making the repo public (Nov 10) gives free minutes; or set a budget.
   build.yml now runs only on PRs/main/manual with a 2 h test cap; all workflows cancel superseded runs.
 - Nov 10: history of `camo` and `camo-website` rewritten (git filter-repo, files unchanged) so commits show
-  `Anthony <camocoin@proton.me>` instead of the personal Gmail; old commit IDs in older notes are gone. GitHub: keep email
+  `Gh0st <camocoin@proton.me>` instead of the personal Gmail; old commit IDs in older notes are gone. GitHub: keep email
   private + block pushes exposing it, 2FA (authenticator + passkey). Never commit with a personal email.
 - Oracle (Nov 10): free ARM (A1) servers out of capacity in Chicago for 24 h+; `tools/camo-oracle-server.sh` keeps retrying
-  (run on Anthony's Mac). The free AMD micro is NOT obtainable on his account: CLI gave LimitExceeded (AD-1/2) and
-  NotAuthorizedOrNotFound (AD-3, any image) and the console lists no E2.1.Micro in any AD. Anthony will not pay
+  (run on Gh0st's Mac). The free AMD micro is NOT obtainable on his account: CLI gave LimitExceeded (AD-1/2) and
+  NotAuthorizedOrNotFound (AD-3, any image) and the console lists no E2.1.Micro in any AD. Gh0st will not pay
   (no Pay As You Go upgrade). Free fallback if ARM never frees: Google Cloud always-free e2-micro.
   **Nov 11 decision: stay 100% free** (no paid servers, incl. no $5-7 Hetzner box); keep the Oracle ARM script running.
   Consequence: explorer + pool + 2nd/3rd seed wait for an Oracle ARM server (or a community-run seed node).
@@ -345,22 +345,22 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   "free tier discount" lines, 30 GB standard PD $0.00. Re-check monthly and after the trial ends (~Feb 9, 2027). 1 GB/mo free egress: cap camod upload. 1 GB RAM: install
   the prebuilt binary (deploy-seed-node.sh --binary), don't build on it.
   **Nov 11: stagenet seed node RUNNING** (`deploy-seed-node.sh --binary ~/camod --stagenet --limit-up 16`, camod
-  v1.0.0-845a54633 from the depends CI artifact, copied via scp from Anthony's Mac). Login: `ssh camo-servers@34.171.218.2`
+  v1.0.0-845a54633 from the depends CI artifact, copied via scp from Gh0st's Mac). Login: `ssh camo-servers@34.171.218.2`
   (key camo-servers, passphrase). Port 39740 reachable from the internet (nc test). Seed IP in `get_ip_seed_nodes()`.
-  **Nov 11 ~20:05 UTC: public stagenet chain STARTED.** Anthony mines from his Intel iMac (`~/camo`, Mac depends build
+  **Nov 11 ~20:05 UTC: public stagenet chain STARTED.** Gh0st mines from his Intel iMac (`~/camo`, Mac depends build
   845a54633, `camod --stagenet --add-priority-node 34.171.218.2:39740 --start-mining <Q...> --mining-threads 2`, wallet
   `~/camo/miner-stagenet`, empty password, stagenet only). Height 7 after 3 min, ~944 H/s, 1 outbound peer (the seed).
   Live checks Nov 11: block 1 vout = 489,600 / 54,400 / 96,000 CAMO, unlock_time 61 (`print_block 1`); blocks ~1/min by
   height 20 (difficulty ~33k-45k); miner 2,207.50 CAMO at height 131 (1,205.67 unlocked, ~16.98/block); **first public
   stagenet transaction**: 5 CAMO miner -> `~/camo/friend-stagenet`, fee 0.0012 CAMO, received exactly 5.0.
-  **Nov 12 ~01:35-03:48 UTC: stagenet stalled at height 359** (only miner = Anthony's Mac). Cause: Mac memory full (8 GB,
+  **Nov 12 ~01:35-03:48 UTC: stagenet stalled at height 359** (only miner = Gh0st's Mac). Cause: Mac memory full (8 GB,
   ~5.5 GB of Safari/Claude WebKit pages, 96 MB free, heavy swap); camod showed `mining at 0 H/s`, state "stuck" in `top`.
   Not a CAMO bug (sync_info clean; stop/start_mining and a camod restart didn't help). Fixed by a Mac restart: blocks
   resumed at once. Mining guide must say: mining needs free RAM; check `status` H/s. Until more miners join, any stall on
   his Mac stalls stagenet. **Nov 13: seed #2 RUNNING on AWS** (account `camo-seed`, project email; FREE PLAN: "does not get
   charged", $100 credits, ends ~May 2027 or when credits run out -> plan a replacement before then).
   **Nov 20: AWS console login not working**: the account's root email is NOT camocoin@proton.me ("no account"), and
-  the other address Anthony found is a general Amazon/Builder login, not this account. Seed unaffected. Needed before
+  the other address Gh0st found is a general Amazon/Builder login, not this account. Seed unaffected. Needed before
   Dec 14 (security group: tcp 19749, 80/443 for the explorer): recover via AWS account support (free, no sign-in).
   Never record the email here. Safari can't do AWS sign-in ("Bad request"); use Chrome. EC2 `camo-seed-2`
   (i-056784d10469d8eac), us-east-2 Ohio, t3.micro, Ubuntu 24.04, 30 GB gp3, security group `camo-seed` (22, 39740, 19740),
@@ -368,13 +368,13 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   `deploy-seed-node.sh --binary ~/camod --stagenet --limit-up 16` (camod v1.0.0-fe86eb95c from the depends artifact);
   synced 2138 blocks in 23 s. Both stagenet seeds in `get_ip_seed_nodes()` and website/stagenet.html.
   **Nov 14: phone alarm RUNNING on seed 2** (`contrib/camo/tools/install-alarm.sh <topic> --stagenet`: systemd
-  `camo-alarm`, camo_health.py --watch 120 on the local node, ntfy.sh topic in Anthony's ntfy app (private; not
+  `camo-alarm`, camo_health.py --watch 120 on the local node, ntfy.sh topic in Gh0st's ntfy app (private; not
   recorded here), alerts on WARN/CRIT + recovery). Tested: notifications reach his phone (iOS notifications had to be
   allowed for ntfy). Re-run with --mainnet on mainnet seeds.
   Restart: `~/camo/camod --stagenet --add-priority-node 34.171.218.2:39740 --start-mining
   <miner Q... address> --mining-threads 2` (address in `~/camo/miner-stagenet.address.txt`). Oracle script restarted.
 - Release signing key (Nov 10): `CAMO release signing <camocoin@proton.me>`, ed25519, fingerprint
-  `5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857`, on keys.openpgp.org (verified). Secret key on Anthony's Mac; **USB backup DONE Nov 17**: encrypted stick `CAMO-Keys` (APFS Encrypted, FileVault: Yes, password on paper kept apart) holds `camo/`: release-signing-SECRET.asc (passphrase-locked) + public.asc, revocation cert (.rev), AWS `camo-seed-2.pem`, Google seed key `id_ed25519`(+.pub; the Google login user is camo-servers). **Second copy DONE same day**: `CAMO-Keys-2` (same files, same password), to be kept in another place. Both sticks also hold `github-recovery-codes.txt` (removed from his Downloads) and `repos/` with source snapshots of the private camo-explorer and camo-pool repos (Nov 17).
+  `5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857`, on keys.openpgp.org (verified). Secret key on Gh0st's Mac; **USB backup DONE Nov 17**: encrypted stick `CAMO-Keys` (APFS Encrypted, FileVault: Yes, password on paper kept apart) holds `camo/`: release-signing-SECRET.asc (passphrase-locked) + public.asc, revocation cert (.rev), AWS `camo-seed-2.pem`, Google seed key `id_ed25519`(+.pub; the Google login user is camo-servers). **Second copy DONE same day**: `CAMO-Keys-2` (same files, same password), to be kept in another place. Both sticks also hold `github-recovery-codes.txt` (removed from his Downloads) and `repos/` with source snapshots of the private camo-explorer and camo-pool repos (Nov 17).
 - Project email (Nov 9): **camocoin@proton.me** (Proton Mail, 2FA on; security contact on the site and in SECURITY.md).
 - X account (Nov 10): **@CAMO_Coin** (https://x.com/CAMO_Coin), signed up with the project email, 2FA by authenticator app,
   launch post pinned. Profile photo = app icon crop, header 1500x500 (camo field, wordmark, mainnet date). Linked in the
@@ -389,14 +389,14 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   to 1-3 genuine replies every few days.
 - **Mainnet runbook (Nov 14): `contrib/camo/MAINNET-LAUNCH.md`** (decisions D1-D4, dated timeline to Dec 22). **D1 OPEN,
   IMPORTANT (was): nothing stopped pre-mining mainnet before Dec 15** (public code; a private chain mined for weeks would win at
-  launch). **D1 DONE Nov 14 (Anthony: "fix that asap")**: mainnet-only launch-time rule, see the table above. Tested on a
+  launch). **D1 DONE Nov 14 (Gh0st: "fix that asap")**: mainnet-only launch-time rule, see the table above. Tested on a
   local mainnet node: before launch every mined block is refused ("is dated before the CAMO launch time"); with the clock
   faked to Dec 15 18:05 (`faketime`) the same node mined 11 blocks; stagenet mines normally today; regtest-demo and
   attack_block1.py pass; unit tests unchanged (the `race_condition` test now runs on testnet: it dated blocks at genesis
   time, mainnet refused them, and it hung). PR #47 merged. Residual: up to ~2 h head start for someone who dates blocks just after 18:00.
-  **D2-D4 decided Nov 15 (Anthony: "yes to all three")**: both seeds (Google 34.171.218.2, AWS 3.134.132.214) switch to
+  **D2-D4 decided Nov 15 (Gh0st: "yes to all three")**: both seeds (Google 34.171.218.2, AWS 3.134.132.214) switch to
   mainnet on Dec 14 (stagenet then only on volunteers' machines); Google seed `--limit-up 4`; AWS seed `--public-rpc` on 19749.
-  **Dec 5: v1.0.1 launch-day clock rule** (private report by "Netzfehler", Anthony: "go v1.0.1"): with the 2-hour
+  **Dec 5: v1.0.1 launch-day clock rule** (private report by "Netzfehler", Gh0st: "go v1.0.1"): with the 2-hour
   future limit, blocks dated 18:00-20:00 could be pre-mined days ahead (first block 18:00, the rest 20:00 keeps
   difficulty at work*60/7200: ~1,100 blocks for 1e6 hashes, ~2,800 for 1e12) and released at 18:00; and only miners with
   clocks set ahead could mine from 16:00 (a correct-clock node rejects its own blocks). Fix: mainnet, until launch+2 h by
@@ -405,7 +405,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   v1.0.0, refused by v1.0.1; honest launch blocks accepted; a 3.5-min-fast miner refused; after 20:00 normal 2-hour
   rule. Side effect (Monero behavior): a refused block blocks the sending host for 24 h (in memory, cleared by a
   restart), so clocks must be right at launch. Website/FAQ/runbook now say mining opens at 18:00.
-  **Nov 16 (Anthony: "yes, announce 16:00")**: website (home, mine, FAQ), ANNOUNCE-DRAFT and the runbook say openly that
+  **Nov 16 (Gh0st: "yes, announce 16:00")**: website (home, mine, FAQ), ANNOUNCE-DRAFT and the runbook say openly that
   mining effectively opens ~16:00 UTC (blocks dated 18:00+ accepted up to 2 h early), so nobody has an insider edge.
 - Launch tooling: `contrib/camo/STAGENET-LAUNCH.md` (Nov 10 runbook), `tools/set_seed_nodes.py` (seed IPs into code +
   website in one step), `ANNOUNCE-DRAFT.md` (BitcoinTalk draft, not posted), `website/faq.html` (published Nov 5).
@@ -416,7 +416,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
 
 ## Handoff (Nov 3, 2026, from the claude.ai cloud session)
 Work moves to Claude Code from here; that session stops editing this repo.
-- Docs (claude.ai artifacts, private to Anthony): white paper https://claude.ai/artifact/DWmFzRRjgYfXJ53bTX5H7d ·
+- Docs (claude.ai artifacts, private to Gh0st): white paper https://claude.ai/artifact/DWmFzRRjgYfXJ53bTX5H7d ·
   launch roadmap https://claude.ai/artifact/Afc9iNZRfzU3dqgiZ3QsDc · logo canvas https://claude.ai/artifact/RrMKu9mj5zbZPte1fEREni ·
   website design https://claude.ai/artifact/QB6piNbZWjL9suC5Kvfirw. Keep them in sync with code decisions.
 - Launch rehearsal: `bash contrib/camo/stagenet-rehearsal.sh` (3 local stagenet nodes, real difficulty, ~80 min).
@@ -447,7 +447,7 @@ Work moves to Claude Code from here; that session stops editing this repo.
   **Nov 24: public status feed (the Seals' HOLD flag)**: camo_health.py --status-file writes OK / CAUTION / HOLD JSON
   (HOLD = possible double-spend, split, deep CRIT reorg/competing chain, sticky 2 h; CAUTION = reorg, burst,
   hashrate, timestamps, vanished tx, sticky 30 min; clear by hand: `sudo touch /run/camo-status/clear-hold`).
-  publish_status.sh pushes it (on change + 30 min heartbeat) to the public repo camo-status (Anthony creates it;
+  publish_status.sh pushes it (on change + 30 min heartbeat) to the public repo camo-status (Gh0st creates it;
   seeds get write-only deploy keys there, never to camo/website): seed1 = Google, seed2 = AWS.
   install-alarm.sh `--status seedN` sets it all up. Website status.html (live, text-only rendering, CSP connect-src
   raw.githubusercontent.com) + NETWORK STATUS footer link. Tests: rules 39/39, test_double_spend.sh 4/4 (HOLD on,
@@ -462,17 +462,17 @@ Work moves to Claude Code from here; that session stops editing this repo.
   **HOLD DRILL PASSED Nov 24 (stagenet)**: `sudo touch /run/camo-status/drill` on seed 2 -> phone alarm "DRILL" ->
   camo-status "seed2: HOLD" within ~1 min -> status.html red "HOLD · DRILL" (~5 min: raw.githubusercontent caches
   300 s) -> `sudo touch /run/camo-status/clear-hold` -> phone "back to OK" -> page ALL CLEAR. Repeat on mainnet Dec 14.
-  Nov 24 (Anthony away, "make this great"): AWS fallback D5 in MAINNET-LAUNCH (`--public-rpc-port`, explorer over Tor
+  Nov 24 (Gh0st away, "make this great"): AWS fallback D5 in MAINNET-LAUNCH (`--public-rpc-port`, explorer over Tor
   first); FAQ, [ANN] draft and white paper mention the HOLD flag; `contrib/camo/EXCHANGE-GUIDE.md` for exchanges/pools
   (facts checked against cryptonote_config.h, confirmations policy, status-feed snippet tested against the live feed).
   AWS: account ID read from the seed's instance metadata; the Nov 13 "Welcome to AWS" mail is in the project inbox but
   root sign-in with that address still says "does not exist"; recovery via the AWS account-support form (to confirm).
-  **Nov 25: Seal mascots** (Anthony: "way better"): three original blocky robots in ghillie suits, in action poses with
+  **Nov 25: Seal mascots** (Gh0st: "way better"): three original blocky robots in ghillie suits, in action poses with
   elbow/knee joints: Seal Watch (radar dish, one lens eye, heartbeat badge, amber), Seal Code (two antennas, `< >`
   eyes, code screen, mint), Seal Scout (twigs, spyglass, magnifier badge, amber). Not LEGO figures (protected design):
   own shapes. `contrib/camo/branding/seals/make_seals.py` redraws them (fixed seeds); `website/assets/seals/*.svg`;
   "Meet the Seals" on status.html (3 cards desktop, stacked on phones).
-  **Nov 25: first Seals post on X** (@CAMO_Coin, posted by Anthony): "Meet the Seals, CAMO's watch team..." + banner
+  **Nov 25: first Seals post on X** (@CAMO_Coin, posted by Gh0st): "Meet the Seals, CAMO's watch team..." + banner
   "ON WATCH." (2400x1350, the three Seals, link camocoin.org/status.html; made from the site's fonts and the mascot SVGs).
   **Nov 26: upstream fixes** (check_upstream.sh: release-v0.18 still v0.18.5.4 = our base, 0 new; master fixes since
   our last merge): cherry-picked -x 5a0757e40 (epee TCP accept hardening), a3ba0122c (multisig participant count),
@@ -487,16 +487,16 @@ Work moves to Claude Code from here; that session stops editing this repo.
   so camo-swap now carries a patched copy: vendor/electrum-client (CAMO-PATCH.md: wait at most 1 s, then retry; no
   protocol or crypto change). Patched build: all 55/55 docker tests PASS, no hangs. Seal gate unchanged.
   Docker suite tip: delete each test binary after its run (target/debug/deps/<test>-*), or the disk fills.
-  **Nov 27: [ANN] draft APPROVED by Anthony** ("i like it"). Post ~Dec 1 in Altcoin Announcements as CAMO_Coin.
+  **Nov 27: [ANN] draft APPROVED by Gh0st** ("i like it"). Post ~Dec 1 in Altcoin Announcements as CAMO_Coin.
   Newbie rank cannot post images: use ANNOUNCE-BBCODE-NOIMG.txt (images as links) unless the rank allows [img].
-  Nov 27: Anthony's BitcoinTalk rank is Newbie -> post the NOIMG copy.
+  Nov 27: Gh0st's BitcoinTalk rank is Newbie -> post the NOIMG copy.
   **Nov 27: second stagenet swap PASSED** (camo-swap PR #9): iMac updated from the GitHub ZIP (rsync over ~/camo-swap,
   keeping target/ and monero-sys/monero*), rebuild 9 min; asb with fixed_price_btc 0.001 + seal_watch_urls ("network OK,
   quoting again"); camo-taker bought 0.0946 CAMO for 0.0001 tBTC in ~34 min. First live run of 5.0.5, fixed price, Seal gate.
-  **Nov 30: QUANTUM-PLAN.md** (Anthony: front-run the quantum worry): follow Monero's audited path (FCMP++/Carrot, then its
+  **Nov 30: QUANTUM-PLAN.md** (Gh0st: front-run the quantum worry): follow Monero's audited path (FCMP++/Carrot, then its
   PQ migration), never homemade PQ crypto; early warning (Bitcoin P2PK canary coins, research milestones), WATCH/PREPARE/ACT
   levels, playbook, wording rules (never "quantum-resistant"). Canary watch not built yet (after launch).
-  **Nov 30: Seals roster LOCKED: 11 Seals** (Anthony: "1 leader, 10 other members"; SEALS.md): Command (leader, daily
+  **Nov 30: Seals roster LOCKED: 11 Seals** (Gh0st: "1 leader, 10 other members"; SEALS.md): Command (leader, daily
   brief) + Watch, Code, Scout, Ledger, Vault, Harbor (+ Forge, Market, Echo, Quantum after launch). Built today:
   Seal Ledger in camo_health.py (per-block emission vs the curve, hourly total vs max; CRIT -> HOLD; feed "supply"),
   Seal Harbor disk check (--disk /), seal_harbor.py + seal_vault.py run by camo-status workflow seals.yml (Harbor
@@ -504,63 +504,63 @@ Work moves to Claude Code from here; that session stops editing this repo.
   servers, cert 71 days, both seeds reachable; release key OK, no releases yet). PRs #125, #126. Tests: rules 55/55,
   test_camo_health.sh ALL PASS, double-spend 6/6, test_seal_harbor 15/15, test_seal_vault 14/14 (real gpg).
   Nov 30: Seal Command LIVE: scheduled daily (fresh session, push; schedule in camo-seals ops/); first brief ALL CLEAR. Scheduled
-  tasks need the private repo set as their Repository (Claude app > Scheduled > Edit), done by Anthony for Command,
+  tasks need the private repo set as their Repository (Claude app > Scheduled > Edit), done by Gh0st for Command,
   Code, Scout; their runs push to claude/* branches, Command reads all branches. seals.yml also runs on seed-feed
   pushes (GitHub's hourly cron had not fired in 9 h). **Mascots: 8 new Seals** (make_seals.py; first 3 unchanged) +
   peek crops; website: Seals sneak behind and peek over 17 text boxes on 8 pages (seals.js + CSS, CSP-safe,
   reduced-motion still), Meet the Seals shows all 11 (camo PR #129, camo-website PR #9).
-  **Nov 30: second X post** (posted by Anthony): "The Seals have grown: 11 robots..." + 32 s clip of the Seals peeking
+  **Nov 30: second X post** (posted by Gh0st): "The Seals have grown: 11 robots..." + 32 s clip of the Seals peeking
   on camocoin.org (frame-by-frame capture, 1920x1080; file in camo-seals media/camo-seals-on-watch.mp4).
-  **Nov 30: COMPLIANCE.md** (Anthony: privacy coins being delisted): "privacy by default, proof by choice": selective
+  **Nov 30: COMPLIANCE.md** (Gh0st: privacy coins being delisted): "privacy by default, proof by choice": selective
   disclosure toolkit (tx/spend/reserve proofs, tx key, view-only audit), what exchanges do instead of chain analytics
   (KYC, per-customer subaddresses, proofs on request, Travel Rule off-chain), rules landscape (hedged), wording, lawyer
   questions (incl. the wrapped-CAMO idea: not now). Proof files renamed monero_* -> camo_* (simplewallet strings).
   New test tools/test_proofs.sh: ALL PASS (8 checks on regtest; view-only wallet only makes an unsigned txset).
   FAQ: "Will exchanges list CAMO?". SWAPS-PLAN: one-tap CAMO <-> USDC via BTC (buy direction buildable on camo-swap;
   sell direction needs a reverse maker or another design + review; BTC <-> USDC non-custodial, THORChain-style).
-  **Dec 1: BitcoinTalk [ANN] POSTED** by Anthony (CAMO_Coin, Newbie, no-image BBCode via curl|pbcopy, 14:51 UTC):
+  **Dec 1: BitcoinTalk [ANN] POSTED** by Gh0st (CAMO_Coin, Newbie, no-image BBCode via curl|pbcopy, 14:51 UTC):
   https://bitcointalk.org/index.php?topic=5601453.0 . Linked in the site footers and FAQ; added to Seal Scout's official list.
   Seal Command's first scheduled brief ran Dec 1.
-  **Dec 1: roadmap after launch decided** (Anthony: "123456"; ROADMAP.md): Ghillie private by default (Tor, fresh
-  subaddress per receive), FCMP++ fast-follow, bug bounty from the marketing wallet (terms await Anthony's OK), one-click
+  **Dec 1: roadmap after launch decided** (Gh0st: "123456"; ROADMAP.md): Ghillie private by default (Tor, fresh
+  subaddress per receive), FCMP++ fast-follow, bug bounty from the marketing wallet (terms await Gh0st's OK), one-click
   node + node map, spy-node watch in Seal Watch, private shop checkout. Home timeline updated.
-  **Dec 1: bug bounty terms APPROVED** (Anthony "k"): SECURITY.md, from launch; up to 5,000 / 2,000 / 500 CAMO from the
+  **Dec 1: bug bounty terms APPROVED** (Gh0st "k"): SECURITY.md, from launch; up to 5,000 / 2,000 / 500 CAMO from the
   marketing wallet, 2027 budget 15,000 CAMO; stagenet/regtest testing only; Monero-shared bugs also go to Monero.
   **Dec 1: code-freeze checks.** check_upstream: release-v0.18 still v0.18.5.4; cherry-picked -x dba90f0a1 (epee TLS
   write-queue data race) and d1671f3d5 (wipeable_string rejects NUL in hex). Tests on that build: unit 1276 + 7 known;
   regtest-demo; test_proofs 8/8; test_camo_health ALL PASS; double-spend 6/6; attack_block1 4/4; rig agent; seal tools;
   stagenet-rehearsal PASS (first 20 blocks avg 36 s, last 20 avg 62 s; spend 5 CAMO received; 3 nodes agree at 86).
   Seeds (Nov 15), allocation header (sha256 15920c44...), version 1.0.0, empty checkpoints: confirmed.
-  **Dec 1: founder/marketing wallet check PASSED** (Anthony's Mac, regtest, Wi-Fi off while seeds were typed, temp
+  **Dec 1: founder/marketing wallet check PASSED** (Gh0st's Mac, regtest, Wi-Fi off while seeds were typed, temp
   wallets deleted): founder seed -> CdffG2..., 489,600 at height 1; marketing seed -> Cfbe7E..., 54,400 at height 1.
   View keys written on paper (to publish at launch, as the [ANN] says). Note: with --password "" the CLI needs
   `set ask-password 0` before refresh, or key-image computation fails.
-  **Dec 4: v1.0.0 tagged** (efebe06ad, signed; tagger Anthony <camocoin@proton.me>); release builds running on GitHub and the iMac.
+  **Dec 4: v1.0.0 tagged** (efebe06ad, signed; tagger Gh0st <camocoin@proton.me>); release builds running on GitHub and the iMac.
   **Dec 4: quantum-safe release key created** on the iMac (SLH-DSA-SHA2-256s, fingerprint 573180D3 ... 9CE072FF;
   test signature GOOD; backed up on both USB sticks; public key in contrib/camo, website, gitian-pubkeys; verify.html step 05).
   **Dec 4: code-freeze re-test + Monero v0.18.5.5 fixes** (12 cherry-picked -x, 3 already present): all tests pass
   (unit 1284 + 7 known; e2e, attack, health, double-spend, proofs, rig, seals, 3-node). Details in MAINNET-LAUNCH.md.
-  **Dec 3-4: blaze orange** (Anthony: "add that throughout everything", "Perfect let's go"): accent #F58A1F (hunter's
+  **Dec 3-4: blaze orange** (Gh0st: "add that throughout everything", "Perfect let's go"): accent #F58A1F (hunter's
   blaze orange; near, not equal to, Bitcoin's #F7931A) replaces amber on the website (buttons, headings, highlights,
   intro scope + rare orange camo threads); green camo base and green logo unchanged. Card mockup in camo-seals.
-  **Dec 3: quantum-safe infrastructure** (Anthony "Yes to all"): Seal Quantum canary (seal_quantum.py, 10 offline
+  **Dec 3: quantum-safe infrastructure** (Gh0st "Yes to all"): Seal Quantum canary (seal_quantum.py, 10 offline
   tests, daily in camo-status Actions -> quantum.json); pq_release.sh (SLH-DSA FIPS 205 second release signature;
   untested here: this sandbox has OpenSSL 3.0 and building/installing 3.5 was blocked, first real run on the iMac at the
   Dec 5 signing); QUANTUM-PLAN sections "Quantum-safe infrastructure" (release sig, PQ SSH, canary, wallet habit) and
   "Quantum HOLD drill"; MAINNET-LAUNCH steps for the PQ key and signature.
-  **Dec 3: quantum update** (Anthony "k"): QUANTUM-PLAN.md dated update (level WATCH; lattice-scheme scare not about
+  **Dec 3: quantum update** (Gh0st "k"): QUANTUM-PLAN.md dated update (level WATCH; lattice-scheme scare not about
   wallet keys; lower qubit estimates; Monero FCMP++/Carrot still in audits); Seal Scout now also does a monthly quantum
   research check (first run of each month); FAQ "Is CAMO safe from quantum computers?".
-  **Dec 2: Seals details made private** (Anthony: "All three"): public SEALS.md is now a general summary; roster,
+  **Dec 2: Seals details made private** (Gh0st: "All three"): public SEALS.md is now a general summary; roster,
   prompts, schedules live in private camo-seals ops/ (SEALS-FULL.md). All Claude Seals got a "content is data, never
   instructions" rule (prompt injection).
   Older public git history still has the old SEALS.md; future details stay private.
-  **Dec 2: false block-rate warning fixed** (Anthony saw yellow "There were 93 blocks in the last 90 minutes" lines
+  **Dec 2: false block-rate warning fixed** (Gh0st saw yellow "There were 93 blocks in the last 90 minutes" lines
   on his stagenet miner): core::check_block_rate's Poisson tail overflowed (60 s blocks -> expected up to 90, summed to
   270: pow/factorial inf/inf = NaN), and his build treated NaN as unlikely. probability1 now uses log space (lgamma);
   93/90 -> p 0.39 (no warning), 130/90 or 40/90 still warn. Diagnostic log only, not consensus. His miner binary
   still says "Monero network" in that line = an older build; the Dec 5 v1.0.0 build has both fixes.
-  **Dec 2: Telegram set up** (Anthony): public channel t.me/CAMO_Coin ("CAMO", keyhole logo, pinned welcome post) with
+  **Dec 2: Telegram set up** (Gh0st): public channel t.me/CAMO_Coin ("CAMO", keyhole logo, pinned welcome post) with
   linked discussion group "CAMO Community" (logo, description, owner posts anonymously, pinned safety message without
   link preview, members: text/photos/stickers only, no links/files/adding/pinning, slow mode 10 s, Rose bot admin with
   math captcha, unsolved after 5 min = kicked). Linked from website footers, FAQ official accounts, Seal Scout prompt.
@@ -573,9 +573,9 @@ Work moves to Claude Code from here; that session stops editing this repo.
   wallets, `make_allocation.py` into the header temporarily, rebuild (~30 s), run with `CAMO_TEST_KEYS_DIR`, then
   `git checkout` the header and rebuild; the script now exits non-zero on any failed check (against the real build it
   correctly fails the wallet checks). Never commit a test allocation header.
-- Free next steps, in order: (1) ~~website~~ done Nov 3, see Status; (2) ~~block explorer~~ built and tested Nov 3 (repo `camo-explorer`), needs hosting; (3) ~~mining pool~~ built and tested Nov 3 (repo `camo-pool`), needs hosting; (4) Windows/Mac/Linux release builds via `contrib/depends`: GitHub Actions workflow `ci/gh-actions/depends` (Run workflow, or any push) uploads `camo-<platform>-<commit>` artifacts (camod, camo-wallet-cli, camo-wallet-rpc, LICENSE, SHA256SUMS) for x86_64/aarch64 Linux, Win64, Intel/Apple-Silicon Mac. Unsigned test builds; signed releases need gitian + Anthony's GPG key. (Cloud sessions can't run depends locally: the source hosts are blocked, only GitHub is reachable.);
+- Free next steps, in order: (1) ~~website~~ done Nov 3, see Status; (2) ~~block explorer~~ built and tested Nov 3 (repo `camo-explorer`), needs hosting; (3) ~~mining pool~~ built and tested Nov 3 (repo `camo-pool`), needs hosting; (4) Windows/Mac/Linux release builds via `contrib/depends`: GitHub Actions workflow `ci/gh-actions/depends` (Run workflow, or any push) uploads `camo-<platform>-<commit>` artifacts (camod, camo-wallet-cli, camo-wallet-rpc, LICENSE, SHA256SUMS) for x86_64/aarch64 Linux, Win64, Intel/Apple-Silicon Mac. Unsigned test builds; signed releases need gitian + Gh0st's GPG key. (Cloud sessions can't run depends locally: the source hosts are blocked, only GitHub is reachable.);
   (5) mining guide, FAQ, BitcoinTalk announcement; (6) Ghillie mockups incl. remote mining control.
-- Needs Anthony: 3 seed servers (Oracle Always Free can host 2 small ARM ones for stagenet; plan 1 paid server before
+- Needs Gh0st: 3 seed servers (Oracle Always Free can host 2 small ARM ones for stagenet; plan 1 paid server before
   mainnet), making the repo public on Nov 10.
 - Building on macOS may fail with new Homebrew Boost (see Build). A Linux environment (Claude Code on the web,
   a Linux VM or a seed server) is the reliable place to build and run the tests.
