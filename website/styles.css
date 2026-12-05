@@ -213,6 +213,7 @@ pre code{background:none;border:0;padding:0;font-size:13px;color:var(--text);whi
 .faq dt{font-family:var(--display);font-weight:700;font-size:18px;color:var(--text);margin-top:12px}
 .faq dd{margin:0}
 @media (max-width:560px){.doc{padding-top:36px}.doc-sec h2{flex-direction:column;gap:6px}}
+.dl-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-family:var(--mono);font-size:14px}
 .card-link{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:13px;letter-spacing:.08em}
 .doc-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:760px){.doc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

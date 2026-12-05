@@ -59,7 +59,9 @@ Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md
   Nov 21 (camo-swap PR #6, try it live on stagenet); before a real maker: outside review, lawyer.
 - BitcoinTalk [ANN] POSTED Dec 1: https://bitcointalk.org/index.php?topic=5601453.0; Telegram channel t.me/CAMO_Coin + linked group "CAMO Community" (Dec 2: anonymous admin, pinned safety msg, Rose captcha, links off) (reply to questions there; marketing
   posts await Anthony's approval, campaign doc in PROJECT-LOG.md).
-- Signed release: rehearsed Nov 19 (iMac = GitHub on all 9 files; practice signing OK); real one at code freeze Dec 5.
+- **v1.0.0 RELEASED Dec 4** (GitHub release, 9 archives + SHA256SUMS.asc/.slhdsa; iMac gitian = GitHub on all files inside the
+  archives; GitHub names archives `efebe06ad` because actions/checkout makes the tag lightweight). **Ghillie v0.9.0 released Dec 5**
+  (ghillie tag push -> CI draft release -> sign SHA256SUMS on the iMac -> publish). Download links live on camocoin.org.
   Explorer: prebuilt + deploy ready (PR #94), needs AWS console (ports 80/443) or another host.
 - AWS seed account: console login lost (root sign-in with the inbox that got the AWS welcome mail says "does not
   exist"); recovery form SENT Nov 24, awaiting reply. Fallback if still locked Dec 12:
