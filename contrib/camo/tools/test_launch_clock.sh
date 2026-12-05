@@ -9,7 +9,8 @@ ADDR=CdffG2fKbjRKAPaePe7DJU5eja5CvpLtqByQtzegwKawKYifqATBXkFAivzmGyM4meVzGRkF7d6
 C="--non-interactive --no-igd --no-zmq --log-level 1 --disable-dns-checkpoints --check-updates disabled --db-sync-mode fastest"
 up(){ for i in $(seq 90); do curl -s -m 3 127.0.0.1:$1/get_info | grep -q height && return 0; sleep 1; done; return 1; }
 height(){ curl -s -m 3 127.0.0.1:$1/get_info | python3 -c 'import sys,json;print(json.load(sys.stdin).get("height",0))' 2>/dev/null || echo 0; }
-stop(){ curl -s 127.0.0.1:$1/stop_daemon >/dev/null; for i in $(seq 30); do pgrep -f "data-dir $W/$2" >/dev/null || return; sleep 1; done; }
+stop(){ curl -s -m 5 127.0.0.1:$1/stop_daemon >/dev/null; for i in $(seq 20); do pgrep -f "data-dir $W/$2" >/dev/null || return; sleep 1; done
+  pkill -9 -f "data-dir $W/$2"; sleep 2; }
 fail=0
 case_(){ # name miner_clock receiver_clock expect(accept|refuse)
   rm -rf "${W:?}"/m "${W:?}"/r
