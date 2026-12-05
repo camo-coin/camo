@@ -72,7 +72,7 @@ def release_findings(tag, assets, signed_sums, actual, plain_sums=None):
     downloaded files (may be partial); plain_sums: the unsigned SHA256SUMS, if published."""
     out = []
     for name in sorted(assets):
-        if name in ('SHA256SUMS', 'SHA256SUMS.asc'):
+        if name in ('SHA256SUMS', 'SHA256SUMS.asc', 'SHA256SUMS.slhdsa'):   # the hash list and its two signatures
             continue
         if name not in signed_sums:
             out.append((WARN, 'release', '%s: %s is not in the signed hash list' % (tag, name)))
