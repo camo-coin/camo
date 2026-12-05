@@ -44,6 +44,10 @@ jobs:
       with:
         submodules: recursive
         fetch-depth: 0
+    - name: restore annotated tags
+      # actions/checkout turns the checked-out tag into a lightweight one, so `git describe` in the gitian recipe
+      # fell back to the commit and named the archives camo-*-<commit> instead of camo-*-v1.0.0 (Dec 4).
+      run: git fetch --force --tags origin
     - name: prepare
       run: |
         sudo apt update

@@ -107,11 +107,13 @@ allows 22, 19740, 39740 and 39749. Without the console:
   `camo-release-pq.key` on both USB sticks; publish `camo-release-pq.pub` + fingerprint (repo + verify.html).
 
 ### Dec 7: signed release
-- [ ] GitHub release `v1.0.0`: Linux/Windows/macOS packages, `SHA256SUMS`, `SHA256SUMS.asc` (signed with
+- [x] Dec 4: DONE (9 archives from the iMac gitian build, contents identical to GitHub's build of the tag; signed with
+  GPG + SLH-DSA; published by Anthony; links on camocoin.org). Was: GitHub release `v1.0.0`: Linux/Windows/macOS packages, `SHA256SUMS`, `SHA256SUMS.asc` (signed with
   `5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857`). Website download page links them.
   Plus `SHA256SUMS.slhdsa`, the quantum-safe SLH-DSA signature: `pq_release.sh sign ~/camo-pq/camo-release-pq.key
   SHA256SUMS`, checked with `pq_release.sh verify`.
-- [ ] Ghillie desktop 0.9 builds against v1.0.0 (bundled `camod`), uploaded next to it.
+- [x] Dec 5: Ghillie desktop v0.9.0 released (engine = camo v1.0.0 efebe06ad, bundled `camod`; tag -> CI draft -> signed
+  SHA256SUMS (GPG + SLH-DSA) -> published; links on camocoin.org).
 
 ### Dec 14: seeds to mainnet (about 1 hour, one step at a time)
 For each seed (Google: `ssh camo-servers@34.171.218.2`; AWS: `ssh -i ~/.ssh/camo-seed-2.pem ubuntu@3.134.132.214`),
@@ -183,7 +185,7 @@ Full roster, schedules and prompts: private (camo-seals `ops/`); public summary 
 - [x] Nov 22 (Anthony: "start seal code and scout"): weekly scheduled tasks, fresh session each, push notification:
       Seal Code and Seal Scout weekly (exact schedules private). Prompts in
       camo-seals `ops/SEALS-FULL.md`. They run without connector tools, so GitHub alerts/PR checks may be partial (they say so).
-- [ ] Dec 10-22: switch both to daily (Anthony's OK), back to weekly after.
+- [x] Dec 5 (Anthony: "ok"): both daily now until Dec 22, back to weekly on Dec 23 (reminder set).
 
 ## If something goes wrong: the panic page
 **The CAMO chain cannot be paused** (by design: no one controls it, and a pause switch would be a consensus change and a

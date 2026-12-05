@@ -41,6 +41,7 @@ sums = v.parse_sums('%s  camo-linux.tar.bz2\n%s *camo-win.zip\n# comment\n' % (H
 check('hash list parses (text and binary mode)', sums == {'camo-linux.tar.bz2': H1, 'camo-win.zip': H2}, sums)
 assets = ['camo-linux.tar.bz2', 'camo-win.zip', 'SHA256SUMS', 'SHA256SUMS.asc']
 check('matching release is clean', v.release_findings('v1', assets, sums, dict(sums), dict(sums)) == [])
+check('the quantum-safe signature file is not a release file', v.release_findings('v1', assets + ['SHA256SUMS.slhdsa'], sums, dict(sums), dict(sums)) == [])
 f = v.release_findings('v1', assets, sums, {'camo-linux.tar.bz2': 'c' * 64})
 check('a replaced file is CRIT', [x[0] for x in f] == [v.CRIT] and 'replaced' in f[0][2], f)
 f = v.release_findings('v1', assets + ['extra.exe'], sums, {})
