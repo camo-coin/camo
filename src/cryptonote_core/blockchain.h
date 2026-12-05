@@ -1464,6 +1464,12 @@ namespace cryptonote
     bool camo_launch_time_ok(uint64_t height, uint64_t timestamp) const;
 
     /**
+     * @brief CAMO launch-day clock rule: false if, during the first hours after the mainnet launch (by this node's
+     * clock), a block is dated more than CAMO_LAUNCH_FUTURE_TIME_LIMIT ahead of this node's clock
+     */
+    bool camo_launch_future_ok(uint64_t timestamp) const;
+
+    /**
      * @brief reverts the blockchain to its previous state following a failed switch
      *
      * If Blockchain fails to switch to an alternate chain when it means

@@ -234,9 +234,16 @@ namespace config
   std::string const GENESIS_TX = "013c01ff0001ffffffffffff030285b25ce9bfe1bd22e140fbc73a4bcd54475d32ea2504a08d347abdf32bc5e19221012b84594df9b28cb785a590c2718b24549b15dabea0253f27c20a7489b3d7dc5e"; // burned genesis (no allocation here; see camo_allocation.h)
   uint32_t const GENESIS_NONCE = 7171;
   // CAMO fair launch: on mainnet every block after genesis must be dated at or after Dec 15 2026 18:00 UTC.
-  // Blocks dated more than 2 hours ahead are already refused (CRYPTONOTE_BLOCK_FUTURE_TIME_LIMIT), so nobody can
-  // pre-mine a chain before launch and publish it later. Mainnet only; testnet, stagenet and regtest are unaffected.
+  // With the launch-day clock rule below, nobody can pre-mine a chain before launch and publish it later.
+  // Mainnet only; testnet, stagenet and regtest are unaffected.
   uint64_t const CAMO_LAUNCH_TIMESTAMP = 1797357600;
+  // CAMO launch-day clock rule (v1.0.1, after a private report on Dec 5): until 2 hours after the launch time (by the
+  // node's own clock), a mainnet block may be dated at most 2 minutes ahead of the node's clock instead of 2 hours.
+  // Otherwise blocks dated 18:00-20:00 could be mined days in advance and released at 18:00 (pre-mine), and only
+  // miners with clocks set ahead could mine from 16:00. Same kind of check as CRYPTONOTE_BLOCK_FUTURE_TIME_LIMIT:
+  // a block refused for this is not marked invalid and is accepted once the node's clock has caught up.
+  uint64_t const CAMO_LAUNCH_FUTURE_TIME_LIMIT = 60*2;
+  uint64_t const CAMO_LAUNCH_STRICT_PERIOD = 60*60*2;
 
   // Hash domain separators
   const char HASH_KEY_BULLETPROOF_EXPONENT[] = "bulletproof";
