@@ -1,7 +1,7 @@
 # Signed, reproducible CAMO releases (gitian)
 
 Goal for **Dec 7, 2026**: anyone can rebuild the release from the tagged source, get byte-identical files,
-and check that Anthony's GPG key signed the same hashes. This file is the CAMO-specific checklist; the
+and check that Gh0st's GPG key signed the same hashes. This file is the CAMO-specific checklist; the
 generic tool docs are [DOCKRUN.md](DOCKRUN.md) (Docker, recommended) and [README.md](README.md) (LXC/KVM).
 
 What's already set up in this repo:
@@ -15,12 +15,12 @@ What's already set up in this repo:
 
 Monero's own release tags (`v0.18.x`) are still in this repo. **Never build or sign those as CAMO.**
 
-## One-time setup (Anthony)
+## One-time setup (Gh0st)
 
 **Done Nov 10:** release key `CAMO release signing <camocoin@proton.me>`, ed25519, fingerprint
-`5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857`, expires 2030-11-10, published on keys.openpgp.org (email verified), in `gitian-pubkeys/camo-release.asc` and on the website (`assets/camo-release.asc`). Created with GPG Suite on Anthony's Mac.
+`5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857`, expires 2030-11-10, published on keys.openpgp.org (email verified), in `gitian-pubkeys/camo-release.asc` and on the website (`assets/camo-release.asc`). Created with GPG Suite on Gh0st's Mac.
 Done since: two encrypted USB backups of the secret key (Nov 17) and the signatures repo (Nov 12).
-**Second builder without a paid server:** an Intel Mac with Docker Desktop works (Nov 18: Anthony's iMac, Docker
+**Second builder without a paid server:** an Intel Mac with Docker Desktop works (Nov 18: Gh0st's iMac, Docker
 Preferences > Resources 6 CPUs / 6 GB; `OPT="-c -j 6 -m 5000"`; `getent` / socket handled by dockrun.sh). **Use `OPT="-c -j 2 -m 5000"`** on 8 GB (more jobs ran out of
 memory). If apt can't reach archive.ubuntu.com, switch the target image's mirror (same packages, same hashes):
 ```
@@ -36,7 +36,7 @@ EOF2
 1. **GPG key** (on your own computer; the private key never leaves it and is never shared with anyone,
    including Claude):
    ```bash
-   gpg --quick-gen-key "Anthony (CAMO release signing) <your-release-email>" ed25519 sign 2y
+   gpg --quick-gen-key "Gh0st (CAMO release signing) <your-release-email>" ed25519 sign 2y
    gpg --armor --export <fingerprint> > thedifference7717-sys.asc
    ```
    Back the key up offline (e.g. `gpg --export-secret-keys --armor` onto a USB stick kept somewhere safe).

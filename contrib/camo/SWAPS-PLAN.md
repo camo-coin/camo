@@ -33,7 +33,7 @@ are refunded. Nobody holds anyone else's coins: no exchange, no custody, no acco
 `https://github.com/AthanorLabs/atomic-swap` (XMR ↔ ETH and ERC-20 tokens such as USDC, Go, LGPL-3.0). Same idea,
 same changes (prefixes, 60 s blocks). Do it after BTC works. Note: USDC can be frozen by its issuer; BTC cannot.
 
-## One tap: CAMO ↔ USDC through BTC (planned Nov 30, Anthony: "can we build that one tap?")
+## One tap: CAMO ↔ USDC through BTC (planned Nov 30, Gh0st: "can we build that one tap?")
 Goal: in Ghillie, one button "Sell CAMO for USDC" (and "Buy CAMO with USDC"), with no exchange account and nobody
 holding the user's coins. Two hops, run one after the other by Ghillie, with one progress screen:
 
@@ -66,7 +66,7 @@ direction first, sell direction after its review.
 4. **Outside security review** of our changes (especially the decoy block-time change).
 5. Ghillie integration: Ghillie runs or talks to the taker; "0.25% Ghillie fee on swaps" (decided Nov 3) needs care:
    a fee output must not fingerprint swap transactions, the same reason sends have no fee.
-6. Makers: someone must offer liquidity. **Talk to a crypto lawyer before Anthony runs a maker** (trading with the
+6. Makers: someone must offer liquidity. **Talk to a crypto lawyer before Gh0st runs a maker** (trading with the
    public at posted prices). Custodial swaps (holding users' coins) are out: that is money transmission in the US.
 7. One tap CAMO ↔ USDC (above): buy direction first; sell direction needs a reverse maker or another design + review.
 

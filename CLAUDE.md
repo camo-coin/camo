@@ -1,22 +1,23 @@
 # CAMO — project guide for Claude Code
 
-CAMO is a privacy coin: a rebranded fork of **Monero v0.18.5.4** (C++), owned by Anthony (GitHub thedifference7717-sys).
+CAMO is a privacy coin: a rebranded fork of **Monero v0.18.5.4** (C++), owned by Gh0st (GitHub thedifference7717-sys).
 Mainnet **Dec 15, 2026 18:00 UTC** (mining opens 18:00 for everyone from v1.0.1: launch-day 2-minute future limit). Public stagenet since Nov 11.
 **Full history, decisions, server details and test results: `contrib/camo/PROJECT-LOG.md`** (read the part you need).
 Runbooks: `contrib/camo/MAINNET-LAUNCH.md`, `STAGENET-LAUNCH.md`; security: `SECURITY.md`; swaps: `contrib/camo/SWAPS-PLAN.md`; quantum: `contrib/camo/QUANTUM-PLAN.md`; compliance: `contrib/camo/COMPLIANCE.md`;
 roadmap after launch: `contrib/camo/ROADMAP.md`.
 
-## Working with Anthony
+## Working with Gh0st
 - ONE small step per message, then wait. End each step with one short expected reply ("Reply **k** when …").
   NO AskUserQuestion boxes. Every command/URL/text he must type goes in its own code block.
 - Cloud sessions can't SSH to his servers or reach non-443 ports: he runs commands on his Mac and sends screenshots.
   His Mac: Intel iMac, 8 GB RAM, **python3 = 3.7.7**, Terminal windows: top-left = stagenet miner (don't paste there).
 - Merge our own PRs routinely; ask before anything that costs money, can't be undone, or posts publicly as him.
-- Keep it free (no paid servers). Never commit with a personal email (camo-website / ghillie-mobile commits:
-  `Anthony <camocoin@proton.me>`). Treat his name/email as private; the ntfy topic stays out of repos.
+- Keep it free (no paid servers). **The founder's public name is "Gh0st"** (zero, not o; chosen Dec 5 to stay
+  anonymous): never write his real name, personal email or location in any public repo, post or file. Commit and tag
+  as `Gh0st <camocoin@proton.me>` in every repo. The ntfy topic stays out of repos.
 - Never ask for seed words or private keys (public addresses only).
 - Long sessions cost more: at a natural break (or when context gets large) write a handoff note to camo-seals
-  `ops/HANDOFF.md`, start a fresh session with it, give Anthony the link, and stop working in the old one.
+  `ops/HANDOFF.md`, start a fresh session with it, give Gh0st the link, and stop working in the old one.
 
 ## Hard rules
 - **Never change cryptography.** Changes are parameters only. Crypto/consensus change → stop and explain the risk.
@@ -58,7 +59,7 @@ Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md
 - Swaps: eigenwallet 5.0.5 + electrum-client hang patch merged Nov 27 (55/55 docker tests; 2nd stagenet swap PASSED Nov 27 with fixed price + Seal gate). 42/42 docker tests + first stagenet swap PASSED Nov 18 (camo-taker, iMac build); fixed CAMO price option added
   Nov 21 (camo-swap PR #6, try it live on stagenet); before a real maker: outside review, lawyer.
 - BitcoinTalk [ANN] POSTED Dec 1: https://bitcointalk.org/index.php?topic=5601453.0; Telegram channel t.me/CAMO_Coin + linked group "CAMO Community" (Dec 2: anonymous admin, pinned safety msg, Rose captcha, links off) (reply to questions there; marketing
-  posts await Anthony's approval, campaign doc in PROJECT-LOG.md).
+  posts await Gh0st's approval, campaign doc in PROJECT-LOG.md).
 - **v1.0.0 RELEASED Dec 4** (GitHub release, 9 archives + SHA256SUMS.asc/.slhdsa; iMac gitian = GitHub on all files inside the
   archives; GitHub names archives `efebe06ad` because actions/checkout makes the tag lightweight). **Ghillie v0.9.0 released Dec 5**
   (ghillie tag push -> CI draft release -> sign SHA256SUMS on the iMac -> publish). Download links live on camocoin.org.

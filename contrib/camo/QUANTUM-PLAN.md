@@ -1,6 +1,6 @@
 # CAMO and quantum computers: the plan
 
-Written Nov 30, 2026 (Anthony: "can we front run this and be fully prepared"). Review this plan once a year, and
+Written Nov 30, 2026 (Gh0st: "can we front run this and be fully prepared"). Review this plan once a year, and
 whenever Monero publishes post-quantum news.
 
 ## Short version
@@ -46,7 +46,7 @@ the hidden-inflation risk. That is the reason to plan early, not a reason to pan
    signatures and comes with a new address scheme (Carrot). As we understand Monero's published research, that scheme
    is designed to (a) protect the privacy of people whose address isn't public, even against a quantum attacker, and
    (b) leave a path to move coins to quantum-safe keys later. We take it from Monero once it's audited and live there,
-   as a planned hard fork that Anthony decides on, with the usual tests and a stagenet run first.
+   as a planned hard fork that Gh0st decides on, with the usual tests and a stagenet run first.
 3. **Post-quantum migration:** when Monero ships a quantum-safe spend or migration scheme, we follow it the same way.
    Before mainnet use we check the details (sizes, fees, wallet support in Ghillie).
 4. **Never:** a homemade lattice or hash signature scheme, or a "quantum-resistant" fork of someone else's unaudited
@@ -76,7 +76,7 @@ These use only standard, audited, NIST-approved tools and never touch CAMO's con
 1. **Quantum-safe release signature.** Each release's `SHA256SUMS` gets a second signature with **SLH-DSA**
    (NIST FIPS 205, hash-based: secure against quantum computers because it relies only on hash functions), next to the
    GPG signature. Tool: `contrib/camo/tools/pq_release.sh` (keygen / sign / verify / fingerprint; OpenSSL 3.5+, on
-   the Mac `OPENSSL=$(brew --prefix openssl@3)/bin/openssl`). The key is made once on Anthony's iMac, passphrase
+   the Mac `OPENSSL=$(brew --prefix openssl@3)/bin/openssl`). The key is made once on Gh0st's iMac, passphrase
    protected, backed up on both encrypted USB sticks with the GPG key; the public key and its fingerprint go on
    camocoin.org/verify.html and in the repo. Releases then ship `SHA256SUMS`, `SHA256SUMS.asc` (GPG) and
    `SHA256SUMS.slhdsa`. Seal Vault and Ghillie check it later. First use: the v1.0.0 signing (Dec 5).
@@ -93,7 +93,7 @@ These use only standard, audited, NIST-approved tools and never touch CAMO's con
 5. **Quantum HOLD drill** (below), on stagenet, before launch and once a year.
 
 ## Quantum HOLD drill (stagenet; rehearses the ACT playbook)
-Takes ~30 min, Anthony + Claude, no real users affected.
+Takes ~30 min, Gh0st + Claude, no real users affected.
 1. Pretend Seal Quantum went CRIT (Claude shows a sample CRIT report; nothing real is changed).
 2. Raise HOLD on one stagenet seed with the drill file (as in the Nov 24 HOLD drill); check
    camocoin.org/status.html shows HOLD and the camo-swap maker pauses.
@@ -105,7 +105,7 @@ Takes ~30 min, Anthony + Claude, no real users affected.
 6. Clear HOLD (`sudo touch /run/camo-status/clear-hold`), check OK returns. Log the drill in PROJECT-LOG.md.
 
 ## Playbook if a quantum break looks real (ACT)
-Same order as the panic page in `MAINNET-LAUNCH.md`. Anthony decides each step.
+Same order as the panic page in `MAINNET-LAUNCH.md`. Gh0st decides each step.
 1. **Warn:** post on the website banner, X and BitcoinTalk; set the status feed to HOLD (Seal Watch drill file or a
    manual HOLD); pause the swap maker (it pauses on HOLD by itself).
 2. **Tell exchanges and pools** to pause deposits and withdrawals until the upgrade.

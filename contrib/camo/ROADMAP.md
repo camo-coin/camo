@@ -1,6 +1,6 @@
 # CAMO roadmap after launch
 
-Decided Dec 1, 2026 (Anthony: "123456"). None of these changes CAMO's cryptography; FCMP++ is Monero's own upgrade,
+Decided Dec 1, 2026 (Gh0st: "123456"). None of these changes CAMO's cryptography; FCMP++ is Monero's own upgrade,
 taken only after Monero has audited and activated it. Launch itself (Dec 15) gets nothing new: stability first.
 Public version: the timeline on camocoin.org (home page, "The mission plan").
 

@@ -53,7 +53,7 @@ Hall of fame: (none yet)
 
 - Seed words exist **only on paper**, in two separate secure places. Never typed into a phone, cloud note, email or chat.
 - The founder wallet stays cold: day-to-day spending goes through a separate small "hot" wallet topped up as needed.
-- Marketing wallet: publish its view key so spending is publicly visible. Move to multisig (e.g. 2-of-3 between Anthony
+- Marketing wallet: publish its view key so spending is publicly visible. Move to multisig (e.g. 2-of-3 between Gh0st
   and trusted holders) before it pays for anything significant; Monero multisig is supported in the wallet CLI.
 - Public addresses and view keys can be shared; spend keys and seed words never are. Claude never needs them.
 
