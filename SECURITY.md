@@ -34,7 +34,8 @@ Rules:
 - Rewards are paid to a CAMO address you give us. You are responsible for any taxes where you live. The project may
   stop or change the program; reports already accepted are honored.
 
-Hall of fame: (none yet)
+Hall of fame:
+- **Netzfehler** (Dec 5, 2026): reported the launch-window pre-mining issue privately; fixed in v1.0.1. Thanked with 500 CAMO after launch (the report came before the bounty started).
 
 ## Where the risk actually is
 
