@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMO launch day: Dec 15, 18:00 UTC</title>
+<meta name="description" content="Everything you need for the CAMO mainnet launch on Dec 15, 2026 at 18:00 UTC: download, verify, set your clock, start mining.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B0F0C">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261204b">
+<script src="seals.js?v=20261204b" defer></script>
+<script src="home.js?v=20261206" defer></script>
+</head>
+<body>
+<a class="skip" href="#start">Skip to content</a>
+<div class="grid-bg">
+
+<header class="topbar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="home.html">
+      <img src="assets/camo-logo.svg" alt="" width="36" height="36">
+      <span>CAMO</span>
+    </a>
+    <div class="nav-links">
+      <a href="home.html">HOME</a>
+      <a href="stagenet.html">STAGENET</a>
+      <a href="mine.html">MINING GUIDE</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <a class="btn btn-solid btn-sm" href="stagenet.html">JOIN STAGENET</a>
+  </nav>
+</header>
+
+<main class="wrap doc" id="start">
+  <p class="kicker">// LAUNCH DAY · DEC 15, 2026 · 18:00 UTC</p>
+  <h1>Launch day</h1>
+  <p class="lede">CAMO mainnet starts on Dec 15, 2026 at 18:00 UTC. It is a fair launch: no pre-sale, and mining opens at the same moment for everyone. Do steps 01 to 03 before the day; step 04 is the moment itself.</p>
+  <div class="clock" id="countdown" data-launch="2026-12-15T18:00:00Z" role="timer" aria-live="off">
+    <div><span class="num" data-unit="d">--</span><span class="unit">DAYS</span></div>
+    <div><span class="num" data-unit="h">--</span><span class="unit">HRS</span></div>
+    <div><span class="num" data-unit="m">--</span><span class="unit">MIN</span></div>
+    <div><span class="num" data-unit="s">--</span><span class="unit">SEC</span></div>
+  </div>
+
+  <section class="doc-sec">
+    <h2><span class="step">01</span> Download v1.0.1 and verify it</h2>
+    <p>Get the CAMO software (<a href="https://github.com/thedifference7717-sys/camo/releases/tag/v1.0.1">v1.0.1</a>: node and command-line wallet) or the Ghillie desktop wallet (<a href="https://github.com/thedifference7717-sys/ghillie/releases/tag/v0.9.1">v0.9.1</a>, includes the node). <strong>Use v1.0.1 or newer</strong>: v1.0.0 lacks the launch-day clock rule. Then <a href="verify.html">check the signed hashes</a> before you run anything.</p>
+  </section>
+
+  <section class="doc-sec">
+    <h2><span class="step">02</span> Make a wallet and write down your 25 words</h2>
+    <p>Create a wallet in Ghillie, or with <code>./camo-wallet-cli --generate-new-wallet my-wallet</code>. Mainnet addresses start with <strong>C</strong>. Write the 25 recovery words on paper (<a href="recovery.html">recovery sheet</a>); never type them anywhere else or share them with anyone.</p>
+  </section>
+
+  <section class="doc-sec">
+    <h2><span class="step">03</span> Set your clock to update automatically</h2>
+    <p>For the first two hours, nodes refuse blocks dated more than 2 minutes ahead of their own clock. A computer whose clock is off will refuse launch blocks, and other nodes will refuse its blocks.</p>
+    <ul>
+      <li><strong>Mac:</strong> System Settings, General, Date &amp; Time: turn on "Set time and date automatically".</li>
+      <li><strong>Windows:</strong> Settings, Time &amp; language, Date &amp; time: turn on "Set time automatically", then click "Sync now".</li>
+      <li><strong>Linux:</strong> <code>timedatectl set-ntp true</code></li>
+    </ul>
+  </section>
+
+  <section class="doc-sec">
+    <h2><span class="step">04</span> At 18:00 UTC: start mining</h2>
+    <p>Start your node a little before 18:00; it connects and waits. Blocks dated before 18:00 UTC are invalid, so your miner finds its first valid block only after the launch time. The <a href="mine.html">mining guide</a> has all options; the simplest is:</p>
+<pre><code>./camod --start-mining <span class="ph">C…your address…</span> --mining-threads 4</code></pre>
+    <p>What to expect in the first hour:</p>
+    <ul>
+      <li><strong>Block 1</strong> carries the disclosed allocation and pays its miner nothing; normal rewards start at block 2.</li>
+      <li>The first blocks come quickly while the difficulty settles, then move toward one per minute.</li>
+      <li>If <code>camod</code> keeps logging "ahead of local time", your clock is off: fix it (step 03) and restart <code>camod</code>.</li>
+      <li>The <a href="status.html">network status page</a> shows what the Seals see; exchanges and pools can pause on a HOLD flag.</li>
+    </ul>
+  </section>
+
+  <aside class="callout">
+    <p class="label">STAY SAFE</p>
+    <ul>
+      <li>Download only from this site or CAMO's GitHub releases, and verify the signatures.</li>
+      <li>There is no pre-sale, airdrop or token on any other chain. Anyone selling CAMO before launch is a scammer.</li>
+      <li>CAMO admins never DM first and never ask for your 25 words.</li>
+    </ul>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="stack-xs">
+      <div class="brand brand-sm"><img src="assets/camo-logo.svg" alt="" width="28" height="28"><span>CAMO</span></div>
+      <p class="fine">Open-source software built on Monero. Not an offer to sell anything and not investment advice. Follow the laws where you live.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="home.html">HOME</a>
+      <a href="stagenet.html">STAGENET</a>
+      <a href="faq.html">FAQ</a>
+      <a href="status.html">NETWORK STATUS</a>
+      <a href="launch.html">LAUNCH DAY GUIDE</a>
+      <a href="verify.html">VERIFY DOWNLOADS</a>
+      <a href="quantum.html">QUANTUM READINESS</a>
+      <a href="assets/CAMO-White-Paper.pdf">WHITE PAPER</a>
+      <a href="https://github.com/thedifference7717-sys/camo" rel="noopener">GITHUB</a>
+      <a href="https://x.com/CAMO_Coin" rel="noopener">X · @CAMO_Coin</a>
+      <a href="https://bitcointalk.org/index.php?topic=5601453.0" rel="noopener">BitcoinTalk [ANN]</a>
+      <a href="https://t.me/CAMO_Coin" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
