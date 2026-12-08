@@ -20,8 +20,14 @@ STATUS_NAME=""
 [ -z "$STATUS_NAME" ] || [[ "$STATUS_NAME" =~ ^[a-z0-9-]{1,32}$ ]] || { echo "seed name: lowercase letters, digits or -"; exit 1; }
 case "$NET" in --stagenet) PORT=39741 ;; --mainnet) PORT=19741 ;; *) echo "unknown network $NET"; exit 1 ;; esac
 [[ "$TOPIC" =~ ^[A-Za-z0-9_-]{8,64}$ ]] || { echo "topic: 8-64 letters, digits, - or _"; exit 1; }
-RAW=https://raw.githubusercontent.com/thedifference7717-sys/camo/main/contrib/camo/tools
+# CAMO_REF pins the downloaded scripts to a commit or tag (recommended: the commit you reviewed), e.g.
+#   sudo CAMO_REF=0dc1117 bash install-alarm.sh <topic> --mainnet --status seed1
+REF=${CAMO_REF:-main}
+[[ "$REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "CAMO_REF: a commit, tag or branch name"; exit 1; }
+[ "$REF" = main ] && echo "NOTE: downloading from the moving 'main' branch; set CAMO_REF=<commit> to pin it"
+RAW=https://raw.githubusercontent.com/thedifference7717-sys/camo/$REF/contrib/camo/tools
 curl -fsSL -o /usr/local/bin/camo_health.py "$RAW/camo_health.py"
+echo "camo_health.py from $REF: $(sha256sum /usr/local/bin/camo_health.py | cut -c1-16)"
 chmod 755 /usr/local/bin/camo_health.py
 NAME="$(hostname)"
 FEED=""

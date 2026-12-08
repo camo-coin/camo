@@ -77,7 +77,7 @@ These use only standard, audited, NIST-approved tools and never touch CAMO's con
    (NIST FIPS 205, hash-based: secure against quantum computers because it relies only on hash functions), next to the
    GPG signature. Tool: `contrib/camo/tools/pq_release.sh` (keygen / sign / verify / fingerprint; OpenSSL 3.5+, on
    the Mac `OPENSSL=$(brew --prefix openssl@3)/bin/openssl`). The key is made once on Gh0st's iMac, passphrase
-   protected, backed up on both encrypted USB sticks with the GPG key; the public key and its fingerprint go on
+   protected, backed up on both encrypted offline backups with the GPG key; the public key and its fingerprint go on
    camocoin.org/verify.html and in the repo. Releases then ship `SHA256SUMS`, `SHA256SUMS.asc` (GPG) and
    `SHA256SUMS.slhdsa`. Seal Vault and Ghillie check it later. First use: the v1.0.0 signing (Dec 5).
 2. **Quantum-safe server logins (SSH).** OpenSSH 9.0+ already uses a hybrid post-quantum key exchange

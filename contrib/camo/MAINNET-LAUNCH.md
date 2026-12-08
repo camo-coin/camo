@@ -47,18 +47,16 @@ AWS seed (free plan, no charges) carry most traffic.
 ### D4. Phone wallet node on mainnet: DECIDED Nov 15 (yes, AWS seed, port 19749)
 Same as stagenet: `--public-rpc` on the AWS seed (port **19749**), plus an AWS security-group rule for tcp 19749.
 
-### D5. If the AWS console is still locked on Dec 12 (fallback, prepared Nov 24)
-The AWS seed itself works (SSH key login); only its cloud firewall (security group) needs the console. It already
+### D5. If the AWS cloud firewall can't be changed by Dec 12 (fallback, prepared Nov 24)
+The AWS seed itself works (SSH key login); only its cloud firewall (security group) is out of reach. It already
 allows 22, 19740, 39740 and 39749. Without the console:
 - **Phone node:** nothing is needed on Dec 14: Ghillie mobile is stagenet-only until its app-store release (Q1 2027).
   For mainnet phones before then, use a port that is already open and freed when the seed leaves stagenet:
   `deploy-seed-node.sh --binary ~/camod --public-rpc-port 39749 --limit-up 16` (mainnet RPC on 39749), and point the
   app's mainnet default at `3.134.132.214:39749`.
 - **Explorer:** Tor first: `deploy-services.sh --explorer --explorer-prebuilt <tar.gz> --tor` needs no open port (the
-  onion address is printed; put it on the website). The clearnet `explorer.camocoin.org` waits for the console (80/443),
+  onion address is printed; put it on the website). The clearnet `explorer.camocoin.org` waits for the cloud firewall (80/443),
   or for the Oracle ARM server.
-- **Recovery:** AWS account support form (no sign-in): account ID from the seed's instance metadata, contact = the
-  inbox that receives the account's AWS mail. Form SENT Nov 24; no reply yet Nov 25 (normal: 1-3 business days, Thanksgiving week).
 
 ## Timeline
 
@@ -66,7 +64,7 @@ allows 22, 19740, 39740 and 39749. Without the console:
 - [x] D1 implemented and tested (Nov 14). - [x] D2-D4 decided (Nov 15, as recommended).
 - [ ] Keep stagenet mining; test Ghillie desktop + mobile against it; `bash contrib/camo/tools/check_upstream.sh` weekly.
 - [ ] BitcoinTalk: 1-3 genuine replies every few days (rank).
-- [x] USB backup 1 (Nov 17, encrypted stick): release signing key + revocation cert, `~/.ssh/camo-seed-2.pem`, Google SSH key. - [x] Second copy `CAMO-Keys-2` (Nov 17), kept in another place.
+- [x] Encrypted offline backups (Nov 17): release signing key + revocation cert and the server keys, two copies in separate places.
 
 ### ~Dec 1: announce
 - [x] Dec 1: [ANN] posted by Gh0st: https://bitcointalk.org/index.php?topic=5601453.0 (`contrib/camo/ANNOUNCE-DRAFT.md`). Link the stagenet page, mining guide, FAQ.
@@ -101,10 +99,10 @@ allows 22, 19740, 39740 and 39749. Without the console:
   health ALL PASS; double-spend 6/6; proofs 8/8; rig agent; seal tools (rules, harbor, vault, quantum); 3-node regtest
   network sync + relay. node_server.race_condition aborted once while other local nodes were running (port clash);
   passed 3/3 alone and 8/8 in its suite, and in the clean full run.
-- [x] Dec 4: quantum-safe key made on the iMac (OpenSSL 3.5.10), test sign/verify GOOD (29,792-byte signature), on both USB
+- [x] Dec 4: quantum-safe key made on the iMac (OpenSSL 3.5.10), test sign/verify GOOD (29,792-byte signature), on both offline
   sticks (stick 1 checksum re-verified), public key published, fingerprint `573180D3 C3BA4835 0115AE79 5A3C1603 D4975B46 AC4772F5 F60C359B 9CE072FF`. Was: Quantum-safe release key (once, on the iMac, QUANTUM-PLAN.md "Quantum-safe infrastructure"):
   `OPENSSL=$(brew --prefix openssl@3)/bin/openssl bash contrib/camo/tools/pq_release.sh keygen ~/camo-pq`; back up
-  `camo-release-pq.key` on both USB sticks; publish `camo-release-pq.pub` + fingerprint (repo + verify.html).
+  `camo-release-pq.key` on both offline backups; publish `camo-release-pq.pub` + fingerprint (repo + verify.html).
 
 ### Dec 7: signed release
 - [x] Dec 4: DONE (9 archives from the iMac gitian build, contents identical to GitHub's build of the tag; signed with
@@ -115,19 +113,27 @@ allows 22, 19740, 39740 and 39749. Without the console:
 - [x] Dec 5: Ghillie desktop v0.9.0 released (engine = camo v1.0.0 efebe06ad, bundled `camod`; tag -> CI draft -> signed
   SHA256SUMS (GPG + SLH-DSA) -> published; links on camocoin.org).
 
-### Dec 14: seeds to mainnet (about 1 hour, one step at a time)
-For each seed (Google: `ssh camo-servers@34.171.218.2`; AWS: `ssh -i ~/.ssh/camo-seed-2.pem ubuntu@3.134.132.214`),
-with the v1.0.0 Linux `camod` copied over:
+### Dec 14: seeds to mainnet (about 1-2 hours, one step at a time; updated Dec 8)
+Exact logins and paths are in the private ops notes; this is the public outline.
+1. **Binary:** on the Mac, download the signed v1.0.1 `camo-x86_64-linux-gnu-v1.0.1.tar.bz2` + `SHA256SUMS.asc`, check
+   the GPG signature and the hash, extract `camod`, copy it to both seeds. On each seed: `./camod --version` = v1.0.1.
+2. **Clock:** on each seed `timedatectl` must show `System clock synchronized: yes` (the launch-day rule allows only
+   2 minutes of clock error until 20:00 UTC). If not: `sudo timedatectl set-ntp true`.
+3. **Mainnet node** (no `--stagenet`: rewrites `/etc/default/camod` for mainnet; stagenet data stays beside it):
 ```bash
-sudo bash deploy-seed-node.sh --binary ~/camod --limit-up 16          # AWS: add --public-rpc
-sudo bash deploy-seed-node.sh --binary ~/camod --limit-up 4           # Google (see D3)
+sudo bash deploy-seed-node.sh --binary ~/camod --limit-up 16 --public-rpc-port 39749   # AWS (D5: port already open)
+sudo bash deploy-seed-node.sh --binary ~/camod --limit-up 4                            # Google (see D3)
 ```
-(No `--stagenet`: this rewrites `/etc/default/camod` for mainnet; mainnet data lives beside the stagenet data.)
-- [ ] AWS security group: add tcp 19749 "CAMO phone wallets" (19740 is already open on both).
-- [ ] Phone alarm + status feed: `sudo bash install-alarm.sh <ntfy topic> --mainnet --status seed2` on the AWS seed
-  (Google seed: `--status seed1`); add each printed deploy key to the camo-status repo (write access).
-- [ ] Check: `journalctl -u camod -f` shows the node waiting at height 1 (genesis only); `curl http://3.134.132.214:19749/get_info`
-  from the Mac shows `"mainnet"` / `"restricted": true`.
+4. **Explorer** (AWS, same onion address, now mainnet): `sudo bash deploy-services.sh --explorer --explorer-prebuilt
+   <camo-explorer tar.gz built against v1.0.1> --tor`.
+5. **Alarm + status feed, pinned:** `sudo CAMO_REF=<commit> bash install-alarm.sh <ntfy topic> --mainnet --status seedN`
+   (seed1 = Google, seed2 = AWS), with `<commit>` = the camo commit checked that day (not a moving branch). Add any new
+   printed deploy key to camo-status (write access).
+6. **Checks:** `journalctl -u camod -f` shows the node waiting at height 0/1; from the Mac,
+   `curl -s http://3.134.132.214:39749/get_info` shows `"mainnet": true` and `"restricted": true`; the explorer onion
+   shows MAINNET; camocoin.org/status.html shows both seeds.
+7. **HOLD drill** on one seed (drill file), confirm the feed shows HOLD, clear it.
+8. Post the "mining opens Dec 15 18:00 UTC" reminder (approval), and ask experienced node runners to share IP:port.
 
 ### Dec 15, 18:00 UTC: mining opens (v1.0.1; was ~16:00 until Dec 5)
 v1.0.1 (Dec 5, reported by Netzfehler): until 20:00 UTC by the node's clock, blocks may be dated at most 2 minutes ahead
@@ -142,7 +148,7 @@ restart camod (bans are not kept across restarts).
 - [ ] Block 1 carries the allocation and pays its miner nothing. Verify on a node: `print_block 1` shows outputs
   489,600 / 54,400 / 96,000 CAMO.
 - [ ] Health check every hour for the first day:
-  `python3 contrib/camo/tools/camo_health.py seed1=ssh://camo-servers@34.171.218.2 seed2=ssh://ubuntu@3.134.132.214`
+  `python3 contrib/camo/tools/camo_health.py seed1=ssh://<user>@34.171.218.2 seed2=ssh://<user>@3.134.132.214`
 - [ ] Post "mainnet is live" (X, BitcoinTalk) with block 1's hash.
 
 ### Dec 15-22: first week
@@ -214,7 +220,7 @@ Actions > General > **Disable actions** (re-enable after); review recent merges;
 
 **4. Fix and pin the honest chain.** Emergency point release with compiled-in checkpoints for the honest blocks (upgraded
 nodes then reject the attacker's chain; Monero's standard response):
-`python3 contrib/camo/tools/make_checkpoints.py --write seed1=ssh://camo-servers@34.171.218.2 seed2=ssh://ubuntu@3.134.132.214`
+`python3 contrib/camo/tools/make_checkpoints.py --write seed1=ssh://<user>@34.171.218.2 seed2=ssh://<user>@3.134.132.214`
 (checkpoints must be agreed by both seeds), then the signed gitian release as rehearsed Nov 19 (contrib/gitian/CAMO-RELEASE.md;
 ~2-3 h). Announce the version and ask exchanges, pools and node runners to upgrade. Code fixes for a software bug go the
 same way (fix, test, signed release); never change cryptography or consensus in a hurry without explaining the risk.

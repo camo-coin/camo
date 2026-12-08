@@ -345,8 +345,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   "free tier discount" lines, 30 GB standard PD $0.00. Re-check monthly and after the trial ends (~Feb 9, 2027). 1 GB/mo free egress: cap camod upload. 1 GB RAM: install
   the prebuilt binary (deploy-seed-node.sh --binary), don't build on it.
   **Nov 11: stagenet seed node RUNNING** (`deploy-seed-node.sh --binary ~/camod --stagenet --limit-up 16`, camod
-  v1.0.0-845a54633 from the depends CI artifact, copied via scp from Gh0st's Mac). Login: `ssh camo-servers@34.171.218.2`
-  (key camo-servers, passphrase). Port 39740 reachable from the internet (nc test). Seed IP in `get_ip_seed_nodes()`.
+  v1.0.0-845a54633 from the depends CI artifact, copied via scp). Key-only SSH login (details in private ops notes). Port 39740 reachable from the internet (nc test). Seed IP in `get_ip_seed_nodes()`.
   **Nov 11 ~20:05 UTC: public stagenet chain STARTED.** Gh0st mines from his Intel iMac (`~/camo`, Mac depends build
   845a54633, `camod --stagenet --add-priority-node 34.171.218.2:39740 --start-mining <Q...> --mining-threads 2`, wallet
   `~/camo/miner-stagenet`, empty password, stagenet only). Height 7 after 3 min, ~944 H/s, 1 outbound peer (the seed).
@@ -357,14 +356,10 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   ~5.5 GB of Safari/Claude WebKit pages, 96 MB free, heavy swap); camod showed `mining at 0 H/s`, state "stuck" in `top`.
   Not a CAMO bug (sync_info clean; stop/start_mining and a camod restart didn't help). Fixed by a Mac restart: blocks
   resumed at once. Mining guide must say: mining needs free RAM; check `status` H/s. Until more miners join, any stall on
-  his Mac stalls stagenet. **Nov 13: seed #2 RUNNING on AWS** (account `camo-seed`, project email; FREE PLAN: "does not get
+  his Mac stalls stagenet. **Nov 13: seed #2 RUNNING on AWS** (FREE PLAN: "does not get
   charged", $100 credits, ends ~May 2027 or when credits run out -> plan a replacement before then).
-  **Nov 20: AWS console login not working**: the account's root email is NOT camocoin@proton.me ("no account"), and
-  the other address Gh0st found is a general Amazon/Builder login, not this account. Seed unaffected. Needed before
-  Dec 14 (security group: tcp 19749, 80/443 for the explorer): recover via AWS account support (free, no sign-in).
-  Never record the email here. Safari can't do AWS sign-in ("Bad request"); use Chrome. EC2 `camo-seed-2`
-  (i-056784d10469d8eac), us-east-2 Ohio, t3.micro, Ubuntu 24.04, 30 GB gp3, security group `camo-seed` (22, 39740, 19740),
-  **Elastic IP 3.134.132.214**. Login `ssh -i ~/.ssh/camo-seed-2.pem ubuntu@3.134.132.214`. Installed with
+  Cloud-firewall changes for this seed are handled privately (ops notes); the seed itself is unaffected. EC2 t3.micro,
+  Ubuntu 24.04, 30 GB, firewall open for SSH, 39740 and 19740, **Elastic IP 3.134.132.214**. Key-only SSH. Installed with
   `deploy-seed-node.sh --binary ~/camod --stagenet --limit-up 16` (camod v1.0.0-fe86eb95c from the depends artifact);
   synced 2138 blocks in 23 s. Both stagenet seeds in `get_ip_seed_nodes()` and website/stagenet.html.
   **Nov 14: phone alarm RUNNING on seed 2** (`contrib/camo/tools/install-alarm.sh <topic> --stagenet`: systemd
@@ -374,7 +369,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
   Restart: `~/camo/camod --stagenet --add-priority-node 34.171.218.2:39740 --start-mining
   <miner Q... address> --mining-threads 2` (address in `~/camo/miner-stagenet.address.txt`). Oracle script restarted.
 - Release signing key (Nov 10): `CAMO release signing <camocoin@proton.me>`, ed25519, fingerprint
-  `5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857`, on keys.openpgp.org (verified). Secret key on Gh0st's Mac; **USB backup DONE Nov 17**: encrypted stick `CAMO-Keys` (APFS Encrypted, FileVault: Yes, password on paper kept apart) holds `camo/`: release-signing-SECRET.asc (passphrase-locked) + public.asc, revocation cert (.rev), AWS `camo-seed-2.pem`, Google seed key `id_ed25519`(+.pub; the Google login user is camo-servers). **Second copy DONE same day**: `CAMO-Keys-2` (same files, same password), to be kept in another place. Both sticks also hold `github-recovery-codes.txt` (removed from his Downloads) and `repos/` with source snapshots of the private camo-explorer and camo-pool repos (Nov 17).
+  `5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857`, on keys.openpgp.org (verified). Secret key passphrase-locked on Gh0st's machine; **encrypted offline backups DONE Nov 17** (two copies kept in separate places, with the revocation certificate; details in private ops notes).
 - Project email (Nov 9): **camocoin@proton.me** (Proton Mail, 2FA on; security contact on the site and in SECURITY.md).
 - X account (Nov 10): **@CAMO_Coin** (https://x.com/CAMO_Coin), signed up with the project email, 2FA by authenticator app,
   launch post pinned. Profile photo = app icon crop, header 1500x500 (camo field, wordmark, mainnet date). Linked in the
@@ -465,8 +460,6 @@ Work moves to Claude Code from here; that session stops editing this repo.
   Nov 24 (Gh0st away, "make this great"): AWS fallback D5 in MAINNET-LAUNCH (`--public-rpc-port`, explorer over Tor
   first); FAQ, [ANN] draft and white paper mention the HOLD flag; `contrib/camo/EXCHANGE-GUIDE.md` for exchanges/pools
   (facts checked against cryptonote_config.h, confirmations policy, status-feed snippet tested against the live feed).
-  AWS: account ID read from the seed's instance metadata; the Nov 13 "Welcome to AWS" mail is in the project inbox but
-  root sign-in with that address still says "does not exist"; recovery via the AWS account-support form (to confirm).
   **Nov 25: Seal mascots** (Gh0st: "way better"): three original blocky robots in ghillie suits, in action poses with
   elbow/knee joints: Seal Watch (radar dish, one lens eye, heartbeat badge, amber), Seal Code (two antennas, `< >`
   eyes, code screen, mint), Seal Scout (twigs, spyglass, magnifier badge, amber). Not LEGO figures (protected design):
@@ -537,7 +530,7 @@ Work moves to Claude Code from here; that session stops editing this repo.
   `set ask-password 0` before refresh, or key-image computation fails.
   **Dec 4: v1.0.0 tagged** (efebe06ad, signed; tagger Gh0st <camocoin@proton.me>); release builds running on GitHub and the iMac.
   **Dec 4: quantum-safe release key created** on the iMac (SLH-DSA-SHA2-256s, fingerprint 573180D3 ... 9CE072FF;
-  test signature GOOD; backed up on both USB sticks; public key in contrib/camo, website, gitian-pubkeys; verify.html step 05).
+  test signature GOOD; backed up offline; public key in contrib/camo, website, gitian-pubkeys; verify.html step 05).
   **Dec 4: code-freeze re-test + Monero v0.18.5.5 fixes** (12 cherry-picked -x, 3 already present): all tests pass
   (unit 1284 + 7 known; e2e, attack, health, double-spend, proofs, rig, seals, 3-node). Details in MAINNET-LAUNCH.md.
   **Dec 3-4: blaze orange** (Gh0st: "add that throughout everything", "Perfect let's go"): accent #F58A1F (hunter's
