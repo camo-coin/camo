@@ -14,6 +14,6 @@ Founder + marketing = 544,000 CAMO = 3.0% of the 18.13M main emission.
 - Burn address view key (public): `4846a9442b62be63ac514878acb76bc3ede0468f7f3d3b0710d191fcedf57f09`
   Reproduce: `python3 contrib/camo/tools/make_burn_address.py`
 - Founder and marketing view keys: published at launch (Dec 15, 2026).
-- The official mining pool's 1% fee is paid to the marketing address.
+- If an official mining pool runs later (none at launch), its 1% fee is paid to the marketing address.
 - Regenerate the allocation: `contrib/camo/tools/make_allocation.py` (the one-time tx key is random, so the
   hex differs on each run; what is fixed is the three amounts and the three recipients).

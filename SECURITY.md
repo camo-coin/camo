@@ -36,6 +36,7 @@ Rules:
 
 Hall of fame:
 - **Netzfehler** (Dec 5, 2026): reported the launch-window pre-mining issue privately; fixed in v1.0.1. Thanked with 500 CAMO after launch (the report came before the bounty started).
+- **Harsha Sai Reddy** ([harsha-sai-q](https://github.com/harsha-sai-q)) (Dec 8, 2026): private review of the repository before launch; found outdated public docs (CAMO.md, README), operational details in a public file, leftover Monero Tor/I2P seeds and deployment hardening items. Thanked with 200 CAMO after launch (the report came before the bounty started).
 
 ## Where the risk actually is
 
