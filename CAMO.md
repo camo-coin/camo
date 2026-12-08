@@ -1,56 +1,45 @@
 # CAMO
 
-CAMO is a privacy cryptocurrency forked from Monero v0.18. Every transaction hides the sender (CLSAG ring signatures, ring size 16), the receiver (stealth addresses, view tags) and the amount (RingCT with Bulletproofs+).
+CAMO is a privacy cryptocurrency forked from Monero v0.18. Every transaction hides the sender (CLSAG ring signatures, ring size 16), the receiver (stealth addresses, view tags) and the amount (RingCT with Bulletproofs+). CAMO does not change any of Monero's cryptography.
+
+Website: https://camocoin.org · Releases: https://github.com/thedifference7717-sys/camo/releases · Security: [SECURITY.md](SECURITY.md)
 
 | | |
 |---|---|
 | Ticker | CAMO |
-| Block time | 2 minutes |
+| Mainnet launch | Dec 15, 2026, 18:00 UTC (fair launch: blocks dated earlier are invalid) |
+| Block time | 1 minute (60 s) |
 | Proof of work | RandomX (CPU-friendly) |
-| Supply | ~18.4M main emission, then 0.6 CAMO/block tail emission forever |
-| Premine | None. The genesis reward is sent to a key nobody holds and is burned |
-| Address prefix | `C...` |
+| Emission | 18.13M main emission over ~8 years (about 17 CAMO per block at launch, falling smoothly), then a tail emission of 0.3 CAMO per block forever |
+| Block-1 allocation | Disclosed and fixed by consensus (`src/cryptonote_core/camo_allocation.h`): 489,600 CAMO founder, 54,400 CAMO public marketing wallet (together 3.0% of the main emission), 96,000 CAMO provably burned. No sale of any kind. Details: `contrib/camo/ALLOCATION.md` |
+| Genesis | The genesis reward goes to a key nobody holds and is burned |
+| Address prefix | `C...` (stagenet `Q...`, testnet `K...`/`L...`) |
 | Ports | P2P 19740, RPC 19741, ZMQ 19742 (testnet 297xx, stagenet 397xx) |
 | Binaries | `camod`, `camo-wallet-cli`, `camo-wallet-rpc` |
 
 ## Build
 
+Prebuilt, signed and reproducible binaries are on the releases page; check them with https://camocoin.org/verify.html.
+To build from source on Ubuntu 24.04:
+
 ```
 sudo apt install build-essential cmake pkg-config libssl-dev libzmq3-dev libunbound-dev \
-  libsodium-dev libunwind8-dev liblzma-dev libreadline6-dev libexpat1-dev libpgm-dev \
+  libsodium-dev libunwind8-dev liblzma-dev libreadline-dev libexpat1-dev libpgm-dev \
   libhidapi-dev libusb-1.0-0-dev libprotobuf-dev protobuf-compiler libudev-dev libboost-all-dev
-git clone --recurse-submodules <this repo> camo && cd camo
+git clone --recurse-submodules https://github.com/thedifference7717-sys/camo.git && cd camo
 mkdir -p build/release && cd build/release
-cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF ../.. && make -j$(nproc) daemon simplewallet
+cmake -DARCH=x86-64 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DUSE_DEVICE_TREZOR=OFF ../..
+make -j$(nproc) daemon simplewallet wallet_rpc_server
 ```
 
-## Launch checklist
+Use `-DARCH=armv8-a` on ARM. Binaries end up in `build/release/bin`.
 
-### 1. Code and repo
-- [ ] Push to a public GitHub repo, keeping the original Monero copyright headers and LICENSE (BSD-3 requires it).
-- [ ] Run a public stagenet for 2–4 weeks before mainnet. Mine, send transactions and test the wallets.
+## Reproducible builds
 
-### 2. Seed nodes (at least 2, ideally 3+ in different regions)
-- [ ] Rent small VPSes (2 vCPU / 4 GB RAM / 80 GB disk, about $6–12/month each).
-- [ ] On each one, run `bash contrib/camo/deploy-seed-node.sh https://github.com/<you>/camo.git`.
-- [ ] Add their IPs to `get_ip_seed_nodes()` in `src/p2p/net_node.inl` (`full_addrs.insert("IP:19740");`), commit and tag the release.
+Release binaries are built with gitian (`contrib/gitian`, see `contrib/gitian/DOCKRUN.md`). Anyone can rebuild a
+release and compare hashes; signed build results are published in
+https://github.com/thedifference7717-sys/camo-gitian.sigs.
 
-### 3. Release binaries
-- [ ] Build reproducibly with `contrib/gitian` so anyone can verify the binaries match the source.
-- [ ] Publish signed Linux, macOS and Windows builds on GitHub Releases, with SHA256 hashes and a GPG signature.
+## License
 
-### 4. Fair launch
-- [ ] Announce the launch time and mining instructions at least a week ahead.
-- [ ] Start the seed nodes when the launch time arrives. The first person to mine block 1 starts the chain.
-- [ ] After launch, add the block hashes as checkpoints in `src/checkpoints/checkpoints.cpp`.
-
-### 5. Ecosystem
-- [ ] Block explorer (onion-monero-blockchain-explorer can be forked).
-- [ ] Mining pool software (monero-pool or nodejs-pool) and a pool guide for XMRig.
-- [ ] Website, docs, Discord/Telegram, and an announcement thread on BitcoinTalk.
-- [ ] GUI wallet: fork monero-gui with the same rebrand.
-
-### 6. Reality checks
-- Privacy coins are delisted from many centralized exchanges (EU MiCA rules, Binance/Kraken/OKX in several regions). Plan for DEXs and atomic swaps instead.
-- A fair launch with no premine and no token sale keeps CAMO out of most securities-law territory. Selling coins before launch changes that, so talk to a lawyer before doing it.
-- A new RandomX chain with low hashrate is vulnerable to 51% attacks from Monero miners renting hashpower. Consider merge-mining or extra checkpoints in the early months.
+BSD-3-Clause, see [LICENSE](LICENSE). CAMO keeps the Monero Project's and the CryptoNote developers' copyright notices.

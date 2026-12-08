@@ -9,8 +9,10 @@ roadmap after launch: `contrib/camo/ROADMAP.md`.
 ## Working with Gh0st
 - ONE small step per message, then wait. End each step with one short expected reply ("Reply **k** when …").
   NO AskUserQuestion boxes. Every command/URL/text he must type goes in its own code block.
-- Cloud sessions can't SSH to his servers or reach non-443 ports: he runs commands on his Mac and sends screenshots.
-  His Mac: Intel iMac, 8 GB RAM, **python3 = 3.7.7**, Terminal windows: top-left = stagenet miner (don't paste there).
+- Cloud sessions can't SSH to his servers or reach non-443 ports: he runs commands on his own machine and sends screenshots.
+- **Private operational notes** (machine setup, servers, keys, accounts, open ops items) are in the PRIVATE repo
+  `camo-seals`, file `ops/CLAUDE-PRIVATE.md`, plus `ops/HANDOFF.md`. Read them first; keep such details out of this
+  public repo.
 - Merge our own PRs routinely; ask before anything that costs money, can't be undone, or posts publicly as him.
 - Keep it free (no paid servers). **The founder's public name is "Gh0st"** (zero, not o; chosen Dec 5 to stay
   anonymous): never write his real name, personal email or location in any public repo, post or file. Commit and tag
@@ -48,30 +50,12 @@ Never pass `--allow-mismatched-daemon-version` in tests. Details: PROJECT-LOG.md
 ## Repos and services (details in PROJECT-LOG.md)
 - `camo` (public, this repo), website `camo-website` → camocoin.org (edit `website/` here, copy there).
 - Ghillie desktop `ghillie` (public, monero-gui fork, v0.9.0). Ghillie mobile `ghillie-mobile` (public, Flutter; real
-  engine on iPhone; run on his iPhone with `cd ~/ghillie-mobile && git pull && ~/flutter/bin/flutter run --release -d iPhone`).
+  engine on iOS; device run steps in camo-seals `ops/CLAUDE-PRIVATE.md`).
 - Private: `camo-explorer`, `camo-pool`, `camo-swap` (GPL-3.0 eigenwallet fork; BTC↔CAMO swaps work on regtest and stagenet).
 - Stagenet seeds: Google 34.171.218.2, AWS 3.134.132.214 (phone RPC 39749, ntfy alarm). Both go mainnet Dec 14.
-- Release key fingerprint `5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857` (backups on 2 encrypted USB sticks).
-  Quantum-safe release key (SLH-DSA-SHA2-256s, Dec 4): `573180D3 C3BA4835 0115AE79 5A3C1603 D4975B46 AC4772F5 F60C359B 9CE072FF`, public key `contrib/camo/camo-release-pq.pub`,
-  secret key ~/camo-pq on the iMac + both USB sticks; sign with `contrib/camo/tools/pq_release.sh`.
+- Release key fingerprint `5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857`.
+  Quantum-safe release key (SLH-DSA-SHA2-256s, Dec 4): `573180D3 C3BA4835 0115AE79 5A3C1603 D4975B46 AC4772F5 F60C359B 9CE072FF`, public key `contrib/camo/camo-release-pq.pub`;
+  sign with `contrib/camo/tools/pq_release.sh`.
 
-## Open items (Nov 24)
-- Swaps: eigenwallet 5.0.5 + electrum-client hang patch merged Nov 27 (55/55 docker tests; 2nd stagenet swap PASSED Nov 27 with fixed price + Seal gate). 42/42 docker tests + first stagenet swap PASSED Nov 18 (camo-taker, iMac build); fixed CAMO price option added
-  Nov 21 (camo-swap PR #6, try it live on stagenet); before a real maker: outside review, lawyer.
-- BitcoinTalk [ANN] POSTED Dec 1: https://bitcointalk.org/index.php?topic=5601453.0; Telegram channel t.me/CAMO_Coin + linked group "CAMO Community" (Dec 2: anonymous admin, pinned safety msg, Rose captcha, links off) (reply to questions there; marketing
-  posts await Gh0st's approval, campaign doc in PROJECT-LOG.md).
-- **v1.0.0 RELEASED Dec 4** (GitHub release, 9 archives + SHA256SUMS.asc/.slhdsa; iMac gitian = GitHub on all files inside the
-  archives; GitHub names archives `efebe06ad` because actions/checkout makes the tag lightweight). **Ghillie v0.9.0 released Dec 5**
-  (ghillie tag push -> CI draft release -> sign SHA256SUMS on the iMac -> publish). Download links live on camocoin.org.
-  Explorer: prebuilt + deploy ready (PR #94), needs AWS console (ports 80/443) or another host.
-- AWS seed account: console login lost (root sign-in with the inbox that got the AWS welcome mail says "does not
-  exist"); recovery form SENT Nov 24, awaiting reply. Fallback if still locked Dec 12:
-  MAINNET-LAUNCH.md D5 (`--public-rpc-port 39749`, explorer over Tor first).
-- Seals watch team (MAINNET-LAUNCH.md, panic page there too): GitHub protection DONE Nov 19 (4 public repos);
-  Seal Watch on both stagenet seeds (phone alarm) with double-spend + block-burst checks and the public status feed
-  (OK/CAUTION/HOLD -> repo `camo-status`, camocoin.org/status.html; deploy keys seal-watch-seed1/2); HOLD drill passed
-  Nov 24; re-install with `--mainnet --status seedN` Dec 14 and drill again. camo-swap maker pauses on HOLD
-  (`seal_watch_urls`). Exchange guide: contrib/camo/EXCHANGE-GUIDE.md. Seal Code and Seal Scout weekly; daily Dec 10-22.
-  Nov 30: roster of 11 Seals locked (SEALS.md); Ledger + Harbor + Vault built (Harbor/Vault live via camo-status
-  Actions, branch `seals`); Seal Command LIVE (daily brief, private repo `camo-seals` attached to the
-  Command/Code/Scout scheduled tasks; full roster/prompts now private in camo-seals ops/, Dec 2). Compliance pack: contrib/camo/COMPLIANCE.md.
+## Open items
+Tracked privately (camo-seals `ops/HANDOFF.md`). Public status: https://camocoin.org/status.html.
