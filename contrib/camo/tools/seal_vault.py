@@ -27,13 +27,15 @@ import urllib.request
 OK, WARN, CRIT = 0, 1, 2
 LEVEL = {OK: 'OK', WARN: 'WARN', CRIT: 'CRIT'}
 KEY_FPR = '5F1A8350C748BC43AD192472AF137B28E11A0857'
-OWNER = 'thedifference7717-sys'
+OWNER = 'camo-coin'
+# Repos moved from thedifference7717-sys to camo-coin on Dec 9; old release URLs redirect, so both count as official.
+OWNERS = (OWNER, 'thedifference7717-sys')
 REPOS = ['camo', 'ghillie']
 PAGES = ['/', '/home.html', '/verify.html', '/faq.html', '/mine.html', '/stagenet.html', '/pay.html']
 FPR_PAGES = ['/verify.html', '/faq.html']
 BINARY = re.compile(r'\.(exe|msi|dmg|pkg|zip|tar\.gz|tar\.bz2|tar\.xz|tgz|apk|aab|ipa|appimage|deb|rpm)$', re.I)
-OFFICIAL = re.compile(r'^https://github\.com/%s/(%s|ghillie-mobile)/releases/download/' % (
-    OWNER, '|'.join(REPOS)))
+OFFICIAL = re.compile(r'^https://github\.com/(%s)/(%s|ghillie-mobile)/releases/download/' % (
+    '|'.join(OWNERS), '|'.join(REPOS)))
 UA = 'camo-seal-vault/1'
 
 

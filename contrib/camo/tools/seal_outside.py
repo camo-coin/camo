@@ -15,7 +15,7 @@ import os
 import time
 import urllib.request
 
-OWNER = 'thedifference7717-sys'
+OWNER = 'camo-coin'
 REPOS = ['camo', 'ghillie', 'ghillie-mobile', 'camo-website']
 SENSITIVE = ('src/crypto', 'src/ringct', 'src/cryptonote_core', 'src/cryptonote_basic', 'src/cryptonote_config.h',
              'src/hardforks', 'src/blockchain_db', 'src/p2p', 'contrib/gitian', 'contrib/depends', '.github/workflows',

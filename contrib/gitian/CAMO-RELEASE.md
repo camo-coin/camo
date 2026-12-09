@@ -6,7 +6,7 @@ generic tool docs are [DOCKRUN.md](DOCKRUN.md) (Docker, recommended) and [README
 
 What's already set up in this repo:
 - The build recipes (`gitian-linux.yml`, `gitian-win.yml`, `gitian-osx.yml`, plus `android`/`freebsd`, which
-  aren't built by default) fetch `thedifference7717-sys/camo` and produce `camo-<host>-<version>` archives.
+  aren't built by default) fetch `camo-coin/camo` and produce `camo-<host>-<version>` archives.
 - `gitian-build.py` and `dockrun.sh` use CAMO's repos. By default they build Linux (x86_64, aarch64, armv7,
   i686, riscv64), Windows (64- and 32-bit) and macOS (Intel and Apple Silicon).
 - GitHub Actions workflow `ci/gh-actions/gitian` runs the same build on every `v*` tag and on demand
@@ -42,7 +42,7 @@ EOF2
    Back the key up offline (e.g. `gpg --export-secret-keys --armor` onto a USB stick kept somewhere safe).
    Publish the **public** key and its fingerprint in three places: the website, keys.openpgp.org, and
    the signatures repo (step 2).
-2. **Signatures repo**: create a PUBLIC GitHub repo `thedifference7717-sys/camo-gitian.sigs` (branch `main`)
+2. **Signatures repo**: create a PUBLIC GitHub repo `camo-coin/camo-gitian.sigs` (branch `main`)
    with `gitian-pubkeys/thedifference7717-sys.asc` (your public key) and a short README. Each release adds a
    folder per platform with every builder's signed `.assert` file.
 3. **Build machine**: an Ubuntu 22.04/24.04 **x86-64** machine with Docker: at least 4 cores, 8 GB RAM and
@@ -61,7 +61,7 @@ EOF2
    gitian workflow on GitHub.
 2. **Build** on the build machine:
    ```bash
-   git clone https://github.com/thedifference7717-sys/camo.git && cd camo/contrib/gitian
+   git clone https://github.com/camo-coin/camo.git && cd camo/contrib/gitian
    GH_USER=thedifference7717-sys OPT="-j 4" ./dockrun.sh v1.0.0
    ```
    It prints the SHA-256 of every archive. **Compare them with the hashes in the GitHub workflow's summary.

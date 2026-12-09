@@ -48,7 +48,7 @@
       <dt>Then why not just use Monero?</dt>
       <dd>Monero is excellent, and if it does what you need, use it. CAMO is a fresh start with a public stagenet and a fair launch where ordinary CPUs can mine from block 1, one disclosed allocation, and a wallet (Ghillie) designed around mining on the computers you already own.</dd>
       <dt>When does it launch?</dt>
-      <dd>The public test network (stagenet) opens Nov 10, 2026. Mainnet starts Dec 15, 2026 at 18:00 UTC. Signed v1.0.1 downloads are out: <a href="https://github.com/thedifference7717-sys/camo/releases/tag/v1.0.1">CAMO releases</a>.</dd>
+      <dd>The public test network (stagenet) opens Nov 10, 2026. Mainnet starts Dec 15, 2026 at 18:00 UTC. Signed v1.0.1 downloads are out: <a href="https://github.com/camo-coin/camo/releases/tag/v1.0.1">CAMO releases</a>.</dd>
     </dl>
   </section>
 
@@ -86,7 +86,7 @@
       <dt>Is using CAMO legal?</dt>
       <dd>In most places, using private money is legal, but laws differ and change. Follow the laws where you live.</dd>
       <dt>Will exchanges list CAMO? Can it be used in a compliant way?</dt>
-      <dd>Some places stop exchanges from listing privacy coins (Japan, South Korea, Dubai, and the EU from mid-2027), so listings may be limited there. CAMO is private by default, with proof by choice: any wallet can prove a payment or a balance, or give an auditor a read-only view key, so exchanges and accountants can check what they need when a user agrees. And you don't need an exchange: atomic swaps trade bitcoin for CAMO peer to peer. Details for exchanges and auditors: <a href="https://github.com/thedifference7717-sys/camo/blob/main/contrib/camo/COMPLIANCE.md">the CAMO compliance pack</a>.</dd>
+      <dd>Some places stop exchanges from listing privacy coins (Japan, South Korea, Dubai, and the EU from mid-2027), so listings may be limited there. CAMO is private by default, with proof by choice: any wallet can prove a payment or a balance, or give an auditor a read-only view key, so exchanges and accountants can check what they need when a user agrees. And you don't need an exchange: atomic swaps trade bitcoin for CAMO peer to peer. Details for exchanges and auditors: <a href="https://github.com/camo-coin/camo/blob/main/contrib/camo/COMPLIANCE.md">the CAMO compliance pack</a>.</dd>
     </dl>
   </section>
 
@@ -98,7 +98,7 @@
       <dt>Can I mine on my phone?</dt>
       <dd>No. Phones are slow at RandomX and app stores ban mining apps. Ghillie for phones will start, stop and watch mining on your own computers instead.</dd>
       <dt>Which wallet should I use?</dt>
-      <dd>Ghillie, CAMO's own desktop wallet (Mac, Windows, Linux): <a href="https://github.com/thedifference7717-sys/ghillie/releases/tag/v0.9.2">download v0.9.2</a> (<a href="verify.html">verify first</a>); the command-line wallet (<code>camo-wallet-cli</code>) is included too. Ghillie for phones follows in Q1 2027. Write down your 25 recovery words on paper; they are the only way back into your wallet.</dd>
+      <dd>Ghillie, CAMO's own desktop wallet (Mac, Windows, Linux): <a href="https://github.com/camo-coin/ghillie/releases/tag/v0.9.2">download v0.9.2</a> (<a href="verify.html">verify first</a>); the command-line wallet (<code>camo-wallet-cli</code>) is included too. Ghillie for phones follows in Q1 2027. Write down your 25 recovery words on paper; they are the only way back into your wallet.</dd>
       <dt>Does Ghillie take a cut of my payments?</dt>
       <dd>No, never on sends. An extra fee output would make Ghillie transactions recognizable, which defeats the point. The only Ghillie fee planned is 0.25% on built-in swaps (when swaps arrive, disclosed), plus an optional tip that is off by default.</dd>
       <dt>Do hardware wallets work?</dt>
@@ -114,11 +114,11 @@
       <dt>How do I know a download is genuine?</dt>
       <dd>Download only from the links on this site and CAMO's GitHub releases, and check the SHA-256 hash against the hash list signed by CAMO's release key: <code>CAMO release signing &lt;camocoin@proton.me&gt;</code>, fingerprint <code>5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857</code> (<a href="assets/camo-release.asc">download the public key</a>; also on keys.openpgp.org). A signature from any other key is not from CAMO. Step-by-step for Mac, Windows and Linux: <a href="verify.html">verify your download</a>. Anyone can rebuild the release from source and compare. Nobody from CAMO will ever DM you a download or ask for your 25 words.</dd>
       <dt>Which accounts are really CAMO?</dt>
-      <dd>Only these: this website, <a href="https://github.com/thedifference7717-sys/camo" rel="noopener">GitHub thedifference7717-sys/camo</a>, <a href="https://x.com/CAMO_Coin" rel="noopener">X @CAMO_Coin</a>, <a href="https://bitcointalk.org/index.php?topic=5601453.0" rel="noopener">the BitcoinTalk [ANN] thread</a> (account CAMO_Coin), <a href="https://t.me/CAMO_Coin" rel="noopener">Telegram t.me/CAMO_Coin</a> (channel, with its CAMO Community comments group) and the email <a href="mailto:camocoin@proton.me">camocoin@proton.me</a>. Any other account using the CAMO name is not us. CAMO never DMs first, runs giveaways or asks you to send coins.</dd>
+      <dd>Only these: this website, <a href="https://github.com/camo-coin/camo" rel="noopener">GitHub camo-coin/camo</a>, <a href="https://x.com/CAMO_Coin" rel="noopener">X @CAMO_Coin</a>, <a href="https://bitcointalk.org/index.php?topic=5601453.0" rel="noopener">the BitcoinTalk [ANN] thread</a> (account CAMO_Coin), <a href="https://t.me/CAMO_Coin" rel="noopener">Telegram t.me/CAMO_Coin</a> (channel, with its CAMO Community comments group) and the email <a href="mailto:camocoin@proton.me">camocoin@proton.me</a>. Any other account using the CAMO name is not us. CAMO never DMs first, runs giveaways or asks you to send coins.</dd>
       <dt>Who keeps watch over the network?</dt>
       <dd>The Seals: CAMO's watch team, a set of automated monitors plus regular security reviews. They watch the network around the clock for double-spend attempts, chain splits, deep reorganizations, stalls, bursts of hidden blocks and sudden swings in hashrate, and alert the team at once. If they see a possible attack, a public HOLD flag goes up on the <a href="status.html">network status page</a> within minutes, so exchanges, pools and swap services can pause deposits until it's checked. They also keep watch on the code: Monero's security fixes are tracked and merged, dependencies are checked for known problems, and the main code history can't be rewritten. The Seals watch and warn; they can't control, pause or reverse the chain, and nobody can. They never see who you are or what you hold. That's what makes CAMO decentralized.</dd>
       <dt>I found a security problem.</dt>
-      <dd>Please report it privately to <a href="mailto:camocoin@proton.me">camocoin@proton.me</a>, or use GitHub's <a href="https://github.com/thedifference7717-sys/camo/security/advisories/new" rel="noopener">private vulnerability reporting</a> on the CAMO repository, not in public, so it can be fixed before anyone is harmed. From launch there is a <a href="https://github.com/thedifference7717-sys/camo/blob/main/SECURITY.md#bug-bounty-from-launch-dec-15-2026">bug bounty</a> of up to 5,000 CAMO for serious bugs, paid from the public marketing wallet.</dd>
+      <dd>Please report it privately to <a href="mailto:camocoin@proton.me">camocoin@proton.me</a>, or use GitHub's <a href="https://github.com/camo-coin/camo/security/advisories/new" rel="noopener">private vulnerability reporting</a> on the CAMO repository, not in public, so it can be fixed before anyone is harmed. From launch there is a <a href="https://github.com/camo-coin/camo/blob/main/SECURITY.md#bug-bounty-from-launch-dec-15-2026">bug bounty</a> of up to 5,000 CAMO for serious bugs, paid from the public marketing wallet.</dd>
     </dl>
   </section>
 </main>

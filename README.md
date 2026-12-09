@@ -2,7 +2,7 @@
 > the disclosed block-1 allocation, ports, binaries and build steps) read **[CAMO.md](CAMO.md)** and
 > https://camocoin.org. The text below is the upstream Monero README, kept for reference and attribution; where it
 > mentions `monerod`, Monero's ports, seeds or release links, CAMO uses `camod`, ports 19740/19741 and
-> https://github.com/thedifference7717-sys/camo/releases instead.
+> https://github.com/camo-coin/camo/releases instead.
 
 # Monero
 

@@ -10,7 +10,7 @@ set -euo pipefail
 SRC=${1:?usage: publish_status.sh <status.json> <seed name> [repo dir]}
 NAME=${2:?seed name}
 DIR=${3:-$HOME/camo-status}
-REPO=${CAMO_STATUS_REPO:-git@github.com:thedifference7717-sys/camo-status.git}
+REPO=${CAMO_STATUS_REPO:-git@github.com:camo-coin/camo-status.git}
 KEY=${CAMO_STATUS_KEY:-$HOME/.ssh/camo-status}
 HEARTBEAT=${CAMO_STATUS_HEARTBEAT:-1800}
 [[ "$NAME" =~ ^[a-z0-9-]{1,32}$ ]] || { echo "seed name: 1-32 lowercase letters, digits or -" >&2; exit 1; }
