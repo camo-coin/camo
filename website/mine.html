@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAMO mining guide</title>
-<meta name="description" content="How to mine CAMO with an ordinary computer: solo with your own node, solo with XMRig, or with the official pool. Mining opens Dec 15, 2026, 18:00 UTC.">
+<meta name="description" content="How to mine CAMO with an ordinary computer: solo with your own node, solo with XMRig, or with a community pool. Mining opens Dec 15, 2026, 18:00 UTC.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0B0F0C">
@@ -73,23 +73,22 @@
       </article>
       <article class="card">
         <p class="tag">OPTION C · STEADY PAY</p>
-        <h3>The official pool</h3>
-        <p>Miners share work and split each block, so small miners get paid regularly. No node needed.</p>
+        <h3>A community pool</h3>
+        <p>Miners share work and split each block, so small miners get paid regularly. There is no official pool at launch: pools run by the community will be listed here once they are up. Until then, use option A or B.</p>
 <pre><code>xmrig -a rx/0 \
-  -o <span class="ph">[POOL ADDRESS]</span>:4242 \
+  -o <span class="ph">[POOL ADDRESS]</span>:<span class="ph">[PORT]</span> \
   -u <span class="ph">C…your address…</span> -p my-rig</code></pre>
       </article>
     </div>
   </section>
 
   <section class="doc-sec">
-    <h2><span class="step">03</span> About the official pool</h2>
+    <h2><span class="step">03</span> About pools</h2>
     <ul class="ticks">
-      <li><strong>1% fee</strong>, paid to CAMO's public marketing wallet. That's the only fee: nothing is hidden in the software.</li>
-      <li><strong>PPLNS payouts</strong>: each block is shared by the work in recent shares, which rewards miners who stay connected.</li>
-      <li>Payouts start once a block is <strong>60 blocks deep</strong> (about an hour) and your balance passes the minimum: 0.25 CAMO.</li>
-      <li>Check your stats on the pool's page: <span class="ph">[POOL STATS LINK]</span>.</li>
-      <li>Prefer to stay independent? Options A and B never touch the pool.</li>
+      <li><strong>No official pool at launch.</strong> Solo mining (options A and B) works for everyone from the first block.</li>
+      <li>Want to run a pool? CAMO's pool software is planned to be published after launch. Pools are listed here once they are running.</li>
+      <li>A pool sets its own fee and payout rules: check them before you connect, and pick smaller pools to keep the network spread out.</li>
+      <li>Newly mined coins can be spent once they are <strong>60 blocks deep</strong> (about an hour).</li>
     </ul>
   </section>
 

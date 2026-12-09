@@ -59,16 +59,16 @@ published at launch.
 - **Nov 10, 2026**: public stagenet opens (test network, worthless coins). Please help test.
 - **Dec 7, 2026**: signed release binaries and their hashes.
 - **Dec 15, 2026, 18:00 UTC**: mainnet. Anyone can mine from the first block. Every block must be dated 18:00 UTC or
-  later; nodes accept blocks dated up to 2 hours ahead, so in practice mining opens at about **16:00 UTC**. We say it here
-  so nobody has an insider head start.
+  later, and during the first 2 hours nodes reject blocks dated more than 2 minutes ahead (v1.0.1), so mining opens at
+  18:00 UTC for everyone. Keep your computer's clock set automatically.
 - **Dec 15, 2026**: Ghillie desktop wallet (Mac, Windows, Linux) ships with the launch downloads.
 - **Q1 2027**: Ghillie for phones, "mine while idle", control mining on your own computers from your phone.
 - **Q2 2027**: BTC to CAMO atomic swaps in Ghillie, merchant checkout plugins.
 - **Later**: FCMP++ (every spend hidden among every coin on the chain) once it is audited and live on Monero.
 
 ## Mining
-Any modern CPU. Solo with your own node or Ghillie, solo with XMRig, or the official pool once it is online (1% fee to the
-public marketing wallet, PPLNS; link posted here). Mining needs free memory: close heavy apps if your hash rate drops to 0. Guide: https://camocoin.org/mine.html
+Any modern CPU. Solo with your own node or Ghillie, solo with XMRig, or a community pool once one runs (no official pool at
+launch; pools will be listed on camocoin.org). Mining needs free memory: close heavy apps if your hash rate drops to 0. Guide: https://camocoin.org/mine.html
 
 ## Join the stagenet
 Build from source or use the test binaries, start a node, make a test wallet, mine, send: https://camocoin.org/stagenet.html
@@ -94,7 +94,8 @@ Report problems privately: camocoin@proton.me or GitHub private vulnerability re
 - Source: https://github.com/thedifference7717-sys/camo
 - White paper: https://camocoin.org/assets/CAMO-White-Paper.pdf
 - Network status (the Seals): https://camocoin.org/status.html
-- Block explorer and official pool: links posted here when their servers are live
+- Block explorer (open in Tor Browser): http://rvya25ngy5zhz7ualqbkqvmdy4vanm4i5263k6smfkcushfbgfpdegqd.onion
+- Mining pools: no official pool at launch. Solo mining with camod works for everyone; community pools are welcome and will be listed on camocoin.org
 - Community: X https://x.com/CAMO_Coin (@CAMO_Coin), BitcoinTalk CAMO_Coin; more channels to follow
 - Security reports (private): camocoin@proton.me
 
