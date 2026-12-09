@@ -195,6 +195,7 @@ def timestamp_finding(headers, now, ahead_minutes, window=30):
                   'manipulation' % (len(ahead), min(window, len(headers)), fmt_secs(worst)))
 
 
+LAUNCH_SETTLE = 720  # mainnet: burst/hashrate checks start once the 720-block difficulty window is full
 INDEX_DEPTH = 60  # blocks whose transactions are remembered for the double-spend watch
 
 
@@ -375,13 +376,23 @@ def check(args, nodes, state):
             add(CRIT, 'stall', 'no new block for %s (tip %d)' % (fmt_secs(age), top))
         elif age > args.stall_warn * 60:
             add(WARN, 'stall', 'no new block for %s (tip %d)' % (fmt_secs(age), top))
-        if a30 and len(ts) > 30 and not (TARGET / 3 <= a30 <= TARGET * 3):
+        if a30 and len(ts) > 30 and not (TARGET / 3 <= a30 <= TARGET * 3) and \
+                not (args.net == 'mainnet' and top < LAUNCH_SETTLE):
             add(WARN, 'blocktime', 'last 30 blocks averaged %s (target 60s); difficulty is still adjusting'
                 % fmt_secs(a30))
         synced = not (bi.get('busy_syncing') or not bi.get('synchronized', True))
-        burst = burst_finding(state.get('arrival'), time.time(), top, args.burst_blocks) if synced else None
+        # Launch: mainnet difficulty starts at 1 and the first blocks come in a rush until it catches up with the
+        # real hashrate. That is expected, not an attack, so the burst and hashrate checks wait until the
+        # difficulty window is full. Reorg, competing-chain, split, double-spend and Ledger checks stay on.
+        settling = args.net == 'mainnet' and top < LAUNCH_SETTLE
+        if settling:
+            lines.append('launch: block-burst and hashrate checks start at height %d (difficulty still settling)'
+                         % LAUNCH_SETTLE)
+        burst = burst_finding(state.get('arrival'), time.time(), top, args.burst_blocks) \
+            if synced and not settling else None
         state = dict(state, arrival={'t': time.time(), 'height': top})
-        for key, found in (('burst', burst), ('hashrate', hashrate_finding(headers, args.hashrate_jump)),
+        hashrate = None if settling else hashrate_finding(headers, args.hashrate_jump)
+        for key, found in (('burst', burst), ('hashrate', hashrate),
                            ('timestamps', timestamp_finding(headers, time.time(), args.future_minutes))):
             if found:
                 add(found[0], key, found[1])
