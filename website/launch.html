@@ -67,15 +67,17 @@
 
   <section class="doc-sec">
     <h2><span class="step">04</span> At 18:00 UTC: start mining</h2>
-    <p>Start your node a little before 18:00; it connects and waits. Blocks dated before 18:00 UTC are invalid, so your miner finds its first valid block only after the launch time. The <a href="mine.html">mining guide</a> has all options; the simplest is:</p>
-<pre><code>./camod --start-mining <span class="ph">C…your address…</span> --mining-threads 4</code></pre>
+    <p>Start your node a few minutes before 18:00 so it connects and waits, <strong>but start mining at 18:00, not before</strong>. Blocks dated before 18:00 UTC are invalid: a miner started early prints <code>mined block failed verification</code> many times a second until 18:00. That is harmless and stops by itself at 18:00, but it floods the window. The <a href="mine.html">mining guide</a> has all options; the simplest is to start the node early:</p>
+<pre><code>./camod</code></pre>
+    <p>and at 18:00 UTC type this into the <code>camod</code> window (4 = CPU threads to use):</p>
+<pre><code>start_mining <span class="ph">C…your address…</span> 4</code></pre>
     <p>What to expect in the first hour:</p>
     <ul>
       <li><strong>Block 1</strong> carries the disclosed allocation and pays its miner nothing; normal rewards start at block 2.</li>
       <li>The first blocks come quickly while the difficulty settles, then move toward one per minute.</li>
       <li>If <code>camod</code> keeps logging "ahead of local time", your clock is off: fix it (step 03) and restart <code>camod</code>.</li>
       <li>The <a href="status.html">network status page</a> shows what the Seals see; exchanges and pools can pause on a HOLD flag.</li>
-      <li>Watch the chain live in CAMO's <a href="http://rvya25ngy5zhz7ualqbkqvmdy4vanm4i5263k6smfkcushfbgfpdegqd.onion">block explorer</a>. It runs as a Tor onion service, so open it in <a href="https://www.torproject.org/download/" rel="noopener">Tor Browser</a>. Until the launch it shows the public stagenet. Full address, to check or copy:</li>
+      <li>Watch the chain live in CAMO's <a href="http://rvya25ngy5zhz7ualqbkqvmdy4vanm4i5263k6smfkcushfbgfpdegqd.onion">block explorer</a>. It runs as a Tor onion service, so open it in <a href="https://www.torproject.org/download/" rel="noopener">Tor Browser</a>. It is offline from Dec 14 and comes back on mainnet about 90 minutes after the launch, once the first hour has gone smoothly. Full address, to check or copy:</li>
     </ul>
 <pre><code>http://rvya25ngy5zhz7ualqbkqvmdy4vanm4i5263k6smfkcushfbgfpdegqd.onion</code></pre>
   </section>

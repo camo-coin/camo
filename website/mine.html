@@ -36,7 +36,7 @@
 <main class="wrap doc" id="start">
   <p class="kicker">// OPERATION: MINE · OPENS DEC 15, 2026 · 18:00 UTC</p>
   <h1>Mining guide</h1>
-  <p class="note"><strong>When to start:</strong> mining opens Dec 15, 2026 at <strong>18:00 UTC</strong> for everyone. Every mainnet block must be dated 18:00 UTC or later, and during the first two hours nodes (v1.0.1 and later) accept blocks dated at most 2 minutes ahead of their clock, so nobody can start early or pre-mine. Use v1.0.1 or newer, and make sure your computer's clock is set automatically (if camod says a block is "ahead of local time" again and again, fix the clock and restart camod).</p>
+  <p class="note"><strong>When to start:</strong> mining opens Dec 15, 2026 at <strong>18:00 UTC</strong> for everyone. Every mainnet block must be dated 18:00 UTC or later, and during the first two hours nodes (v1.0.1 and later) accept blocks dated at most 2 minutes ahead of their clock, so nobody can start early or pre-mine. Use v1.0.1 or newer, and make sure your computer's clock is set automatically (if camod says a block is "ahead of local time" again and again, fix the clock and restart camod). On launch day, start the node a few minutes early so it connects, but <strong>start mining at 18:00</strong>: before then every block is invalid, so camod prints <code>mined block failed verification</code> (XMRig: rejected blocks) many times a second until 18:00. Harmless, and it stops by itself.</p>
   <p class="lede">CAMO is mined with RandomX, which runs best on ordinary CPUs. No special hardware, no pre-mine for sale. Practice on the <a href="stagenet.html">stagenet</a> first: it uses the same steps.</p>
 
   <dl class="stats stats-wide doc-stats">
