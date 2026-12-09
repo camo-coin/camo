@@ -16,6 +16,8 @@ import time
 import urllib.request
 
 OWNER = 'camo-coin'
+# Our own accounts (their issues/PRs are not outside activity). Repos moved to the camo-coin org on Dec 9.
+OWN = {OWNER, 'thedifference7717-sys', 'gh0st-camo'}
 REPOS = ['camo', 'ghillie', 'ghillie-mobile', 'camo-website']
 SENSITIVE = ('src/crypto', 'src/ringct', 'src/cryptonote_core', 'src/cryptonote_basic', 'src/cryptonote_config.h',
              'src/hardforks', 'src/blockchain_db', 'src/p2p', 'contrib/gitian', 'contrib/depends', '.github/workflows',
@@ -45,7 +47,7 @@ def collect(get, now):
             continue
         for it in issues:
             author = (it.get('user') or {}).get('login', '')
-            if author == OWNER or author.endswith('[bot]'):
+            if author in OWN or author.endswith('[bot]'):
                 continue
             entry = {'repo': repo, 'number': it['number'], 'kind': 'pr' if 'pull_request' in it else 'issue',
                      'title': it.get('title', '')[:120], 'author': author, 'state': it.get('state'),
