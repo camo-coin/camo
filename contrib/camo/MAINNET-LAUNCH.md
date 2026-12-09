@@ -124,14 +124,15 @@ Exact logins and paths are in the private ops notes; this is the public outline.
 sudo bash deploy-seed-node.sh --binary ~/camod --limit-up 16 --public-rpc-port 39749   # AWS (D5: port already open)
 sudo bash deploy-seed-node.sh --binary ~/camod --limit-up 4                            # Google (see D3)
 ```
-4. **Explorer** (AWS, same onion address, now mainnet): `sudo bash deploy-services.sh --explorer --explorer-prebuilt
-   <camo-explorer tar.gz built against v1.0.1> --tor`.
+4. **Explorer OFF until after the launch hour** (AWS has 909 MB RAM: during the launch rush the explorer must not push
+   the seed's camod out of memory): `sudo systemctl disable --now camo-explorer`. Tor keeps running (the onion just
+   shows an error until Dec 15). The stagenet explorer would otherwise follow camod's restart and show stale data.
 5. **Alarm + status feed, pinned:** `sudo CAMO_REF=<commit> bash install-alarm.sh <ntfy topic> --mainnet --status seedN`
    (seed1 = Google, seed2 = AWS), with `<commit>` = the camo commit checked that day (not a moving branch). Add any new
    printed deploy key to camo-status (write access).
 6. **Checks:** `journalctl -u camod -f` shows the node waiting at height 0/1; from the Mac,
-   `curl -s http://3.134.132.214:39749/get_info` shows `"mainnet": true` and `"restricted": true`; the explorer onion
-   shows MAINNET; camocoin.org/status.html shows both seeds.
+   `curl -s http://3.134.132.214:39749/get_info` shows `"mainnet": true` and `"restricted": true`;
+   `systemctl is-active camo-explorer` says `inactive` on AWS; camocoin.org/status.html shows both seeds.
 7. **HOLD drill** on one seed (drill file), confirm the feed shows HOLD, clear it.
 8. Post the "mining opens Dec 15 18:00 UTC" reminder (approval), and ask experienced node runners to share IP:port.
 
@@ -150,6 +151,12 @@ restart camod (bans are not kept across restarts).
 - [ ] Health check every hour for the first day:
   `python3 contrib/camo/tools/camo_health.py seed1=ssh://<user>@34.171.218.2 seed2=ssh://<user>@3.134.132.214`
 - [ ] Post "mainnet is live" (X, BitcoinTalk) with block 1's hash.
+
+### Dec 15, about 19:30 UTC: explorer on mainnet
+Only after the launch hour went smoothly (blocks coming, both seeds agree, no HOLD) and with `free -m` on AWS showing
+enough room: `sudo bash deploy-services.sh --explorer --explorer-prebuilt <camo-explorer tar.gz built against v1.0.1> --tor`
+(no `--stagenet`; same onion address). Check the onion shows MAINNET and the current height, then post the link.
+If AWS memory gets tight later, `sudo systemctl stop camo-explorer` first: the seed matters more than the explorer.
 
 ### Dec 15-22: first week
 - [ ] Watch block times move toward 60 s, both seeds on one chain, no reorgs deeper than a few blocks.
