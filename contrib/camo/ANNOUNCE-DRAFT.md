@@ -91,7 +91,7 @@ Report problems privately: camocoin@proton.me or GitHub private vulnerability re
 
 ## Links
 - Website: https://camocoin.org
-- Source: https://github.com/thedifference7717-sys/camo
+- Source: https://github.com/camo-coin/camo
 - White paper: https://camocoin.org/assets/CAMO-White-Paper.pdf
 - Network status (the Seals): https://camocoin.org/status.html
 - Block explorer (open in Tor Browser): http://rvya25ngy5zhz7ualqbkqvmdy4vanm4i5263k6smfkcushfbgfpdegqd.onion

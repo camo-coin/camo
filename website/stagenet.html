@@ -50,7 +50,7 @@
     <ul>
       <li>Stagenet coins are <strong>worthless</strong> and the chain may be reset. Never buy or sell them.</li>
       <li>Never reuse a stagenet wallet's 25 words for real money. Make a fresh wallet for mainnet.</li>
-      <li>Signed v1.0.1 downloads are out (<a href="https://github.com/thedifference7717-sys/camo/releases/tag/v1.0.1">releases</a>, <a href="verify.html">verify first</a>); the same programs join stagenet with <code>--stagenet</code>. Or build from source (about 45 minutes, steps below).</li>
+      <li>Signed v1.0.1 downloads are out (<a href="https://github.com/camo-coin/camo/releases/tag/v1.0.1">releases</a>, <a href="verify.html">verify first</a>); the same programs join stagenet with <code>--stagenet</code>. Or build from source (about 45 minutes, steps below).</li>
     </ul>
   </aside>
 
@@ -63,7 +63,7 @@ sudo apt install -y git build-essential cmake pkg-config libssl-dev libzmq3-dev 
   libexpat1-dev libpgm-dev libhidapi-dev libusb-1.0-0-dev libprotobuf-dev \
   protobuf-compiler libudev-dev libboost-all-dev
 
-git clone --recurse-submodules https://github.com/thedifference7717-sys/camo
+git clone --recurse-submodules https://github.com/camo-coin/camo
 cd camo &amp;&amp; mkdir -p build/release &amp;&amp; cd build/release
 cmake -DARCH=x86-64 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DUSE_DEVICE_TREZOR=OFF ../..
 make -j$(nproc) daemon simplewallet
@@ -107,7 +107,7 @@ cd bin</code></pre>
       <li>Open TCP port <strong>39740</strong> on your router or firewall so other nodes can reach yours.</li>
       <li>Restore a wallet from its 25 words (<code>--restore-deterministic-wallet</code>) and check the balance comes back.</li>
       <li>Stop your node for a while, restart it and watch it catch up.</li>
-      <li>Report bugs on <a href="https://github.com/thedifference7717-sys/camo/issues" rel="noopener">GitHub issues</a>. Report security problems privately to <a href="mailto:camocoin@proton.me">camocoin@proton.me</a>, never in public.</li>
+      <li>Report bugs on <a href="https://github.com/camo-coin/camo/issues" rel="noopener">GitHub issues</a>. Report security problems privately to <a href="mailto:camocoin@proton.me">camocoin@proton.me</a>, never in public.</li>
     </ul>
   </section>
 </main>
@@ -127,7 +127,7 @@ cd bin</code></pre>
       <a href="verify.html">VERIFY DOWNLOADS</a>
       <a href="quantum.html">QUANTUM READINESS</a>
       <a href="assets/CAMO-White-Paper.pdf">WHITE PAPER</a>
-      <a href="https://github.com/thedifference7717-sys/camo" rel="noopener">GITHUB</a>
+      <a href="https://github.com/camo-coin/camo" rel="noopener">GITHUB</a>
       <a href="https://x.com/CAMO_Coin" rel="noopener">X · @CAMO_Coin</a>
       <a href="https://bitcointalk.org/index.php?topic=5601453.0" rel="noopener">BitcoinTalk [ANN]</a>
       <a href="https://t.me/CAMO_Coin" rel="noopener">Telegram</a>

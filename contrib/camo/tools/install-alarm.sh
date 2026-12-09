@@ -7,7 +7,7 @@
 #
 # --status SEEDNAME also publishes this seed's public status feed (OK / CAUTION / HOLD, see camo_health.py) to the
 # camo-status repository each minute it changes (heartbeat every 30 minutes). It creates a deploy key and prints
-# the public half: add it to github.com/thedifference7717-sys/camo-status > Settings > Deploy keys, with write
+# the public half: add it to github.com/camo-coin/camo-status > Settings > Deploy keys, with write
 # access. That key can write to camo-status only.
 #
 # The topic name works like a private channel name: keep it to yourself. Read-only: the alarm only queries the
@@ -25,7 +25,7 @@ case "$NET" in --stagenet) PORT=39741 ;; --mainnet) PORT=19741 ;; *) echo "unkno
 REF=${CAMO_REF:-main}
 [[ "$REF" =~ ^[A-Za-z0-9._/-]{1,64}$ ]] || { echo "CAMO_REF: a commit, tag or branch name"; exit 1; }
 [ "$REF" = main ] && echo "NOTE: downloading from the moving 'main' branch; set CAMO_REF=<commit> to pin it"
-RAW=https://raw.githubusercontent.com/thedifference7717-sys/camo/$REF/contrib/camo/tools
+RAW=https://raw.githubusercontent.com/camo-coin/camo/$REF/contrib/camo/tools
 curl -fsSL -o /usr/local/bin/camo_health.py "$RAW/camo_health.py"
 echo "camo_health.py from $REF: $(sha256sum /usr/local/bin/camo_health.py | cut -c1-16)"
 chmod 755 /usr/local/bin/camo_health.py
@@ -103,7 +103,7 @@ systemctl daemon-reload
 systemctl enable --now camo-status-publish.timer
 echo
 echo "==> Status feed publisher installed as $STATUS_NAME. Add this deploy key to"
-echo "    github.com/thedifference7717-sys/camo-status > Settings > Deploy keys > Add deploy key"
+echo "    github.com/camo-coin/camo-status > Settings > Deploy keys > Add deploy key"
 echo "    (title: seal-watch-$STATUS_NAME, tick 'Allow write access'):"
 echo
 cat "$KEY.pub"

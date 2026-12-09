@@ -35,7 +35,7 @@ alternatives:
   package: "x86_64-w64-mingw32-gcc"
   path: "/usr/bin/x86_64-w64-mingw32-gcc-posix"
 remotes:
-- "url": "https://github.com/thedifference7717-sys/camo.git"
+- "url": "https://github.com/camo-coin/camo.git"
   "dir": "camo"
 files: []
 script: |

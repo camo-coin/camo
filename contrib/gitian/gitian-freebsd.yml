@@ -26,7 +26,7 @@ packages:
 - "python"
 - "cmake"
 remotes:
-- "url": "https://github.com/thedifference7717-sys/camo.git"
+- "url": "https://github.com/camo-coin/camo.git"
   "dir": "camo"
 files: []
 script: |

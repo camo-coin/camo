@@ -2,7 +2,7 @@
 
 CAMO is a privacy cryptocurrency forked from Monero v0.18. Every transaction hides the sender (CLSAG ring signatures, ring size 16), the receiver (stealth addresses, view tags) and the amount (RingCT with Bulletproofs+). CAMO does not change any of Monero's cryptography.
 
-Website: https://camocoin.org · Releases: https://github.com/thedifference7717-sys/camo/releases · Security: [SECURITY.md](SECURITY.md)
+Website: https://camocoin.org · Releases: https://github.com/camo-coin/camo/releases · Security: [SECURITY.md](SECURITY.md)
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ To build from source on Ubuntu 24.04:
 sudo apt install build-essential cmake pkg-config libssl-dev libzmq3-dev libunbound-dev \
   libsodium-dev libunwind8-dev liblzma-dev libreadline-dev libexpat1-dev libpgm-dev \
   libhidapi-dev libusb-1.0-0-dev libprotobuf-dev protobuf-compiler libudev-dev libboost-all-dev
-git clone --recurse-submodules https://github.com/thedifference7717-sys/camo.git && cd camo
+git clone --recurse-submodules https://github.com/camo-coin/camo.git && cd camo
 mkdir -p build/release && cd build/release
 cmake -DARCH=x86-64 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DUSE_DEVICE_TREZOR=OFF ../..
 make -j$(nproc) daemon simplewallet wallet_rpc_server
@@ -38,7 +38,7 @@ Use `-DARCH=armv8-a` on ARM. Binaries end up in `build/release/bin`.
 
 Release binaries are built with gitian (`contrib/gitian`, see `contrib/gitian/DOCKRUN.md`). Anyone can rebuild a
 release and compare hashes; signed build results are published in
-https://github.com/thedifference7717-sys/camo-gitian.sigs.
+https://github.com/camo-coin/camo-gitian.sigs.
 
 ## License
 

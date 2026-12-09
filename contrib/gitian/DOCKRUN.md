@@ -26,7 +26,7 @@ since the `usermod` command doesn't affect any existing sessions.
 You'll also need to clone the CAMO repository and navigate to the `contrib/gitian` directory:
 
 ```bash
-git clone https://github.com/thedifference7717-sys/camo.git
+git clone https://github.com/camo-coin/camo.git
 cd camo/contrib/gitian
 ```
 
@@ -44,10 +44,10 @@ export GH_USER=<github account name>
 ```
 
 * PGP keys - if you don't have one already, you can use `gpg --quick-gen-key` to generate it.
-* a fork of the [camo-gitian.sigs](https://github.com/thedifference7717-sys/camo-gitian.sigs/) repo on your GitHub account.
+* a fork of the [camo-gitian.sigs](https://github.com/camo-coin/camo-gitian.sigs/) repo on your GitHub account.
 Please follow the directions there for uploading your key first.
 
-**Note:** Please ensure your gpg public key is available to check signatures by adding it to the [camo-gitian.sigs/gitian-pubkeys/](https://github.com/thedifference7717-sys/camo-gitian.sigs/tree/main/gitian-pubkeys) directory in a pull request.
+**Note:** Please ensure your gpg public key is available to check signatures by adding it to the [camo-gitian.sigs/gitian-pubkeys/](https://github.com/camo-coin/camo-gitian.sigs/tree/main/gitian-pubkeys) directory in a pull request.
 
 
 Building the Binaries
@@ -67,7 +67,7 @@ then the results will be signed, and the signatures will be pushed to GitHub.
 
 ***Note: In order to publish the signed assertions via this script, you need to have your SSH key uploaded to GitHub beforehand. See https://docs.github.com/articles/generating-an-ssh-key/ for more info.***
 
-You can also look in the [camo-gitian.sigs](https://github.com/thedifference7717-sys/camo-gitian.sigs/) repo and / or the SHA256SUMS published with the CAMO release to see if others got the same checksum for the same version tag.  If there is ever a mismatch -- **STOP! Something is wrong**.  Contact others on IRC / GitHub to figure out what is going on.
+You can also look in the [camo-gitian.sigs](https://github.com/camo-coin/camo-gitian.sigs/) repo and / or the SHA256SUMS published with the CAMO release to see if others got the same checksum for the same version tag.  If there is ever a mismatch -- **STOP! Something is wrong**.  Contact others on IRC / GitHub to figure out what is going on.
 
 
 Other Options

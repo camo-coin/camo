@@ -5,7 +5,7 @@ works the same way: the same wallet RPC calls, subaddresses, transaction proofs 
 different and how to stay safe in CAMO's first months, when the network's hashrate is still small.
 
 Contact for listings and technical questions: camocoin@proton.me. Security problems: report privately (same address,
-or GitHub private vulnerability reporting on thedifference7717-sys/camo).
+or GitHub private vulnerability reporting on camo-coin/camo).
 
 ## Quick facts
 
@@ -30,7 +30,7 @@ checks the network for you.
 
 ## Run your own node and wallet
 
-1. Download the release from GitHub (thedifference7717-sys/camo releases) and **verify it** against the signed
+1. Download the release from GitHub (camo-coin/camo releases) and **verify it** against the signed
    `SHA256SUMS.asc` (release key fingerprint `5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0857`). Steps:
    https://camocoin.org/verify.html. The builds are reproducible, so you can also build them yourself and compare.
 2. Run a node: `camod --data-dir /var/lib/camo --rpc-bind-ip 127.0.0.1 --non-interactive`. Keep the full RPC on
@@ -62,14 +62,14 @@ CAMO's watch team, the Seals, runs a monitor on each seed node. It looks for dou
 reorganizations, block bursts and hashrate swings, and publishes one small JSON file per seed:
 
 ```
-https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/seed1.json
-https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/seed2.json
+https://raw.githubusercontent.com/camo-coin/camo-status/main/seed1.json
+https://raw.githubusercontent.com/camo-coin/camo-status/main/seed2.json
 ```
 
 `status` is `OK`, `CAUTION` or `HOLD`. A HOLD (possible double-spend, split or deep reorg) lasts at least 2 hours, or
 until the team has checked the network. `updated` is a unix time; a file is refreshed at least every 30 minutes, so a
 file older than 45 minutes means that seed is not reporting. The GitHub file server caches for up to 5 minutes. The
-format and the human page: https://github.com/thedifference7717-sys/camo-status and https://camocoin.org/status.html.
+format and the human page: https://github.com/camo-coin/camo-status and https://camocoin.org/status.html.
 
 Suggested rule: if either seed says HOLD, pause crediting CAMO deposits. If either says CAUTION, or neither is fresh,
 require extra confirmations. A possible double-spend names both transaction IDs in `reasons`, so you can check whether
@@ -80,7 +80,7 @@ Example (Python 3, standard library only):
 ```python
 import json, time, urllib.request
 
-FEED = "https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/{}.json"
+FEED = "https://raw.githubusercontent.com/camo-coin/camo-status/main/{}.json"
 
 def camo_network_status():
     """'HOLD', 'CAUTION' or 'OK' for crediting CAMO deposits."""

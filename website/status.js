@@ -3,7 +3,7 @@
 // recently. Text only (textContent), nothing from the feed is ever run or inserted as HTML.
 (function () {
   'use strict';
-  var BASE = 'https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/';
+  var BASE = 'https://raw.githubusercontent.com/camo-coin/camo-status/main/';
   var SEEDS = ['seed1', 'seed2'];
   var STALE = 45 * 60;            // a seed publishes at least every 30 minutes
   var RANK = { OK: 0, CAUTION: 1, HOLD: 2 };

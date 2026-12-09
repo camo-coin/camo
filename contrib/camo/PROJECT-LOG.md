@@ -130,7 +130,7 @@ exits non-zero if the miner sees no rewards, the spend fails, or the friend does
       Server setup guide for Gh0st (Nov 4): https://claude.ai/artifact/Bo8C3gMDsscMF5ETi9d3Cb (SSH key, Oracle free ARM or
       Hetzner, port 39740/19740, send IPs only). **Cloud sessions cannot SSH to servers** (outbound SSH blocked): Gh0st runs
       the commands from his Mac and pastes output back. On Nov 10, after the repo is public, each server installs with
-      `deploy-seed-node.sh --repo https://github.com/thedifference7717-sys/camo.git --stagenet` (builds on the server;
+      `deploy-seed-node.sh --repo https://github.com/camo-coin/camo.git --stagenet` (builds on the server;
       picks armv8-a on ARM; opens Oracle's own iptables REJECT rule for the P2P port; Oracle logs in as `ubuntu` + sudo).
       **Gh0st asked (Nov 4) to be walked through server setup ONE STEP AT A TIME** when he says he's ready: give one step
       (what to do, the exact command, what he should see), wait for "done" + output, check it, then the next step.

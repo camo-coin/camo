@@ -28,9 +28,11 @@ check('fingerprint found without spaces', v.fpr_on_page('fpr 5f1a8350c748bc43ad1
 check('a different fingerprint is not', not v.fpr_on_page('<code>5F1A 8350 C748 BC43 AD19 2472 AF13 7B28 E11A 0858</code>'))
 
 # Download links
-good = ('<a href="https://github.com/thedifference7717-sys/camo/releases/download/v1.0.0/camo-x86_64-linux-gnu.tar.bz2">'
+good = ('<a href="https://github.com/camo-coin/camo/releases/download/v1.0.0/camo-x86_64-linux-gnu.tar.bz2">'
         '<a href="https://github.com/xmrig/xmrig/releases">xmrig</a><a href="verify.html">')
 check('official release links are fine', v.link_findings('/', good) == [], v.link_findings('/', good))
+old = '<a href="https://github.com/thedifference7717-sys/ghillie/releases/download/v0.9.2/ghillie.dmg">'
+check('pre-move owner links (redirect) are still official', v.link_findings('/', old) == [], v.link_findings('/', old))
 bad = v.link_findings('/', '<a href="https://evil.example/camo-setup.exe"><a href="https://github.com/'
                            'evil/camo/releases/download/v1/camo.zip">')
 check('foreign download links are CRIT', len(bad) == 2 and all(f[0] == v.CRIT for f in bad), bad)

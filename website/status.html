@@ -113,8 +113,8 @@
   <section class="doc-sec">
     <h2>For exchanges, pools and swap services</h2>
     <p>Each seed publishes a small JSON file. Poll both every few minutes:</p>
-<pre><code>https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/seed1.json
-https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/seed2.json</code></pre>
+<pre><code>https://raw.githubusercontent.com/camo-coin/camo-status/main/seed1.json
+https://raw.githubusercontent.com/camo-coin/camo-status/main/seed2.json</code></pre>
     <p>Fields: <code>status</code> (<code>OK</code>, <code>CAUTION</code> or <code>HOLD</code>), <code>updated</code> (unix time), <code>until</code>, <code>reasons</code>, <code>height</code>, <code>network</code>. Suggested rule: if either file says <code>HOLD</code>, pause crediting deposits; if either says <code>CAUTION</code>, or neither has updated in 45 minutes, require extra confirmations. Run your own CAMO node as well: the feed is an early warning, not a replacement for your own checks.</p>
     <p>The feed holds only public chain data (heights, transaction IDs). It never identifies anyone. The seeds can write to the status repository and nowhere else.</p>
   </section>
@@ -135,7 +135,7 @@ https://raw.githubusercontent.com/thedifference7717-sys/camo-status/main/seed2.j
       <a href="verify.html">VERIFY DOWNLOADS</a>
       <a href="quantum.html">QUANTUM READINESS</a>
       <a href="assets/CAMO-White-Paper.pdf">WHITE PAPER</a>
-      <a href="https://github.com/thedifference7717-sys/camo" rel="noopener">GITHUB</a>
+      <a href="https://github.com/camo-coin/camo" rel="noopener">GITHUB</a>
       <a href="https://x.com/CAMO_Coin" rel="noopener">X · @CAMO_Coin</a>
       <a href="https://bitcointalk.org/index.php?topic=5601453.0" rel="noopener">BitcoinTalk [ANN]</a>
       <a href="https://t.me/CAMO_Coin" rel="noopener">Telegram</a>
