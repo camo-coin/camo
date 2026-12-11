@@ -11,7 +11,8 @@ vulnerability reporting on camo-coin/camo.
 
 ## Bug bounty (from launch, Dec 15, 2026)
 
-Paid in CAMO from the public marketing wallet (its spending is visible through its published view key). Budget for
+Paid in CAMO from the public marketing wallet (its published view key shows the coins it receives; its balance is
+proven with a published reserve proof, since a view key alone cannot show spending). Budget for
 2027: **15,000 CAMO** in total.
 
 | Level | Examples | Reward |
@@ -55,7 +56,8 @@ Hall of fame:
 
 - Seed words exist **only on paper**, in two separate secure places. Never typed into a phone, cloud note, email or chat.
 - The founder wallet stays cold: day-to-day spending goes through a separate small "hot" wallet topped up as needed.
-- Marketing wallet: publish its view key so spending is publicly visible. Move to multisig (e.g. 2-of-3 between Gh0st
+- Marketing wallet: publish its view key (shows incoming coins) and a reserve proof (proves the current balance, so
+  spending is visible as the balance goes down). Move to multisig (e.g. 2-of-3 between Gh0st
   and trusted holders) before it pays for anything significant; Monero multisig is supported in the wallet CLI.
 - Public addresses and view keys can be shared; spend keys and seed words never are. Claude never needs them.
 
