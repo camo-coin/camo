@@ -574,7 +574,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0],
                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split('\n', 2)[2])
     g = p.add_mutually_exclusive_group()
-    for net in ('testnet', 'stagenet', 'regtest'):
+    for net in ('mainnet', 'testnet', 'stagenet', 'regtest'):
         g.add_argument('--' + net, dest='net', action='store_const', const=net)
     p.set_defaults(net='mainnet')
     p.add_argument('nodes', nargs='+', help='http://host:port, or ssh://user@host[:rpcport], optionally name=...')
