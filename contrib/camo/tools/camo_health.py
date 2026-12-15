@@ -196,6 +196,25 @@ def timestamp_finding(headers, now, ahead_minutes, window=30):
 
 
 LAUNCH_SETTLE = 720  # mainnet: burst/hashrate checks start once the 720-block difficulty window is full
+LAUNCH_STALE = 10  # mainnet launch: a launch-race branch this many blocks behind the tip is dead; report it, don't alarm
+
+
+def launch_race(net, height):
+    """True for a competing chain or reorg inside the mainnet launch window. Difficulty starts at 1, so in the first
+    minutes many miners find blocks at once and short-lived branches 10+ blocks long are normal (seen Dec 15 18:00-18:04
+    UTC: an 11-block branch). Nothing can be spent yet (60-block lock) and no exchange credits CAMO, so these are
+    CAUTION at most, never HOLD."""
+    return net == 'mainnet' and height < LAUNCH_SETTLE
+
+
+def alt_chain_level(net, top, tip, length, warn, crit):
+    """Alarm level for one competing chain: tip = its top block's height, length = its blocks."""
+    lvl = CRIT if length >= crit else WARN if length >= warn else OK
+    if launch_race(net, tip):
+        if top - tip > LAUNCH_STALE:
+            return OK
+        lvl = min(lvl, WARN)
+    return lvl
 INDEX_DEPTH = 60  # blocks whose transactions are remembered for the double-spend watch
 
 
@@ -411,11 +430,18 @@ def check(args, nodes, state):
         except Exception:  # noqa: BLE001 (older/restricted nodes: skip)
             continue
         recent = [c for c in alts if c['height'] > top - 1000]
-        deepest = max((c['length'] for c in recent), default=0)
-        if deepest >= args.reorg_crit:
-            add(CRIT, 'alt:' + n.name, '%s: competing chain %d blocks long' % (n.name, deepest))
-        elif deepest >= args.reorg_warn:
-            add(WARN, 'alt:' + n.name, '%s: competing chain %d blocks long' % (n.name, deepest))
+        worst, deepest = OK, 0
+        for c in recent:
+            lvl = alt_chain_level(args.net, top, c['height'], c['length'], args.reorg_warn, args.reorg_crit)
+            if (lvl, c['length']) > (worst, deepest):
+                worst, deepest = lvl, c['length']
+        if worst:
+            add(worst, 'alt:' + n.name, '%s: competing chain %d blocks long' % (n.name, deepest))
+        old = [c for c in recent if launch_race(args.net, c['height']) and c['length'] >= args.reorg_warn and
+               top - c['height'] > LAUNCH_STALE]
+        if old:
+            lines.append('%s: %d dead launch-race branch(es), longest %d blocks (normal at launch)' % (
+                n.name, len(old), max(c['length'] for c in old)))
 
     # Reorganizations since the last run: a remembered block hash that changed.
     seen = {int(k): v for k, v in state.get('hashes', {}).items()}
@@ -424,6 +450,8 @@ def check(args, nodes, state):
     if changed:
         depth = max(seen) - changed[0] + 1
         lvl = CRIT if depth >= args.reorg_crit else WARN if depth >= args.reorg_warn else OK
+        if lvl and launch_race(args.net, changed[0]):
+            lvl = min(lvl, WARN)
         msg = 'reorganization since last run: %d block(s) replaced from height %d' % (depth, changed[0])
         if lvl:
             add(lvl, 'reorg:%d' % changed[0], msg)

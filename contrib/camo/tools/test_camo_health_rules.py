@@ -115,6 +115,17 @@ expect('CAUTION clears after 30 minutes', (0, s9[0]) if s9[0] == 'OK' else None,
 s10 = feed([(ch.CRIT, 'drill', 'DRILL: a test')])
 expect('a drill is HOLD, labeled', (0, s10[1][0]) if s10[0] == 'HOLD' else None, 0, 'DRILL')
 
+# Mainnet launch race (difficulty starts at 1): competing chains in the first 720 blocks are CAUTION at most.
+def alt(net, top, tip, length):
+    lvl = ch.alt_chain_level(net, top, tip, length, 3, 10)
+    return (lvl, '') if lvl else None
+expect('launch: 11-block branch near the tip is CAUTION, not HOLD', alt('mainnet', 9, 9, 11), ch.WARN)
+expect('launch: dead 11-block branch is quiet', alt('mainnet', 40, 11, 11), None)
+expect('launch: 2-block branch is OK', alt('mainnet', 9, 9, 2), None)
+expect('after launch: 11-block branch is HOLD-level', alt('mainnet', 5000, 4990, 11), ch.CRIT)
+expect('after launch: 4-block branch is WARN', alt('mainnet', 5000, 4990, 4), ch.WARN)
+expect('stagenet keeps the normal rule', alt('stagenet', 9, 9, 11), ch.CRIT)
+
 # Seal Ledger (supply audit): coin creation against CAMO's emission curve.
 G = 17 * ch.COIN                                         # any genesis amount
 S1 = G + ch.ALLOCATION                                   # coins after block 1
