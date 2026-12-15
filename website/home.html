@@ -15,8 +15,8 @@
 <link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261204b">
-<script src="home.js" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261215">
+<script src="home.js?v=20261215" defer></script>
 <script src="seals.js?v=20261204b" defer></script>
 </head>
 <body>
@@ -35,11 +35,11 @@
       <a href="#supply">03 SUPPLY</a>
       <a href="#deploy">04 DEPLOY</a>
       <a href="#ops">05 OPS</a>
-      <a href="launch.html">LAUNCH DAY</a>
+      <a href="launch.html">HOW TO JOIN</a>
       <a href="mine.html">MINING GUIDE</a>
       <a href="faq.html">FAQ</a>
     </div>
-    <a class="btn btn-solid btn-sm" href="stagenet.html">JOIN STAGENET</a>
+    <a class="btn btn-solid btn-sm" href="mine.html">START MINING</a>
   </nav>
 </header>
 
@@ -64,16 +64,19 @@
     <div class="launch">
       <img src="assets/camo-logo.svg" alt="" width="64" height="64">
       <div>
-        <p class="label"><span class="blink" aria-hidden="true"></span>MAINNET LAUNCH</p>
-        <p class="mono-sm">DEC 15, 2026 · 18:00 UTC</p>
+        <p class="label"><span class="blink blink-live" aria-hidden="true"></span>MAINNET LIVE</p>
+        <p class="mono-sm">SINCE DEC 15, 2026 · 18:00 UTC</p>
       </div>
     </div>
-    <div class="clock" id="countdown" data-launch="2026-12-15T18:00:00Z" role="timer" aria-live="off">
+    <p class="mono-sm clock-cap">LIVE FOR</p>
+    <div class="clock live" id="countdown" data-launch="2026-12-15T18:00:00Z" data-mode="up" role="timer" aria-live="off">
       <div><span class="num" data-unit="d">--</span><span class="unit">DAYS</span></div>
       <div><span class="num" data-unit="h">--</span><span class="unit">HRS</span></div>
       <div><span class="num" data-unit="m">--</span><span class="unit">MIN</span></div>
       <div><span class="num" data-unit="s">--</span><span class="unit">SEC</span></div>
     </div>
+    <p class="mono-sm block1">BLOCK 1: <code title="169ed556…7c7f9945">169ed556…7c7f9945</code></p>
+    <a class="btn btn-ghost btn-sm" href="status.html">NETWORK STATUS</a>
     <dl class="stats stats-2">
       <div><dt>BLOCK TIME</dt><dd>60 s</dd></div>
       <div><dt>RING SIZE</dt><dd>16</dd></div>
@@ -234,7 +237,7 @@
       <a href="mine.html">MINING GUIDE</a>
       <a href="faq.html">FAQ</a>
       <a href="status.html">NETWORK STATUS</a>
-      <a href="launch.html">LAUNCH DAY GUIDE</a>
+      <a href="launch.html">HOW TO JOIN</a>
       <a href="verify.html">VERIFY DOWNLOADS</a>
       <a href="quantum.html">QUANTUM READINESS</a>
       <a href="https://github.com/camo-coin/camo" rel="noopener">GITHUB</a>

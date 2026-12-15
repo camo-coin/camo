@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAMO launch day: Dec 15, 18:00 UTC</title>
-<meta name="description" content="Everything you need for the CAMO mainnet launch on Dec 15, 2026 at 18:00 UTC: download, verify, set your clock, start mining.">
+<title>CAMO mainnet: how to join</title>
+<meta name="description" content="CAMO mainnet is live since Dec 15, 2026 at 18:00 UTC. How to join: download, verify, set your clock, start mining.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0B0F0C">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/camo-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261204b">
+<link rel="stylesheet" href="styles.css?v=20261215">
 <script src="seals.js?v=20261204b" defer></script>
-<script src="home.js?v=20261206" defer></script>
 </head>
 <body>
 <a class="skip" href="#start">Skip to content</a>
@@ -30,20 +29,14 @@
       <a href="mine.html">MINING GUIDE</a>
       <a href="faq.html">FAQ</a>
     </div>
-    <a class="btn btn-solid btn-sm" href="stagenet.html">JOIN STAGENET</a>
+    <a class="btn btn-solid btn-sm" href="mine.html">START MINING</a>
   </nav>
 </header>
 
 <main class="wrap doc" id="start">
-  <p class="kicker">// LAUNCH DAY · DEC 15, 2026 · 18:00 UTC</p>
-  <h1>Launch day</h1>
-  <p class="lede">CAMO mainnet starts on Dec 15, 2026 at 18:00 UTC. It is a fair launch: no pre-sale, and mining opens at the same moment for everyone. Do steps 01 to 03 before the day; step 04 is the moment itself.</p>
-  <div class="clock" id="countdown" data-launch="2026-12-15T18:00:00Z" role="timer" aria-live="off">
-    <div><span class="num" data-unit="d">--</span><span class="unit">DAYS</span></div>
-    <div><span class="num" data-unit="h">--</span><span class="unit">HRS</span></div>
-    <div><span class="num" data-unit="m">--</span><span class="unit">MIN</span></div>
-    <div><span class="num" data-unit="s">--</span><span class="unit">SEC</span></div>
-  </div>
+  <p class="kicker">// MAINNET LIVE · SINCE DEC 15, 2026 · 18:00 UTC</p>
+  <h1>How to join</h1>
+  <p class="lede">Mainnet started Dec 15, 2026 at 18:00 UTC. It was a fair launch: no pre-sale, and mining opened at the same moment for everyone. Four steps to join: download and verify, make a wallet, keep your clock right, start mining. Block 1 is <code>169ed556…7c7f9945</code>.</p>
 
   <section class="doc-sec">
     <h2><span class="step">01</span> Download v1.0.1 and verify it</h2>
@@ -57,7 +50,7 @@
 
   <section class="doc-sec">
     <h2><span class="step">03</span> Set your clock to update automatically</h2>
-    <p>For the first two hours, nodes refuse blocks dated more than 2 minutes ahead of their own clock. A computer whose clock is off will refuse launch blocks, and other nodes will refuse its blocks.</p>
+    <p>A computer whose clock is far off can refuse valid blocks, and other nodes can refuse the blocks it mines. Let it set the time itself:</p>
     <ul>
       <li><strong>Mac:</strong> System Settings, General, Date &amp; Time: turn on "Set time and date automatically".</li>
       <li><strong>Windows:</strong> Settings, Time &amp; language, Date &amp; time: turn on "Set time automatically", then click "Sync now".</li>
@@ -66,27 +59,27 @@
   </section>
 
   <section class="doc-sec">
-    <h2><span class="step">04</span> At 18:00 UTC: start mining</h2>
-    <p>Start your node a few minutes before 18:00 so it connects and waits, <strong>but start mining at 18:00, not before</strong>. Blocks dated before 18:00 UTC are invalid: a miner started early prints <code>mined block failed verification</code> many times a second until 18:00. That is harmless and stops by itself at 18:00, but it floods the window. The <a href="mine.html">mining guide</a> has all options; the simplest is to start the node early:</p>
+    <h2><span class="step">04</span> Start your node and mine</h2>
+    <p>Start the node and let it sync the chain (it catches up in a few minutes; the <a href="mine.html">mining guide</a> has all options):</p>
 <pre><code>./camod</code></pre>
-    <p>and at 18:00 UTC type this into the <code>camod</code> window (4 = CPU threads to use):</p>
+    <p>Once it says it is synchronized, type this into the <code>camod</code> window (4 = CPU threads to use):</p>
 <pre><code>start_mining <span class="ph">C…your address…</span> 4</code></pre>
-    <p>What to expect in the first hour:</p>
+    <p>Good to know:</p>
     <ul>
-      <li><strong>Block 1</strong> carries the disclosed allocation and pays its miner nothing; normal rewards start at block 2.</li>
-      <li>The first blocks come quickly while the difficulty settles, then move toward one per minute.</li>
+      <li><strong>Block 1</strong> carries the disclosed allocation and paid its miner nothing; normal rewards started at block 2.</li>
+      <li>A block is found about once a minute across the whole network. With a small share of the hashrate it can take a while before your first one: that is normal.</li>
+      <li>Mined coins stay locked for 60 blocks (about an hour) before you can spend them.</li>
       <li>If <code>camod</code> keeps logging "ahead of local time", your clock is off: fix it (step 03) and restart <code>camod</code>.</li>
       <li>The <a href="status.html">network status page</a> shows what the Seals see; exchanges and pools can pause on a HOLD flag.</li>
-      <li>Watch the chain live in CAMO's <a href="http://rvya25ngy5zhz7ualqbkqvmdy4vanm4i5263k6smfkcushfbgfpdegqd.onion">block explorer</a>. It runs as a Tor onion service, so open it in <a href="https://www.torproject.org/download/" rel="noopener">Tor Browser</a>. It is offline from Dec 14 and comes back on mainnet about 90 minutes after the launch, once the first hour has gone smoothly. Full address, to check or copy:</li>
+      <li>CAMO's block explorer runs as a Tor onion service and is not yet on mainnet; this page will link it when it is.</li>
     </ul>
-<pre><code>http://rvya25ngy5zhz7ualqbkqvmdy4vanm4i5263k6smfkcushfbgfpdegqd.onion</code></pre>
   </section>
 
   <aside class="callout">
     <p class="label">STAY SAFE</p>
     <ul>
       <li>Download only from this site or CAMO's GitHub releases, and verify the signatures.</li>
-      <li>There is no pre-sale, airdrop or token on any other chain. Anyone selling CAMO before launch is a scammer.</li>
+      <li>There is no pre-sale, airdrop or token on any other chain. The only way to get CAMO today is to mine it.</li>
       <li>CAMO admins never DM first and never ask for your 25 words.</li>
     </ul>
   </aside>
@@ -103,7 +96,7 @@
       <a href="stagenet.html">STAGENET</a>
       <a href="faq.html">FAQ</a>
       <a href="status.html">NETWORK STATUS</a>
-      <a href="launch.html">LAUNCH DAY GUIDE</a>
+      <a href="launch.html">HOW TO JOIN</a>
       <a href="verify.html">VERIFY DOWNLOADS</a>
       <a href="quantum.html">QUANTUM READINESS</a>
       <a href="assets/CAMO-White-Paper.pdf">WHITE PAPER</a>

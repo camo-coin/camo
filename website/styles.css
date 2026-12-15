@@ -284,3 +284,8 @@ pre code{background:none;border:0;padding:0;font-size:13px;color:var(--text);whi
   .seal-peek .seal-mover,.seal-peek.in .seal-mover{animation:none;transform:translate(100%,0)}
   .seal-peek.l .seal-mover,.seal-peek.l.in .seal-mover{transform:translate(0,0)}
   .seal-peek.in img{animation:none}}
+/* mainnet live (Dec 15, 2026) */
+.blink-live{background:#4ADE80;box-shadow:0 0 10px #4ADE80}
+.clock-cap{margin:4px 0 -4px;letter-spacing:.2em;color:var(--text-3)}
+.hero-panel .block1{margin:0}.hero-panel .block1 code{color:var(--text)}
+.hero-panel>.btn{align-self:flex-start}
