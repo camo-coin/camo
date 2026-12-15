@@ -13,7 +13,7 @@ pass(){ log "PASS: $*"; }
 fail(){ log "FAIL: $*"; FAILS=$((FAILS+1)); }
 cleanup(){ for p in "$T"/*.pid; do [ -f "$p" ] && kill "$(cat "$p")" 2>/dev/null; done; sleep 2; rm -rf "$T"; }
 trap cleanup EXIT
-python3 "$HERE/test_camo_health_rules.py" | sed "s/^/  rules: /" && pass "offline rules (55 cases)" || fail "offline rules"
+python3 "$HERE/test_camo_health_rules.py" | sed "s/^/  rules: /" && pass "offline rules (60 cases)" || fail "offline rules"
 
 rpc(){ curl -s "127.0.0.1:$1/json_rpc" -d "{\"jsonrpc\":\"2.0\",\"id\":0,\"method\":\"$2\",\"params\":${3:-{\}}}"; }
 height(){ curl -s "127.0.0.1:$1/get_info" | python3 -c 'import sys,json;print(json.load(sys.stdin)["height"])'; }
