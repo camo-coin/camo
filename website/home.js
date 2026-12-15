@@ -1,4 +1,4 @@
-// CAMO home page: launch clock and headline decrypt.
+// CAMO home page: live-for clock (counts up since launch) and headline decrypt.
 // No dependencies, no network. Everything degrades to static content without JavaScript.
 (function () {
   'use strict';
@@ -10,14 +10,16 @@
     var launch = Date.parse(clock.getAttribute('data-launch'));
     var cells = {};
     ['d', 'h', 'm', 's'].forEach(function (u) { cells[u] = clock.querySelector('[data-unit="' + u + '"]'); });
+    var up = clock.getAttribute('data-mode') === 'up';
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var tick = function () {
-      var ms = Math.max(0, launch - Date.now());
+      var ms = up ? Math.max(0, Date.now() - launch) : Math.max(0, launch - Date.now());
       var s = Math.floor(ms / 1000);
       cells.d.textContent = pad(Math.floor(s / 86400));
       cells.h.textContent = pad(Math.floor(s / 3600) % 24);
       cells.m.textContent = pad(Math.floor(s / 60) % 60);
       cells.s.textContent = pad(s % 60);
+      if (up) { clock.setAttribute('aria-label', 'Mainnet live for ' + Math.floor(s / 86400) + ' days ' + (Math.floor(s / 3600) % 24) + ' hours'); return; }
       if (ms === 0) clock.classList.add('live');
       clock.setAttribute('aria-label', ms === 0 ? 'Mainnet is live'
         : Math.floor(s / 86400) + ' days ' + (Math.floor(s / 3600) % 24) + ' hours until mainnet launch');
