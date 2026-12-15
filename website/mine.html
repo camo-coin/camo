@@ -74,9 +74,9 @@
       <article class="card">
         <p class="tag">OPTION C · STEADY PAY</p>
         <h3>A community pool</h3>
-        <p>Miners share work and split each block, so small miners get paid regularly. There is no official pool at launch: pools run by the community will be listed here once they are up. Until then, use option A or B.</p>
+        <p>Miners share work and split each block, so small miners get paid regularly. CAMO has no official pool; community pools are listed in step 03 once they show mainnet blocks and payouts. Example with MineBTQ:</p>
 <pre><code>xmrig -a rx/0 \
-  -o <span class="ph">[POOL ADDRESS]</span>:<span class="ph">[PORT]</span> \
+  -o camo.minebtq.com:4242 \
   -u <span class="ph">C…your address…</span> -p my-rig</code></pre>
       </article>
     </div>
@@ -85,8 +85,13 @@
   <section class="doc-sec">
     <h2><span class="step">03</span> About pools</h2>
     <ul class="ticks">
-      <li><strong>No official pool at launch.</strong> Solo mining (options A and B) works for everyone from the first block.</li>
-      <li>Want to run a pool? CAMO's pool software is planned to be published after launch. Pools are listed here once they are running.</li>
+      <li><strong>Community pools</strong> (listed once their mainnet blocks and payouts were checked):
+        <ul>
+          <li><a href="https://camo.minebtq.com" rel="noopener">MineBTQ</a>: <code>camo.minebtq.com:4242</code> (stratum, rx/0). 1% PPLNS, payout from 1 CAMO every 10 minutes.</li>
+        </ul>
+      </li>
+      <li><strong>Pools are run by independent operators.</strong> CAMO does not run or vouch for any pool. Solo mining (options A and B) always works, and spreading hashrate across pools keeps the network healthy.</li>
+      <li>Want to run a pool? CAMO's pool software is planned to be published after launch. Email camocoin@proton.me to be listed once your pool shows mainnet blocks and payouts.</li>
       <li>A pool sets its own fee and payout rules: check them before you connect, and pick smaller pools to keep the network spread out.</li>
       <li>Newly mined coins can be spent once they are <strong>60 blocks deep</strong> (about an hour).</li>
     </ul>
