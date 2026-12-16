@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026, The CAMO Project. BSD-3-Clause, see LICENSE.
-# Publish this seed's Seal Watch status feed (OK / CAUTION / HOLD) to the public camo-status repository, where
-# exchanges, pools and swap makers poll it. Run every minute by the camo-status-publish timer (install-alarm.sh
+# Publish this seed's Seal Watch status feed (OK / CAUTION / HOLD) to its own public repository
+# camo-status-<seed name> (e.g. camo-coin/camo-status-seed1, file seed1.json), where exchanges, pools and swap makers
+# poll it. Run every minute by the camo-status-publish timer (install-alarm.sh
 # --status NAME). Pushes when the status or its reasons change, and every 30 minutes as a heartbeat (so a stale
-# file means this seed's watch has stopped). The deploy key can write only to camo-status, never to camo or the
-# website, so a compromised seed cannot touch code or download links.
+# file means this seed's watch has stopped). Each seed has its own repository and its own deploy key (since Dec 16,
+# 2026), so a compromised seed can only change its own feed: not the other seed's, not the Seals workflow in
+# camo-status, and never code or download links.
 #   publish_status.sh <status.json> <seed name> [repo dir]
 set -euo pipefail
 SRC=${1:?usage: publish_status.sh <status.json> <seed name> [repo dir]}
 NAME=${2:?seed name}
-DIR=${3:-$HOME/camo-status}
-REPO=${CAMO_STATUS_REPO:-git@github.com:camo-coin/camo-status.git}
-KEY=${CAMO_STATUS_KEY:-$HOME/.ssh/camo-status}
-HEARTBEAT=${CAMO_STATUS_HEARTBEAT:-1800}
 [[ "$NAME" =~ ^[a-z0-9-]{1,32}$ ]] || { echo "seed name: 1-32 lowercase letters, digits or -" >&2; exit 1; }
+DIR=${3:-$HOME/camo-status-$NAME}
+REPO=${CAMO_STATUS_REPO:-git@github.com:camo-coin/camo-status-$NAME.git}
+KEY=${CAMO_STATUS_KEY:-$HOME/.ssh/camo-status-$NAME}
+HEARTBEAT=${CAMO_STATUS_HEARTBEAT:-1800}
 [ -s "$SRC" ] || exit 0                               # the watch hasn't written its first status yet
 export GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes"
 [ -d "$DIR/.git" ] || git clone -q "$REPO" "$DIR"
