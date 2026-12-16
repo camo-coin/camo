@@ -6,6 +6,8 @@
   var BASE = 'https://raw.githubusercontent.com/camo-coin/camo-status/main/';
   var SEEDS = ['seed1', 'seed2'];
   var STALE = 45 * 60;            // a seed publishes at least every 30 minutes
+  var SKEW = 5 * 60;              // a report dated further ahead than this is never trusted (clock error or tampering)
+  var NETWORK = 'mainnet';
   var RANK = { OK: 0, CAUTION: 1, HOLD: 2 };
   var TEXT = {
     OK: ['ALL CLEAR', 'Nothing unusual on the network. Services can credit CAMO deposits normally.'],
@@ -31,12 +33,17 @@
       .then(function (d) { return d && typeof d.status === 'string' && RANK.hasOwnProperty(d.status) ? d : null; })
       .catch(function () { return null; });
   }
+  // A report counts only if it is recent, not dated in the future, for mainnet and from the seed whose file it is in.
+  function isFresh(d, i, now) {
+    return !!d && typeof d.updated === 'number' && isFinite(d.updated) && d.updated <= now + SKEW &&
+      now - d.updated < STALE && d.network === NETWORK && (d.seed === undefined || d.seed === SEEDS[i]);
+  }
   function render(results) {
     var now = Date.now() / 1000, overall = null, list = el('seeds');
     list.textContent = '';
     results.forEach(function (d, i) {
       var li = document.createElement('li');
-      var fresh = d && typeof d.updated === 'number' && now - d.updated < STALE;
+      var fresh = isFresh(d, i, now);
       var st = fresh ? d.status : 'UNKNOWN';
       if (fresh && (overall === null || RANK[st] > RANK[overall])) overall = st;
       var name = document.createElement('strong');
@@ -45,7 +52,11 @@
       var info = [];
       if (d && d.network) info.push(String(d.network));
       if (d && typeof d.height === 'number') info.push('height ' + d.height);
-      if (d && typeof d.updated === 'number') info.push('reported ' + ago(now - d.updated));
+      if (d && typeof d.updated === 'number') {
+        info.push(d.updated > now + SKEW ? 'report dated in the future, ignored' : 'reported ' + ago(Math.max(0, now - d.updated)));
+      }
+      if (d && d.network !== NETWORK) info.push('wrong network, ignored');
+      if (d && d.seed !== undefined && d.seed !== SEEDS[i]) info.push('report from another seed, ignored');
       if (!d) info.push('no report yet');
       li.appendChild(document.createTextNode(' · ' + info.join(' · ')));
       if (fresh && d.reasons && d.reasons.length) {
@@ -62,8 +73,8 @@
     var key = overall || 'UNKNOWN';
     if (key === 'HOLD') {
       var holdReasons = [];
-      results.forEach(function (d) {
-        if (d && d.status === 'HOLD' && now - d.updated < STALE) holdReasons = holdReasons.concat(d.reasons || []);
+      results.forEach(function (d, i) {
+        if (d && d.status === 'HOLD' && isFresh(d, i, now)) holdReasons = holdReasons.concat(d.reasons || []);
       });
       if (holdReasons.length && holdReasons.every(function (r) { return String(r).indexOf('DRILL') === 0; })) key = 'DRILL';
     }
