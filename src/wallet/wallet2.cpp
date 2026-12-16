@@ -12505,11 +12505,30 @@ bool wallet2::use_fork_rules(uint8_t version, int64_t early_blocks)
   // TODO: How to get fork rule info from light wallet node?
   if(m_light_wallet)
     return true;
-  uint64_t height, earliest_height;
+  uint64_t height;
   boost::optional<std::string> result = m_node_rpc_proxy.get_height(height);
   THROW_WALLET_EXCEPTION_IF(result, error::wallet_internal_error, "Failed to get height");
-  result = m_node_rpc_proxy.get_earliest_height(version, earliest_height);
-  THROW_WALLET_EXCEPTION_IF(result, error::wallet_internal_error, "Failed to get earliest fork height");
+  // CAMO: the fork table is final and built into the wallet (v1 at genesis, v16 from block 1), so the wallet decides
+  // where each version starts by itself, by the same rule as the daemon (HardFork::get_earliest_ideal_height_for_version),
+  // and never asks the daemon. A remote daemon is untrusted: if it could claim that versions 2-15 never started, the
+  // minimum ring size would fall from 16 to 1 and the daemon would learn the real input of the rejected transaction.
+  // The height used is the larger of the daemon's and the wallet's own scanned chain, so a daemon that reports a low
+  // height cannot switch the rules off either.
+  const size_t wallet_num_hard_forks = m_nettype == TESTNET  ? num_testnet_hard_forks
+                                     : m_nettype == STAGENET ? num_stagenet_hard_forks
+                                     :                         num_mainnet_hard_forks;
+  const hardfork_t *wallet_hard_forks = m_nettype == TESTNET  ? testnet_hard_forks
+                                      : m_nettype == STAGENET ? stagenet_hard_forks
+                                      :                         mainnet_hard_forks;
+  uint64_t earliest_height = std::numeric_limits<uint64_t>::max();
+  for (size_t i = wallet_num_hard_forks; i-- > 0; )
+  {
+    if (wallet_hard_forks[i].version >= version)
+      earliest_height = wallet_hard_forks[i].height;
+    else
+      break;
+  }
+  height = std::max<uint64_t>(height, m_blockchain.size());
 
   bool close_enough = (int64_t)height >= (int64_t)earliest_height - early_blocks && earliest_height != std::numeric_limits<uint64_t>::max(); // start using the rules that many blocks beforehand
   if (close_enough)
@@ -13940,7 +13959,10 @@ uint64_t wallet2::get_approximate_blockchain_height() const
                                       : m_nettype == STAGENET ? stagenet_hard_forks
                                       :                         mainnet_hard_forks;
   // time of latest fork
-  const time_t fork_time = wallet_hard_forks[wallet_num_hard_forks-1].time;
+  // CAMO: the mainnet fork table's time is a pre-launch placeholder (Oct 30 2026); block 1 could only be mined from
+  // the launch time, so the estimate starts there and needs no rollback. Testnet and stagenet keep Monero's method:
+  // their placeholder time with the rollback below only ever underestimates, which is the safe direction.
+  const time_t fork_time = m_nettype == MAINNET ? (time_t)config::CAMO_LAUNCH_TIMESTAMP : wallet_hard_forks[wallet_num_hard_forks-1].time;
   // latest fork block
   const uint64_t fork_block = wallet_hard_forks[wallet_num_hard_forks-1].height;
   // avg seconds per block
@@ -13951,7 +13973,7 @@ uint64_t wallet2::get_approximate_blockchain_height() const
   if (now > fork_time)
     approx_blockchain_height += (now - fork_time) / seconds_per_block;
   // testnet and stagenet got some huge rollbacks, so the estimation is way off
-  const uint64_t approximate_rolled_back_blocks = m_nettype == TESTNET ? 26600 : m_nettype == STAGENET ? 48600 : 33600;
+  const uint64_t approximate_rolled_back_blocks = m_nettype == TESTNET ? 26600 : m_nettype == STAGENET ? 48600 : 0;
   if (approx_blockchain_height > approximate_rolled_back_blocks)
     approx_blockchain_height -= approximate_rolled_back_blocks;
   LOG_PRINT_L2("Calculated blockchain height: " << approx_blockchain_height);
