@@ -284,10 +284,20 @@ jobs:
           CTEST_OUTPUT_ON_FAILURE: ON
           DNS_PUBLIC: tcp://9.9.9.9
           CMAKE_BUILD_PARALLEL_LEVEL: ${{env.MAKE_JOB_COUNT}}
+          # Monero tests that cannot pass on CAMO by design (everything else must pass):
+          # - AddressFromURL.Success resolves Monero's OpenAlias record and expects a Monero address.
+          # - Serialization.portability_wallet loads a Monero wallet file with Monero address prefixes.
+          GTEST_FILTER: "-AddressFromURL.Success:Serialization.portability_wallet"
+        # Also skipped by design:
+        # - core_tests: Monero's generated test chains break CAMO's fixed block-1 allocation
+        #   (consensus is covered by contrib/camo/regtest-demo.sh, tools/attack_block1.py and the
+        #   allocation/rehearsal scripts).
+        # - functional_tests_rpc: Monero's harness starts monerod with Monero ports, addresses and
+        #   --allow-mismatched-daemon-version; it is not ported to CAMO.
         run: |
           ${{env.CCACHE_SETTINGS}}
           ${{env.BUILD_DEFAULT_LINUX}}
-          cmake --build build --target test
+          cd build && ctest --output-on-failure -E '^(core_tests|functional_tests_rpc)$'
       - name: save ccache
         uses: actions/cache/save@v5
         if: github.event_name != 'pull_request' && steps.ccache-restore.outputs.cache-hit != 'true'
