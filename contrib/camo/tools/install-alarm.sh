@@ -6,9 +6,10 @@
 #   sudo bash install-alarm.sh <ntfy-topic> [--stagenet|--mainnet] [--status SEEDNAME]
 #
 # --status SEEDNAME also publishes this seed's public status feed (OK / CAUTION / HOLD, see camo_health.py) to the
-# camo-status repository each minute it changes (heartbeat every 30 minutes). It creates a deploy key and prints
-# the public half: add it to github.com/camo-coin/camo-status > Settings > Deploy keys, with write
-# access. That key can write to camo-status only.
+# seed's own repository camo-status-SEEDNAME (create it first: public, with a README) each minute it changes
+# (heartbeat every 30 minutes). It creates a deploy key and prints the public half: add it to
+# github.com/camo-coin/camo-status-SEEDNAME > Settings > Deploy keys, with write access. That key can write to that
+# one repository only, so one seed can never change another seed's feed.
 #
 # The topic name works like a private channel name: keep it to yourself. Read-only: the alarm only queries the
 # node's local RPC (127.0.0.1), it opens no ports.
@@ -68,7 +69,7 @@ command -v git >/dev/null || { apt-get update -qq && apt-get install -y -qq git;
 id camo-status >/dev/null 2>&1 || useradd --system --create-home --home-dir /var/lib/camo-status --shell /usr/sbin/nologin camo-status
 curl -fsSL -o /usr/local/bin/publish_status.sh "$RAW/publish_status.sh"
 chmod 755 /usr/local/bin/publish_status.sh
-KEY=/var/lib/camo-status/.ssh/camo-status
+KEY=/var/lib/camo-status/.ssh/camo-status-$STATUS_NAME
 if [ ! -f "$KEY" ]; then
   install -d -m 700 -o camo-status -g camo-status /var/lib/camo-status/.ssh
   sudo -u camo-status ssh-keygen -q -t ed25519 -N "" -C "seal-watch-$STATUS_NAME" -f "$KEY"
@@ -103,7 +104,7 @@ systemctl daemon-reload
 systemctl enable --now camo-status-publish.timer
 echo
 echo "==> Status feed publisher installed as $STATUS_NAME. Add this deploy key to"
-echo "    github.com/camo-coin/camo-status > Settings > Deploy keys > Add deploy key"
+echo "    github.com/camo-coin/camo-status-$STATUS_NAME > Settings > Deploy keys > Add deploy key"
 echo "    (title: seal-watch-$STATUS_NAME, tick 'Allow write access'):"
 echo
 cat "$KEY.pub"
