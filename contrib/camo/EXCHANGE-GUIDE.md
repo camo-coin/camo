@@ -59,16 +59,18 @@ deposit, wait longer for that deposit.
 ## The Seals' status feed (pause deposits automatically)
 
 CAMO's watch team, the Seals, runs a monitor on each seed node. It looks for double-spend attempts, chain splits, deep
-reorganizations, block bursts and hashrate swings, and publishes one small JSON file per seed:
+reorganizations, block bursts and hashrate swings, and publishes one small JSON file per seed, each in its own
+repository (so one seed can never write the other's feed; addresses changed on December 16, 2026):
 
 ```
-https://raw.githubusercontent.com/camo-coin/camo-status/main/seed1.json
-https://raw.githubusercontent.com/camo-coin/camo-status/main/seed2.json
+https://raw.githubusercontent.com/camo-coin/camo-status-seed1/main/seed1.json
+https://raw.githubusercontent.com/camo-coin/camo-status-seed2/main/seed2.json
 ```
 
 `status` is `OK`, `CAUTION` or `HOLD`. A HOLD (possible double-spend, split or deep reorg) lasts at least 2 hours, or
 until the team has checked the network. `updated` is a unix time; a file is refreshed at least every 30 minutes, so a
-file older than 45 minutes means that seed is not reporting. The GitHub file server caches for up to 5 minutes. The
+file older than 45 minutes means that seed is not reporting. Ignore a file dated more than 5 minutes in the future
+(a clock error, or tampering that would otherwise look fresh forever) or whose `network` is not `mainnet`. The GitHub file server caches for up to 5 minutes. The
 format and the human page: https://github.com/camo-coin/camo-status and https://camocoin.org/status.html.
 
 Suggested rule: if either seed says HOLD, pause crediting CAMO deposits. If either says CAUTION, or neither is fresh,
@@ -80,7 +82,7 @@ Example (Python 3, standard library only):
 ```python
 import json, time, urllib.request
 
-FEED = "https://raw.githubusercontent.com/camo-coin/camo-status/main/{}.json"
+FEED = "https://raw.githubusercontent.com/camo-coin/camo-status-{0}/main/{0}.json"
 
 def camo_network_status():
     """'HOLD', 'CAUTION' or 'OK' for crediting CAMO deposits."""
@@ -91,7 +93,8 @@ def camo_network_status():
                 report = json.load(r)
         except (OSError, ValueError):
             continue
-        if time.time() - report.get("updated", 0) < 45 * 60:
+        age = time.time() - report.get("updated", 0)
+        if -5 * 60 <= age < 45 * 60 and report.get("network") == "mainnet" and report.get("seed") == seed:
             fresh.append(report.get("status"))
     if "HOLD" in fresh:
         return "HOLD"
