@@ -1,9 +1,12 @@
-// CAMO network status: reads the Seal Watch feed of each seed node (public JSON in the camo-status repository) and
+// CAMO network status: reads the Seal Watch feed of each seed node (public JSON, one repository per seed:
+// camo-coin/camo-status-seed1 and camo-status-seed2, so one seed's key can never write the other's feed) and
 // shows one overall status. HOLD if any seed says HOLD, else CAUTION if any says CAUTION, else OK if a seed reported
 // recently. Text only (textContent), nothing from the feed is ever run or inserted as HTML.
 (function () {
   'use strict';
-  var BASE = 'https://raw.githubusercontent.com/camo-coin/camo-status/main/';
+  function feedUrl(name) {
+    return 'https://raw.githubusercontent.com/camo-coin/camo-status-' + name + '/main/' + name + '.json';
+  }
   var SEEDS = ['seed1', 'seed2'];
   var STALE = 45 * 60;            // a seed publishes at least every 30 minutes
   var SKEW = 5 * 60;              // a report dated further ahead than this is never trusted (clock error or tampering)
@@ -28,7 +31,7 @@
     return Math.round(sec / 3600) + ' h ago';
   }
   function fetchSeed(name) {
-    return fetch(BASE + name + '.json', { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    return fetch(feedUrl(name), { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { return d && typeof d.status === 'string' && RANK.hasOwnProperty(d.status) ? d : null; })
       .catch(function () { return null; });
