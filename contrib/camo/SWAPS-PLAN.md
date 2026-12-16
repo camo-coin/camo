@@ -65,7 +65,9 @@ direction first, sell direction after its review.
 3. **Stagenet + BTC testnet** swap in public, with a test maker.
 4. **Outside security review** of our changes (especially the decoy block-time change).
 5. Ghillie integration: Ghillie runs or talks to the taker; "0.25% Ghillie fee on swaps" (decided Nov 3) needs care:
-   a fee output must not fingerprint swap transactions, the same reason sends have no fee.
+   a fee output must not fingerprint swap transactions, the same reason sends have no fee. The fee goes to the
+   **marketing wallet** (decided Dec 15, 2026): its view key is published, so the CAMO side of the fee income is
+   public; the BTC side is reported separately. No fee on the protocol itself (blocks or plain sends), ever.
 6. Makers: someone must offer liquidity. **Talk to a crypto lawyer before Gh0st runs a maker** (trading with the
    public at posted prices). Custodial swaps (holding users' coins) are out: that is money transmission in the US.
 7. One tap CAMO ↔ USDC (above): buy direction first; sell direction needs a reverse maker or another design + review.
