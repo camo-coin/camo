@@ -13,6 +13,8 @@ checkpoint. The launch plan: first checkpoints in v1.0.1 (Day 7), then with each
   python3 make_checkpoints.py --write seed1=ssh://root@IP1 seed2=ssh://root@IP2 seed3=ssh://root@IP3
 
 Safety rules (built in):
+- Mainnet needs at least two different nodes. Plain http is only allowed to this machine (127.0.0.1); use ssh://
+  (or https://) for other machines. Every hash and difficulty is checked to be plain hex before it is used.
 - Only blocks at least --min-depth below every node's tip (default 720, about 12 hours) are checkpointed.
 - Every node queried must report the same hash and cumulative difficulty at every checkpoint height; one
   disagreement aborts. Use nodes you run, in different places.
@@ -39,6 +41,9 @@ CPP = os.path.join(REPO, 'src', 'checkpoints', 'checkpoints.cpp')
 FUNC_RE = re.compile(r'(  bool checkpoints::init_default_checkpoints\(network_type nettype\)\n  \{\n)(.*?)(\n  \}\n)', re.S)
 LINE_RE = re.compile(r'ADD_CHECKPOINT2\((\d+),\s*"([0-9a-f]{64})",\s*"(0x[0-9a-fA-F]+)"\);')
 SECTIONS = ('testnet', 'stagenet', 'mainnet')
+HASH_RE = re.compile(r'[0-9a-f]{64}')
+DIFF_RE = re.compile(r'0x[0-9a-f]{1,64}')
+LOCAL_HOSTS = ('127.0.0.1', 'localhost', '[::1]')
 
 
 def parse_existing(body):
@@ -70,9 +75,34 @@ def render(points):
 
 
 def header(node, height):
+    """(hash, cumulative difficulty) at height. Both are checked before use: they are written into C++ source."""
     h = node.rpc('get_block_header_by_height', height=height)['block_header']
     diff = h.get('wide_cumulative_difficulty') or hex(h['cumulative_difficulty'])
-    return h['hash'], '0x' + diff[2:].lower().lstrip('0') if diff.startswith('0x') else hex(int(diff))
+    diff = '0x' + diff[2:].lower().lstrip('0') if diff.startswith('0x') else hex(int(diff))
+    hsh = h['hash']
+    if not isinstance(hsh, str) or not HASH_RE.fullmatch(hsh):
+        raise ValueError('%s: bad block hash at height %d: %r' % (node.name, height, hsh))
+    if not DIFF_RE.fullmatch(diff):
+        raise ValueError('%s: bad cumulative difficulty at height %d: %r' % (node.name, height, diff))
+    return hsh, diff
+
+
+def check_targets(specs, net):
+    """Refuse plain http to another machine (anyone on the path could change the replies; use ssh:// or https://),
+    and on mainnet require at least two different nodes, so one bad node can't decide the checkpoints alone."""
+    targets = set()
+    for s in specs:
+        t = s.rpartition('=')[2] if '=' in s.split('://')[0] else s
+        if t.startswith('http://'):
+            host = t[len('http://'):].split('/')[0]
+            host = host.rsplit(':', 1)[0] if not host.endswith(']') else host
+            if host not in LOCAL_HOSTS:
+                sys.exit('refusing plain http to %s: use ssh://user@host or https://' % host)
+        elif not t.startswith(('ssh://', 'https://')):
+            sys.exit('node %r: use http://127.0.0.1:port, ssh://user@host[:rpcport] or https://' % t)
+        targets.add(t.rstrip('/'))
+    if net == 'mainnet' and len(targets) < 2:
+        sys.exit('mainnet needs at least two different nodes (nodes you run, in different places)')
 
 
 def main():
@@ -93,6 +123,7 @@ def main():
     if args.min_depth < 10 and args.net == 'mainnet':
         sys.exit('refusing --min-depth below 10 on mainnet')
 
+    check_targets(args.nodes, args.net)
     nodes = [Node(s, NETS[args.net][0], args.timeout) for s in args.nodes]
     tips = {}
     for n in nodes:
