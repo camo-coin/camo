@@ -38,6 +38,13 @@ Rules:
 Hall of fame:
 - **Netzfehler** (Dec 5, 2026): reported the launch-window pre-mining issue privately; fixed in v1.0.1. Thanked with 500 CAMO after launch (the report came before the bounty started).
 - **Harsha Sai Reddy** ([harsha-sai-q](https://github.com/harsha-sai-q)) (Dec 8, 2026): private review of the repository before launch; found outdated public docs (CAMO.md, README), operational details in a public file, leftover Monero Tor/I2P seeds and deployment hardening items. Thanked with 200 CAMO after launch (the report came before the bounty started).
+- **Pixel** (Dec 15, 2026): three private reports, all fixed within a day. (1) Ghillie Mobile marked remote nodes as
+  trusted, which would let a node choose the decoys of a send; it now never trusts a remote node (pre-release app, no
+  released version affected). (2) The checkpoint generator wrote node replies into the source without checking them;
+  it now validates every hash and difficulty, refuses plain http to other machines and needs two nodes on mainnet.
+  (3) The Seals status feed: one seed's key could write the whole status repository, and a report dated in the future
+  stayed "fresh" forever; each seed now writes only its own feed repository, and readers ignore future-dated reports.
+  Reward to follow (bounty program).
 
 ## Where the risk actually is
 
