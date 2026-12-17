@@ -20,8 +20,10 @@ moment: no pre-sale, one disclosed allocation (below).
 Other Linux builds (ARMv7, i686, RISC-V) and 32-bit Windows are in the same release.
 
 1. Import the release key: `CAMO release signing <camocoin@proton.me>`, fingerprint `5F1A 8350 C748 BC43 AD19  2472 AF13 7B28 E11A 0857`, also published on the website and at keys.openpgp.org.
-2. `gpg --verify SHA256SUMS.asc` must say "Good signature" from that key.
-3. `sha256sum -c SHA256SUMS --ignore-missing` must say "OK" for the file you downloaded.
+2. `gpg --output SHA256SUMS.verified --decrypt SHA256SUMS.asc` must say "Good signature" from that key. It saves only
+   the signed part of the list.
+3. `sha256sum -c SHA256SUMS.verified --ignore-missing` must say "OK" for the file you downloaded. Always check against
+   `SHA256SUMS.verified`, not `SHA256SUMS` or `SHA256SUMS.asc`: lines outside the signature are not covered by it.
 
 These builds are reproducible: anyone can rebuild them from the `v1.0.0` tag with gitian and get identical files
 (`contrib/gitian/CAMO-RELEASE.md`). Builds are not signed by Apple or Microsoft, so macOS and Windows show a warning
