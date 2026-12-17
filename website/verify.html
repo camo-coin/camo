@@ -48,20 +48,21 @@
     <h2><span class="step">02</span> Check the signature</h2>
     <p><strong>Mac:</strong> install GnuPG (GPG Suite, or <code>brew install gnupg</code>). <strong>Windows:</strong> install Gpg4win and use its command prompt. <strong>Linux:</strong> <code>gpg</code> is usually already there. Then, in a terminal in your Downloads folder:</p>
 <pre><code>gpg --import camo-release.asc
-gpg --verify SHA256SUMS.asc</code></pre>
-    <p>You must see <strong>Good signature from "CAMO release signing &lt;camocoin@proton.me&gt;"</strong> and a primary key fingerprint ending <code>E11A 0857</code> that matches the full fingerprint above. A warning that the key "is not certified with a trusted signature" is normal: it means you haven't personally vouched for the key, which is why you compare the fingerprint yourself. <strong>BAD signature, or a different fingerprint: stop and delete everything.</strong></p>
+gpg --output SHA256SUMS.verified --decrypt SHA256SUMS.asc</code></pre>
+    <p>This checks the signature and saves <strong>only the signed part</strong> of the list as <code>SHA256SUMS.verified</code>. (If that file is already there from an older download, delete it first.) You must see <strong>Good signature from "CAMO release signing &lt;camocoin@proton.me&gt;"</strong> and a primary key fingerprint ending <code>E11A 0857</code> that matches the full fingerprint above. A warning that the key "is not certified with a trusted signature" is normal: it means you haven't personally vouched for the key, which is why you compare the fingerprint yourself. <strong>BAD signature, or a different fingerprint: stop and delete everything.</strong></p>
   </section>
 
   <section class="doc-sec">
     <h2><span class="step">03</span> Check your file is on the list</h2>
     <p><strong>Linux:</strong></p>
-<pre><code>sha256sum --ignore-missing -c SHA256SUMS.asc</code></pre>
-    <p>Your file must say <strong>OK</strong>. (Lines about "improperly formatted" are the signature text and can be ignored.)</p>
+<pre><code>sha256sum --ignore-missing -c SHA256SUMS.verified</code></pre>
+    <p>Your file must say <strong>OK</strong>, and nothing may say FAILED.</p>
     <p><strong>Mac:</strong></p>
 <pre><code>shasum -a 256 <span class="ph">your-file-name</span></code></pre>
     <p><strong>Windows</strong> (Command Prompt):</p>
 <pre><code>certutil -hashfile <span class="ph">your-file-name</span> SHA256</code></pre>
-    <p>On Mac and Windows, open <code>SHA256SUMS.asc</code> in a text editor and find your file's name: the long code next to it must match yours exactly, every character. Any difference means the file was changed: delete it.</p>
+    <p>On Mac and Windows, open <code>SHA256SUMS.verified</code> in a text editor and find your file's name: the long code next to it must match yours exactly, every character. Any difference means the file was changed: delete it.</p>
+    <p class="note"><strong>Always compare against <code>SHA256SUMS.verified</code></strong>, never against <code>SHA256SUMS.asc</code> or <code>SHA256SUMS</code> directly: the signature covers only the signed part, so someone who swaps your download could add an extra, unsigned line to those files.</p>
   </section>
 
   <section class="doc-sec peek-host"><span class="seal-peek l" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-scout-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Scout"></span></span>

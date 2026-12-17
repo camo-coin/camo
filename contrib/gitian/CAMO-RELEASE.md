@@ -80,7 +80,8 @@ EOF2
    Commit the `v1.0.0-*` folders (each `.assert` plus its `.assert.sig`) to `camo-gitian.sigs`.
 4. **Publish.** Create a GitHub Release for the tag on `camo` with the archives and `SHA256SUMS.asc`. Then
    update the website's download links and hashes, and post the hashes with the announcement.
-5. **Anyone can verify.** They run `gpg --verify SHA256SUMS.asc`, then `sha256sum -c SHA256SUMS`. To check the
+5. **Anyone can verify.** They run `gpg --output SHA256SUMS.verified --decrypt SHA256SUMS.asc`, then
+   `sha256sum -c SHA256SUMS.verified` (never the unsigned `SHA256SUMS`: gpg only vouches for the signed part). To check the
    build itself, they run `dockrun.sh v1.0.0` and compare the hashes with yours.
 
 ## Version number (decided Nov 5)
