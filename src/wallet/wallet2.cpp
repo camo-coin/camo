@@ -87,6 +87,7 @@ using namespace epee;
 #include "common/dns_utils.h"
 #include "common/notify.h"
 #include "common/perf_timer.h"
+#include "common/powerof.h"
 #include "ringct/rctSigs.h"
 #include "ringdb.h"
 #include "device/device_cold.hpp"
@@ -298,14 +299,34 @@ void do_prepare_file_names(const std::string& file_path, std::string& keys_file,
   mms_file = file_path + ".mms";
 }
 
+// 2021 fee maxima at reward MONEY_SUPPLY >> 19 and Mnw = Mlw = 300000,
+// rounded up to two significant digits. Also used to bound older fee paths.
+// CAMO: 1-minute blocks make the largest block reward MONEY_SUPPLY >> 20, so real CAMO fees stay below these bounds.
+constexpr std::array<uint64_t, 4> MAX_2021_FEES_PER_BYTE = {1200000, 4700000, 19000000, 240000000};
+constexpr uint64_t FEE_QUANTIZATION_MASK = tools::PowerOf<10, CRYPTONOTE_DISPLAY_DECIMAL_POINT - PER_KB_FEE_QUANTIZATION_DECIMALS>::Value;
+
+uint64_t clamp_fee_parameter(uint64_t value, uint64_t limit, const char *parameter)
+{
+  if (value > limit)
+  {
+    MWARNING(parameter << " " << value
+        << " exceeds wallet fee limit " << limit << ", clamping");
+    return limit;
+  }
+  return value;
+}
+
 uint64_t calculate_fee(uint64_t fee_per_kb, size_t bytes)
 {
+  fee_per_kb = clamp_fee_parameter(fee_per_kb, MAX_2021_FEES_PER_BYTE.back() * 1024, "fee per kB");
   uint64_t kB = (bytes + 1023) / 1024;
   return kB * fee_per_kb;
 }
 
 uint64_t calculate_fee_from_weight(uint64_t base_fee, uint64_t weight, uint64_t fee_quantization_mask)
 {
+  base_fee = clamp_fee_parameter(base_fee, MAX_2021_FEES_PER_BYTE.back(), "fee per byte");
+  fee_quantization_mask = std::max<uint64_t>(1, clamp_fee_parameter(fee_quantization_mask, FEE_QUANTIZATION_MASK, "fee quantization mask"));
   THROW_WALLET_EXCEPTION_IF(base_fee != 0 && weight > std::numeric_limits<uint64_t>::max() / base_fee,
       tools::error::wallet_internal_error, "Fee calculation overflow");
   uint64_t fee = weight * base_fee;
@@ -8880,13 +8901,17 @@ uint64_t wallet2::get_base_fee(uint32_t priority)
       MERROR("Failed to determine base fee for priority " << priority << ", using default");
       return FEE_PER_BYTE;
     }
-    return fees[priority];
+    return clamp_fee_parameter(fees[priority], MAX_2021_FEES_PER_BYTE[std::min<size_t>(priority, MAX_2021_FEES_PER_BYTE.size() - 1)], "fee estimate");
   }
   else
   {
     const uint64_t base_fee = get_base_fee();
     const uint64_t fee_multiplier = get_fee_multiplier(priority);
-    return base_fee * fee_multiplier;
+    // priority 0 means the default priority: bound it by the highest limit
+    const size_t priority_index = priority == 0 ? MAX_2021_FEES_PER_BYTE.size() - 1 : std::min<size_t>(priority, MAX_2021_FEES_PER_BYTE.size()) - 1;
+    const bool per_byte = use_fork_rules(HF_VERSION_PER_BYTE_FEE, 0);
+    const uint64_t max_fee = MAX_2021_FEES_PER_BYTE[priority_index] * (per_byte ? 1 : 1024);
+    return clamp_fee_parameter(base_fee, max_fee / fee_multiplier, per_byte ? "fee per byte" : "fee per kB") * fee_multiplier;
   }
 }
 //----------------------------------------------------------------------------------------------------
@@ -8904,7 +8929,7 @@ uint64_t wallet2::get_fee_quantization_mask()
   boost::optional<std::string> result = m_node_rpc_proxy.get_fee_quantization_mask(fee_quantization_mask);
   if (result)
     return 1;
-  return fee_quantization_mask;
+  return clamp_fee_parameter(fee_quantization_mask, FEE_QUANTIZATION_MASK, "fee quantization mask");
 }
 //----------------------------------------------------------------------------------------------------
 int wallet2::get_fee_algorithm()
