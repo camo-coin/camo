@@ -13149,9 +13149,11 @@ COMMAND_RPC_GET_TRANSACTIONS::entry wallet2::get_tx_for_proof(const crypto::hash
     bool ok;
     {
       const boost::lock_guard<boost::recursive_mutex> lock{m_daemon_rpc_mutex};
+      const uint64_t pre_call_credits = m_rpc_payment_state.credits;
+      req.client = get_client_signature();
       ok = net_utils::invoke_http_json("/gettransactions", req, res, *m_http_client, timeout);
       THROW_ON_RPC_RESPONSE_ERROR(ok, {}, res, "gettransactions", error::wallet_generic_rpc_error,
-        "gettransactions", get_rpc_status(m_trusted_daemon, res.status));
+        "gettransactions", get_rpc_status(res.status));
       THROW_WALLET_EXCEPTION_IF(res.txs.size() != 1,
         error::wallet_internal_error, "Failed to get transaction from daemon");
       check_rpc_cost("/gettransactions", res.credits, pre_call_credits, COST_PER_TX);
