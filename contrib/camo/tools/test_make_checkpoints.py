@@ -63,6 +63,22 @@ class Test(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_main('a=ssh://root@10.0.0.1', 'b=ssh://root@10.0.0.1')
 
+    def test_local_aliases_are_one_machine(self):  # REKT CHILD report 10
+        with self.assertRaises(SystemExit):
+            self.run_main('a=http://127.0.0.1:19741', 'b=http://localhost:19741')
+
+    def test_port_does_not_make_another_machine(self):
+        with self.assertRaises(SystemExit):
+            self.run_main('a=ssh://root@10.0.0.1', 'b=ssh://root@10.0.0.1:19741')
+
+    def test_duplicate_name_refused(self):
+        with self.assertRaises(SystemExit):
+            self.run_main('a=ssh://root@10.0.0.1', 'a=ssh://root@10.0.0.2')
+
+    def test_unnamed_same_host_refused(self):
+        with self.assertRaises(SystemExit):
+            self.run_main('ssh://root@10.0.0.1', 'ssh://admin@10.0.0.1')
+
     def test_plain_http_remote_refused(self):
         with self.assertRaises(SystemExit):
             self.run_main('a=http://34.171.218.2:19741', 'b=ssh://root@10.0.0.2')
