@@ -100,9 +100,9 @@ expect('HOLD stays on the next quiet run', (0, s2[0]) if s2[0] == 'HOLD' else No
 s3 = feed([], s2[3], NOW + 2 * 3600 + 1)
 expect('HOLD clears after 2 hours', (0, s3[0]) if s3[0] == 'OK' else None, 0)
 s4 = feed([(ch.CRIT, 'down:seed1', 'seed1: not answering')])
-expect('a dead node is not HOLD', (0, s4[0]) if s4[0] == 'OK' else None, 0)
+expect('a dead node is CAUTION, not HOLD or OK', (0, s4[0]) if s4[0] == 'CAUTION' else None, 0)
 s5 = feed([(ch.CRIT, 'stall', 'no new block for 40m')])
-expect('a stall is not HOLD', (0, s5[0]) if s5[0] == 'OK' else None, 0)
+expect('a stall is CAUTION, not HOLD or OK', (0, s5[0]) if s5[0] == 'CAUTION' else None, 0)
 s6 = feed([(ch.WARN, 'burst', 'block burst: 12 blocks')])
 expect('a block burst is CAUTION', (0, s6[0]) if s6[0] == 'CAUTION' else None, 0)
 s7 = feed([(ch.WARN, 'reorg:500', 'reorganization: 4 blocks')], s1[3], NOW + 60)
@@ -125,6 +125,15 @@ expect('launch: 2-block branch is OK', alt('mainnet', 9, 9, 2), None)
 expect('after launch: 11-block branch is HOLD-level', alt('mainnet', 5000, 4990, 11), ch.CRIT)
 expect('after launch: 4-block branch is WARN', alt('mainnet', 5000, 4990, 4), ch.WARN)
 expect('stagenet keeps the normal rule', alt('stagenet', 9, 9, 11), ch.CRIT)
+expect('after launch: dead 11-block branch 61 blocks back is quiet (CF-02)', alt('mainnet', 5051, 4990, 11), None)
+expect('after launch: 11-block branch 60 blocks back still HOLD-level', alt('mainnet', 5050, 4990, 11), ch.CRIT)
+
+# A seed that can't see the chain says CAUTION, never a fresh OK (REKT CHILD, Gate reporter, Dec 18).
+for key in ('peers:seed1', 'rpc:seed1', 'sync:seed1', 'headers', 'txwatch', 'ledger-skip', 'genesis:seed1',
+            'block1:seed1', 'net:seed1', 'all-down'):
+    sb = feed([(ch.CRIT if key != 'ledger-skip' else ch.WARN, key, 'blind: ' + key)])
+    expect('blind seed (%s) is CAUTION' % key, (0, sb[1][0]) if sb[0] == 'CAUTION' else None, 0, 'blind')
+expect('a quiet seed is still OK', (0, feed([])[0]) if feed([])[0] == 'OK' else None, 0)
 
 # Seal Ledger (supply audit): coin creation against CAMO's emission curve.
 G = 17 * ch.COIN                                         # any genesis amount

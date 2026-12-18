@@ -14,7 +14,8 @@
   var RANK = { OK: 0, CAUTION: 1, HOLD: 2 };
   var TEXT = {
     OK: ['ALL CLEAR', 'Nothing unusual on the network. Services can credit CAMO deposits normally.'],
-    CAUTION: ['CAUTION', 'The Seals saw something unusual (a reorganization, a burst of blocks or a hashrate swing). ' +
+    CAUTION: ['CAUTION', 'The Seals saw something unusual (a reorganization, a burst of blocks, a hashrate swing, or a ' +
+      'seed that cannot see the chain right now). ' +
       'Services should wait for extra confirmations (30 or more) before crediting deposits.'],
     HOLD: ['HOLD DEPOSITS', 'The Seals saw a possible attack (a double-spend attempt or a deep chain reorganization). ' +
       'Services should not credit CAMO deposits until this clears. Coins already in your wallet are not affected.'],
@@ -33,18 +34,27 @@
   function fetchSeed(name) {
     return fetch(feedUrl(name), { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { return d && typeof d.status === 'string' && RANK.hasOwnProperty(d.status) ? d : null; })
+      .then(function (d) { return valid(d) ? d : null; })
       .catch(function () { return null; });
+  }
+  // A malformed report counts as no report: it must never stop the page from showing the other seed.
+  function valid(d) {
+    return !!d && typeof d === 'object' && typeof d.status === 'string' && RANK.hasOwnProperty(d.status) &&
+      typeof d.updated === 'number' && isFinite(d.updated) && typeof d.network === 'string' &&
+      typeof d.seed === 'string' && (d.height === undefined || d.height === null || typeof d.height === 'number') &&
+      Array.isArray(d.reasons) && d.reasons.length <= 50 &&
+      d.reasons.every(function (r) { return typeof r === 'string'; });
   }
   // A report counts only if it is recent, not dated in the future, for mainnet and from the seed whose file it is in.
   function isFresh(d, i, now) {
-    return !!d && typeof d.updated === 'number' && isFinite(d.updated) && d.updated <= now + SKEW &&
-      now - d.updated < STALE && d.network === NETWORK && (d.seed === undefined || d.seed === SEEDS[i]);
+    return valid(d) && d.updated <= now + SKEW && now - d.updated < STALE && d.network === NETWORK &&
+      d.seed === SEEDS[i];
   }
   function render(results) {
     var now = Date.now() / 1000, overall = null, list = el('seeds');
     list.textContent = '';
     results.forEach(function (d, i) {
+      if (!valid(d)) d = null;
       var li = document.createElement('li');
       var fresh = isFresh(d, i, now);
       var st = fresh ? d.status : 'UNKNOWN';
@@ -59,7 +69,7 @@
         info.push(d.updated > now + SKEW ? 'report dated in the future, ignored' : 'reported ' + ago(Math.max(0, now - d.updated)));
       }
       if (d && d.network !== NETWORK) info.push('wrong network, ignored');
-      if (d && d.seed !== undefined && d.seed !== SEEDS[i]) info.push('report from another seed, ignored');
+      if (d && d.seed !== SEEDS[i]) info.push('report from another seed, ignored');
       if (!d) info.push('no report yet');
       li.appendChild(document.createTextNode(' · ' + info.join(' · ')));
       if (fresh && d.reasons && d.reasons.length) {

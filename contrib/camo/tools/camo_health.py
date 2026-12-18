@@ -207,15 +207,22 @@ def launch_race(net, height):
     return net == 'mainnet' and height < LAUNCH_SETTLE
 
 
+ALT_STALE = 60  # a competing chain whose tip is this many blocks behind ours is dead: report it, don't alarm again
+
+
 def alt_chain_level(net, top, tip, length, warn, crit):
-    """Alarm level for one competing chain: tip = its top block's height, length = its blocks."""
+    """Alarm level for one competing chain: tip = its top block's height, length = its blocks. camod keeps losing
+    branches for a long time, so a branch well behind the tip must not re-raise HOLD on every run (it did for
+    1,000 blocks; reported by Radzshinwoo, CF-02)."""
+    if top - tip > ALT_STALE:
+        return OK
     lvl = CRIT if length >= crit else WARN if length >= warn else OK
     if launch_race(net, tip):
         if top - tip > LAUNCH_STALE:
             return OK
         lvl = min(lvl, WARN)
     return lvl
-INDEX_DEPTH = 60  # blocks whose transactions are remembered for the double-spend watch
+INDEX_DEPTH = 120  # blocks whose transactions are remembered for the double-spend watch (past 60 confirmations)
 
 
 def block_txs(node, height):
@@ -298,6 +305,8 @@ def burst_finding(prev, now, height, min_blocks, odds=1e-4):
 def check(args, nodes, state):
     """Run all checks once. Returns (level, findings, report_lines, new_state)."""
     port, genesis, nettype = NETS[args.net]
+    state = dict(state)
+    ack_now = state.pop('ack_alts_now', False)  # set by --clear-hold for this run
     findings = []                     # (level, key, message); key identifies the problem for change detection
     lines = []
 
@@ -421,7 +430,7 @@ def check(args, nodes, state):
         try:
             state = ledger_check(best, top, {h['height']: h['hash'] for h in headers}, state, add, lines)
         except Exception as e:  # noqa: BLE001
-            lines.append('Seal Ledger: skipped (%s)' % str(e)[:160])
+            add(WARN, 'ledger-skip', 'Seal Ledger: could not check the supply (%s)' % str(e)[:160])
 
     # Competing chains the nodes know about.
     for n, i in up:
@@ -429,7 +438,11 @@ def check(args, nodes, state):
             alts = n.rpc('get_alternate_chains').get('chains', [])
         except Exception:  # noqa: BLE001 (older/restricted nodes: skip)
             continue
-        recent = [c for c in alts if c['height'] > top - 1000]
+        acked = set(state.get('ack_alts', []))
+        if ack_now:  # --clear-hold: the operator has looked at these branches
+            acked |= {c.get('block_hash') for c in alts if c.get('block_hash')}
+            state = dict(state, ack_alts=sorted(acked)[-100:])
+        recent = [c for c in alts if c['height'] > top - 1000 and c.get('block_hash') not in acked]
         worst, deepest = OK, 0
         for c in recent:
             lvl = alt_chain_level(args.net, top, c['height'], c['length'], args.reorg_warn, args.reorg_crit)
@@ -462,7 +475,12 @@ def check(args, nodes, state):
     new_index = {}
     if headers and getattr(args, 'tx_watch', True):
         try:
-            for h in sorted(now)[-INDEX_DEPTH:]:
+            # after a reorg, index the new chain from the fork height, however many blocks arrived since the last
+            # run: otherwise a rival spend near the fork is missed when a long chain is released at once (CF-01)
+            scan_from = sorted(now)[-INDEX_DEPTH:][0]
+            if changed:
+                scan_from = min(scan_from, changed[0])
+            for h in [k for k in sorted(now) if k >= scan_from]:
                 prev = old_index.get(h)
                 if prev and prev['hash'] == now[h]:
                     new_index[h] = prev
@@ -482,7 +500,8 @@ def check(args, nodes, state):
         except Exception as e:  # noqa: BLE001
             add(WARN, 'txwatch', '%s: double-spend watch could not read blocks (%s)' % (best.name, str(e)[:160]))
             new_index = old_index
-        state = dict(state, txindex={str(k): v for k, v in new_index.items()})
+        keep = sorted(new_index)[-INDEX_DEPTH:]
+        state = dict(state, txindex={str(k): new_index[k] for k in keep})
     if now:
         state = dict(state, hashes={str(k): v for k, v in now.items()})
     return summarize(findings, lines, state)
@@ -525,6 +544,11 @@ def ledger_check(node, top, hashes, state, add, lines):
 # doesn't clear on the next run. Nothing in it identifies anyone: txids and heights are public chain data.
 HOLD_ON = ('doublespend:', 'split', 'reorg:', 'alt:', 'drill', 'ledger:')  # at CRIT level ('drill': --drill-file)
 CAUTION_ON = ('doublespend:', 'split', 'reorg:', 'alt:', 'burst', 'hashrate', 'timestamps', 'vanished:', 'ledger:')
+# The seed can't see the chain (node down, syncing, without peers or on another chain; chain stalled; blocks or
+# supply unreadable): it can't vouch for "nothing unusual", so it says CAUTION, never OK. Not HOLD: one broken seed
+# must not pause every exchange (reported by REKT CHILD and the Gate reporter, Dec 18).
+BLIND_ON = ('down:', 'all-down', 'stall', 'peers:', 'rpc:', 'sync:', 'headers', 'txwatch', 'ledger-skip',
+            'genesis:', 'block1:', 'net:')
 FEED = {0: 'OK', 1: 'CAUTION', 2: 'HOLD'}
 
 
@@ -533,7 +557,7 @@ def feed_status(findings, feed_state, now, hold_hours=2.0, caution_minutes=30.0)
     the active HOLD/CAUTION: {'hold_until', 'hold_reasons', 'caution_until', 'caution_reasons'}."""
     st = dict(feed_state or {})
     hold = [m for lv, k, m in findings if lv >= CRIT and k.startswith(HOLD_ON)]
-    caution = [m for lv, k, m in findings if lv >= WARN and k.startswith(CAUTION_ON)]
+    caution = [m for lv, k, m in findings if lv >= WARN and k.startswith(CAUTION_ON + BLIND_ON)]
     if hold:
         st['hold_until'] = now + hold_hours * 3600
         st['hold_reasons'] = sorted(set(st.get('hold_reasons', []) if st.get('hold_until', 0) > now else []) |
@@ -665,6 +689,7 @@ def main():
         cleared = args.clear_hold
         if cleared:
             state.pop('feed', None)
+            state['ack_alts_now'] = True
             args.clear_hold = False
         level, findings, lines, state = check(args, nodes, state)
         if drill:
