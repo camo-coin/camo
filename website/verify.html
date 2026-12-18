@@ -62,7 +62,7 @@ gpg --output SHA256SUMS.verified --decrypt SHA256SUMS.asc</code></pre>
     <p><strong>Windows</strong> (Command Prompt):</p>
 <pre><code>certutil -hashfile <span class="ph">your-file-name</span> SHA256</code></pre>
     <p>On Mac and Windows, open <code>SHA256SUMS.verified</code> in a text editor and find your file's name: the long code next to it must match yours exactly, every character. Any difference means the file was changed: delete it.</p>
-    <p class="note"><strong>Always compare against <code>SHA256SUMS.verified</code></strong>, never against <code>SHA256SUMS.asc</code> or <code>SHA256SUMS</code> directly: the signature covers only the signed part, so someone who swaps your download could add an extra, unsigned line to those files.</p>
+    <p class="note"><strong>Always compare against <code>SHA256SUMS.verified</code></strong>, never against <code>SHA256SUMS.asc</code> or <code>SHA256SUMS</code> directly (step 05 is the one exception: there <code>SHA256SUMS</code> is checked by its own quantum-safe signature first): the GPG signature covers only the signed part, so someone who swaps your download could add an extra, unsigned line to those files.</p>
   </section>
 
   <section class="doc-sec peek-host"><span class="seal-peek l" aria-hidden="true"><span class="seal-mover"><img src="assets/seals/seal-scout-peek.svg" alt="" width="156" height="81" loading="lazy" title="Seal Scout"></span></span>
@@ -81,7 +81,8 @@ gpg --output SHA256SUMS.verified --decrypt SHA256SUMS.asc</code></pre>
     <p>From v1.0.0, every release also has <code>SHA256SUMS.slhdsa</code>: a second signature on the same fingerprint list, made with <strong>SLH-DSA</strong> (NIST FIPS 205), a hash-based signature that stays secure even against future quantum computers. CAMO's quantum-safe release key is <a href="assets/camo-release-pq.pub"><code>camo-release-pq.pub</code></a>, fingerprint <code>573180D3 C3BA4835 0115AE79 5A3C1603 D4975B46 AC4772F5 F60C359B 9CE072FF</code>. You need OpenSSL 3.5 or newer (Mac: <code>brew install openssl@3</code>). Download <code>SHA256SUMS</code> and <code>SHA256SUMS.slhdsa</code> from the release and the key from this site, then:</p>
 <pre><code>openssl pkey -pubin -in camo-release-pq.pub -outform DER | openssl dgst -sha256
 openssl pkeyutl -verify -pubin -inkey camo-release-pq.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.slhdsa</code></pre>
-    <p>The first line must print the fingerprint above (without spaces, lower case). The second must print <strong>Signature Verified Successfully</strong>. Anything else: stop and delete the download. (On a Mac, use <code>$(brew --prefix openssl@3)/bin/openssl</code> in place of <code>openssl</code>.)</p>
+    <p>The first line must print the fingerprint above (without spaces, lower case). The second must print <strong>Signature Verified Successfully</strong>. Anything else: stop and delete the download.</p>
+    <p><strong>Then check your file against this list too</strong>, the same way as in step 03 but with <code>SHA256SUMS</code>: on Linux <code>sha256sum --ignore-missing -c SHA256SUMS</code> (your file must say OK, nothing may say FAILED); on Mac and Windows, find your file's name in <code>SHA256SUMS</code> and compare the long code with yours. Only this ties the quantum-safe signature to the file you are about to install: the signature covers the whole of <code>SHA256SUMS</code>, so here (unlike step 03) an added line would make it fail. (On a Mac, use <code>$(brew --prefix openssl@3)/bin/openssl</code> in place of <code>openssl</code>.)</p>
   </section>
 </main>
 
