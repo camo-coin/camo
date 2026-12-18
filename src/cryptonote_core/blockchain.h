@@ -1155,6 +1155,17 @@ namespace cryptonote
      */
     uint64_t get_adjusted_time(uint64_t height) const;
 
+    /**
+     * @brief CAMO: size limit for the block-1 allocation block, which skips the normal reward/weight check
+     *
+     * Block 1's reward is fixed by camo_allocation.h, so get_block_reward() (where Monero caps block weight) is never
+     * called for it. Without this limit its miner could pad the coinbase extra field to many megabytes for free.
+     * The real mainnet block 1 weighs 179 bytes.
+     *
+     * @return true if a block-1 candidate of this weight and coinbase extra size is acceptable
+     */
+    static bool camo_block1_size_ok(uint64_t cumulative_block_weight, size_t coinbase_extra_size);
+
 #ifndef IN_UNIT_TESTS
   private:
 #endif
