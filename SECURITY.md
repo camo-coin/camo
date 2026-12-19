@@ -17,10 +17,10 @@ proven with a published reserve proof, since a view key alone cannot show spendi
 
 | Level | Examples | Reward |
 | --- | --- | --- |
-| Critical | creating coins out of nothing (inflation), stealing or freezing others' funds, breaking transaction privacy, getting around the block-1 allocation rule, a remote code execution in `camod` or the wallets | up to **5,000 CAMO** |
-| High | crashing or splitting nodes across the network, a wallet leaking keys or seed words, forging a signed release | up to **2,000 CAMO** |
-| Medium | security holes in Ghillie, camocoin.org, the release or signing process, the Seals' status feed | up to **500 CAMO** |
-| Low | minor issues, hardening suggestions | thanks and a place in the hall of fame below |
+| Critical (very urgent) | creating coins out of nothing (inflation), stealing or freezing others' funds, breaking transaction privacy, getting around the block-1 allocation rule, a remote code execution in `camod` or the wallets | **500 CAMO** |
+| High | crashing or splitting nodes across the network, a wallet leaking keys or seed words, forging a signed release | **300 CAMO** |
+| Medium | security holes in Ghillie, camocoin.org, the release or signing process, the Seals' status feed | **200 CAMO** |
+| Low | minor issues, hardening suggestions | **100 CAMO** |
 
 Rules:
 - Report privately first (above) and give us time to fix it; we agree a disclosure date with you, normally within
