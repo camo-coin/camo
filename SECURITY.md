@@ -13,14 +13,15 @@ vulnerability reporting on camo-coin/camo.
 
 Paid in CAMO from the public marketing wallet (its published view key shows the coins it receives; its balance is
 proven with a published reserve proof, since a view key alone cannot show spending). Budget for
-2027: **15,000 CAMO** in total.
+2027: **15,000 CAMO** in total; when it is used up, the program pauses until the next year. Amounts below apply
+to reports received from Dec 20, 2026.
 
 | Level | Examples | Reward |
 | --- | --- | --- |
-| Critical (very urgent) | creating coins out of nothing (inflation), stealing or freezing others' funds, breaking transaction privacy, getting around the block-1 allocation rule, a remote code execution in `camod` or the wallets | **500 CAMO** |
-| High | crashing or splitting nodes across the network, a wallet leaking keys or seed words, forging a signed release | **300 CAMO** |
-| Medium | security holes in Ghillie, camocoin.org, the release or signing process, the Seals' status feed | **200 CAMO** |
-| Low | minor issues, hardening suggestions | **100 CAMO** |
+| Critical (very urgent) | creating coins out of nothing (inflation), stealing or freezing others' funds, breaking transaction privacy, getting around the block-1 allocation rule, a remote code execution in `camod` or the wallets | **300 CAMO** |
+| High | crashing or splitting nodes across the network, a wallet leaking keys or seed words, forging a signed release | **150 CAMO** |
+| Medium | security holes in Ghillie, camocoin.org, the release or signing process, the Seals' status feed | **75 CAMO** |
+| Low | minor issues, hardening suggestions | thanks and a place in the hall of fame below |
 
 Rules:
 - Report privately first (above) and give us time to fix it; we agree a disclosure date with you, normally within
@@ -29,6 +30,8 @@ Rules:
   privacy.
 - The first reporter of a bug is paid, after the fix has shipped. The amount depends on impact and report quality;
   duplicates and already-known issues are not paid.
+- Several findings in the same component, in one report or a batch sent together, are paid as one reward at the
+  highest level among them.
 - CAMO runs Monero's code. A bug that also affects Monero is reported to Monero's security process as well (we help);
   the CAMO reward still applies to CAMO's impact.
 - No rewards for social engineering, spam, denial of service by flooding, or issues in third-party services.
