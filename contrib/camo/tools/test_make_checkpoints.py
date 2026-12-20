@@ -83,6 +83,12 @@ class Test(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.run_main('a=http://34.171.218.2:19741', 'b=ssh://root@10.0.0.2')
 
+    def test_http_userinfo_refused(self):  # reported by tuyul7224 (Dec 19) and riki13371337 (Dec 20)
+        for spec in ('a=http://127.0.0.1:19741@203.0.113.9', 'a=http://localhost@203.0.113.9:19741',
+                     'a=https://127.0.0.1@203.0.113.9', 'a=ssh://root@127.0.0.1@203.0.113.9'):
+            with self.assertRaises(SystemExit):
+                self.run_main(spec, 'b=ssh://root@10.0.0.2')
+
     def test_local_http_allowed(self):
         self.run_main('a=http://127.0.0.1:19741', 'b=ssh://root@10.0.0.2')
 

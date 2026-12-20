@@ -115,6 +115,12 @@ def check_targets(specs, net):
     machines, names = set(), set()
     for s in specs:
         t = s.rpartition('=')[2] if '=' in s.split('://')[0] else s
+        netloc = t.split('://', 1)[-1].split('/')[0]
+        if t.startswith(('http://', 'https://')) and '@' in netloc:
+            # http://127.0.0.1:19741@other.host connects to other.host: never accept a user part in an http address
+            sys.exit('node %r: no user@ part in http(s) addresses (use ssh://user@host for logins)' % t)
+        if netloc.count('@') > 1:
+            sys.exit('node %r: more than one @ in the address' % t)
         if t.startswith('http://'):
             host = t[len('http://'):].split('/')[0]
             host = host.rsplit(':', 1)[0] if not host.endswith(']') else host
