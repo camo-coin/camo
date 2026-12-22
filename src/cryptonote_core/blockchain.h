@@ -99,6 +99,18 @@ namespace cryptonote
   /************************************************************************/
   /*                                                                      */
   /************************************************************************/
+  /**
+   * @brief the database height to roll back to when a local block fails checkpoint `checkpoint_height`
+   *
+   * Monero's rule: keep the chain up to a couple of blocks before the checkpoint. CAMO checkpoints block 1, where
+   * `height - 2` on an unsigned value wrapped to UINT64_MAX and the rollback silently did nothing. Never below 1:
+   * the genesis block always stays.
+   */
+  inline uint64_t checkpoint_rollback_height(uint64_t checkpoint_height)
+  {
+    return checkpoint_height > 2 ? checkpoint_height - 2 : 1;
+  }
+
   class Blockchain
   {
   public:

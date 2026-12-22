@@ -4856,7 +4856,7 @@ void Blockchain::check_against_checkpoints(const checkpoints& points, bool enfor
       {
         LOG_ERROR("Local blockchain failed to pass a checkpoint, rolling back!");
         std::list<block> empty;
-        rollback_blockchain_switching(empty, pt.first - 2);
+        rollback_blockchain_switching(empty, checkpoint_rollback_height(pt.first));
       }
       else
       {
