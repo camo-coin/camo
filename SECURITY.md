@@ -48,6 +48,26 @@ Hall of fame:
   (3) The Seals status feed: one seed's key could write the whole status repository, and a report dated in the future
   stayed "fresh" forever; each seed now writes only its own feed repository, and readers ignore future-dated reports.
   Reward to follow (bounty program).
+- **Pixel** (Dec 2026, later reports): the wallet trusted a remote node's fork information (a malicious node could
+  lower the ring size), and its height estimate was anchored before launch; independent confirmation of the
+  height-202612 finding. Fixed in v1.0.2.
+- **Takumi** (Dec 2026): InProofs for transactions the wallet sent disclosed the change output and amount; the wallet
+  accepted unbounded fee estimates from the daemon. Fixed in v1.0.2. Rewarded 750 CAMO.
+- **Ibnu76** (Dec 2026): the download verification steps checked hashes outside the signed part of SHA256SUMS.asc
+  (fixed Dec 17). Rewarded 200 CAMO.
+- **Limene** (Dec 14, 2026): Monero's hardcoded proof-of-work value for block 202612 would have made that CAMO block
+  free (or impossible) to mine. Fixed in v1.0.2, long before that height. Rewarded 500 CAMO.
+- **Rekt** (Dec 2026): the checkpoint tool counted one machine twice; block 1 skipped the block-size limit; the Seals
+  feed reported OK while blind, and one malformed seed report could hide the other's HOLD. Fixed in v1.0.2. Rewarded
+  500 CAMO.
+- **Radzshinwoo** (Dec 2026): the Seals double-spend watch missed fork blocks after a long release; dead competing
+  branches kept the feed in HOLD; the verify page's quantum-safe check was not tied to the file. Fixed. Rewarded
+  900 CAMO.
+- **Susanto** (Dec 2026): Ghillie Mobile "Send max" could send more than reviewed, the restore screen lacked capture
+  protection and auto-lock left recovery words open (all before its release); Ghillie desktop shared Monero GUI's link
+  socket and kept Monero's update-verification keys. Rewarded 900 CAMO.
+- **Sikontol** (Dec 2026): the checkpoint tool accepted a user@ part in node addresses, which could slip past its
+  local-machine check. Fixed in v1.0.2. Rewarded (with later reports) 400 CAMO.
 
 ## Where the risk actually is
 
