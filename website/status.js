@@ -10,6 +10,7 @@
   var SEEDS = ['seed1', 'seed2'];
   var STALE = 45 * 60;            // a seed publishes at least every 30 minutes
   var SKEW = 5 * 60;              // a report dated further ahead than this is never trusted (clock error or tampering)
+  var MAX_HOLD = 12 * 3600;       // a HOLD/CAUTION keeps counting until its `until`, but never longer than this
   var NETWORK = 'mainnet';
   var RANK = { OK: 0, CAUTION: 1, HOLD: 2 };
   var TEXT = {
@@ -42,6 +43,7 @@
     return !!d && typeof d === 'object' && typeof d.status === 'string' && RANK.hasOwnProperty(d.status) &&
       typeof d.updated === 'number' && isFinite(d.updated) && typeof d.network === 'string' &&
       typeof d.seed === 'string' && (d.height === undefined || d.height === null || typeof d.height === 'number') &&
+      (d.until === undefined || d.until === null || (typeof d.until === 'number' && isFinite(d.until))) &&
       Array.isArray(d.reasons) && d.reasons.length <= 50 &&
       d.reasons.every(function (r) { return typeof r === 'string'; });
   }
@@ -50,15 +52,23 @@
     return valid(d) && d.updated <= now + SKEW && now - d.updated < STALE && d.network === NETWORK &&
       d.seed === SEEDS[i];
   }
+  // A HOLD or CAUTION lasts until its `until` time (at least 2 hours for a HOLD), even if that seed then stops
+  // reporting: a silent seed must not let the other seed's fresh OK clear an alarm early (fail closed).
+  function stillActive(d, i, now) {
+    return valid(d) && (d.status === 'HOLD' || d.status === 'CAUTION') && typeof d.until === 'number' &&
+      d.updated <= now + SKEW && d.network === NETWORK && d.seed === SEEDS[i] &&
+      now < Math.min(d.until, d.updated + MAX_HOLD);
+  }
+  function counts(d, i, now) { return isFresh(d, i, now) || stillActive(d, i, now); }
   function render(results) {
     var now = Date.now() / 1000, overall = null, list = el('seeds');
     list.textContent = '';
     results.forEach(function (d, i) {
       if (!valid(d)) d = null;
       var li = document.createElement('li');
-      var fresh = isFresh(d, i, now);
-      var st = fresh ? d.status : 'UNKNOWN';
-      if (fresh && (overall === null || RANK[st] > RANK[overall])) overall = st;
+      var fresh = isFresh(d, i, now), held = !fresh && stillActive(d, i, now);
+      var st = fresh || held ? d.status : 'UNKNOWN';
+      if ((fresh || held) && (overall === null || RANK[st] > RANK[overall])) overall = st;
       var name = document.createElement('strong');
       name.textContent = SEEDS[i] + ': ' + st;
       li.appendChild(name);
@@ -68,11 +78,12 @@
       if (d && typeof d.updated === 'number') {
         info.push(d.updated > now + SKEW ? 'report dated in the future, ignored' : 'reported ' + ago(Math.max(0, now - d.updated)));
       }
+      if (held) info.push('seed silent, its ' + d.status + ' still runs to ' + new Date(Math.min(d.until, d.updated + MAX_HOLD) * 1000).toUTCString().slice(17, 22) + ' UTC');
       if (d && d.network !== NETWORK) info.push('wrong network, ignored');
       if (d && d.seed !== SEEDS[i]) info.push('report from another seed, ignored');
       if (!d) info.push('no report yet');
       li.appendChild(document.createTextNode(' · ' + info.join(' · ')));
-      if (fresh && d.reasons && d.reasons.length) {
+      if ((fresh || held) && d.reasons.length) {
         var ul = document.createElement('ul');
         d.reasons.slice(0, 5).forEach(function (r) {
           var x = document.createElement('li');
@@ -87,7 +98,7 @@
     if (key === 'HOLD') {
       var holdReasons = [];
       results.forEach(function (d, i) {
-        if (d && d.status === 'HOLD' && isFresh(d, i, now)) holdReasons = holdReasons.concat(d.reasons || []);
+        if (d && d.status === 'HOLD' && counts(d, i, now)) holdReasons = holdReasons.concat(d.reasons || []);
       });
       if (holdReasons.length && holdReasons.every(function (r) { return String(r).indexOf('DRILL') === 0; })) key = 'DRILL';
     }
