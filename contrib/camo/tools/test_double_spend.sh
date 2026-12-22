@@ -4,6 +4,7 @@
 # (to Bob and to Carol), each spend is confirmed on a different side of a network split, the sides reconnect, the
 # longer side wins and Bob's payment vanishes. The watch must report CRIT "POSSIBLE DOUBLE-SPEND" naming both txs.
 #   bash contrib/camo/tools/test_double_spend.sh [build/release/bin]
+# DS_B_BLOCKS=130 makes the winning side release 130 blocks at once (more than the watch indexes per run: CF-01).
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 BIN=${1:-$HERE/../../../build/release/bin}
@@ -56,7 +57,7 @@ d $PA generateblocks "{\"amount_of_blocks\":1,\"wallet_address\":\"$ALICE\"}" >/
 health > "$T/before" ; log "side A confirmed Bob's payment at height $(( $(height $PA) - 1 ))"
 stop a; start b $PB 28290 28280 --offline # side B confirms the payment to Carol and grows longer
 curl -s "127.0.0.1:$PB/send_raw_transaction" -d "{\"tx_as_hex\":\"$(echo "$S2" | py "print(r['result']['tx_blob'])")\"}" >/dev/null
-d $PB generateblocks "{\"amount_of_blocks\":3,\"wallet_address\":\"$ALICE\"}" | grep -q '"status": "OK"' \
+d $PB generateblocks "{\"amount_of_blocks\":${DS_B_BLOCKS:-3},\"wallet_address\":\"$ALICE\"}" | grep -q '"status": "OK"' \
   || { log "FAIL: side B could not mine"; exit 1; }
 log "side B confirmed Carol's payment and is at height $(height $PB)"
 stop b; start b $PB 28290 28280

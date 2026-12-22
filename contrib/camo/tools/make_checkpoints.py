@@ -13,7 +13,8 @@ checkpoint. The launch plan: first checkpoints in v1.0.1 (Day 7), then with each
   python3 make_checkpoints.py --write seed1=ssh://root@IP1 seed2=ssh://root@IP2 seed3=ssh://root@IP3
 
 Safety rules (built in):
-- Mainnet needs at least two different nodes. Plain http is only allowed to this machine (127.0.0.1); use ssh://
+- Mainnet needs nodes on at least two different machines (127.0.0.1 and localhost, or a host with and without a
+  port, are one machine) and every node needs its own name. Plain http is only allowed to this machine (127.0.0.1); use ssh://
   (or https://) for other machines. Every hash and difficulty is checked to be plain hex before it is used.
 - Only blocks at least --min-depth below every node's tip (default 720, about 12 hours) are checkpointed.
 - Every node queried must report the same hash and cumulative difficulty at every checkpoint height; one
@@ -31,6 +32,7 @@ different chain was refused at block 1 ("CHECKPOINT VALIDATION FAILED").
 import argparse
 import os
 import re
+import socket
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -87,12 +89,38 @@ def header(node, height):
     return hsh, diff
 
 
+def machine(target):
+    """The machine a node spec runs on, so the same node under two spellings counts once: local aliases
+    (127.0.0.1, localhost, ::1) are one machine, the port is ignored, and host names are resolved to an address."""
+    hostport = target.split('://', 1)[1].split('/')[0].rsplit('@', 1)[-1]
+    if hostport.startswith('['):
+        host = hostport[1:hostport.index(']')]
+    else:
+        host = hostport.rsplit(':', 1)[0] if hostport.count(':') == 1 else hostport
+    host = host.lower().rstrip('.')
+    try:
+        addrs = sorted({a[4][0] for a in socket.getaddrinfo(host, None)})
+    except OSError:
+        addrs = [host]
+    if host in ('localhost', '::1') or any(a.startswith('127.') or a == '::1' for a in addrs):
+        return 'this machine'
+    return addrs[0]
+
+
 def check_targets(specs, net):
     """Refuse plain http to another machine (anyone on the path could change the replies; use ssh:// or https://),
-    and on mainnet require at least two different nodes, so one bad node can't decide the checkpoints alone."""
-    targets = set()
+    refuse two nodes with the same name (one's answers would replace the other's), and on mainnet require nodes on
+    at least two different machines, so one bad node can't decide the checkpoints alone. Same machine means the same
+    address however it is written (127.0.0.1 or localhost, with or without a port)."""
+    machines, names = set(), set()
     for s in specs:
         t = s.rpartition('=')[2] if '=' in s.split('://')[0] else s
+        netloc = t.split('://', 1)[-1].split('/')[0]
+        if t.startswith(('http://', 'https://')) and '@' in netloc:
+            # http://127.0.0.1:19741@other.host connects to other.host: never accept a user part in an http address
+            sys.exit('node %r: no user@ part in http(s) addresses (use ssh://user@host for logins)' % t)
+        if netloc.count('@') > 1:
+            sys.exit('node %r: more than one @ in the address' % t)
         if t.startswith('http://'):
             host = t[len('http://'):].split('/')[0]
             host = host.rsplit(':', 1)[0] if not host.endswith(']') else host
@@ -100,9 +128,14 @@ def check_targets(specs, net):
                 sys.exit('refusing plain http to %s: use ssh://user@host or https://' % host)
         elif not t.startswith(('ssh://', 'https://')):
             sys.exit('node %r: use http://127.0.0.1:port, ssh://user@host[:rpcport] or https://' % t)
-        targets.add(t.rstrip('/'))
-    if net == 'mainnet' and len(targets) < 2:
-        sys.exit('mainnet needs at least two different nodes (nodes you run, in different places)')
+        name = Node(s, NETS[net][0], 1).name
+        if name in names:
+            sys.exit('two nodes are named %r: give each node its own name=' % name)
+        names.add(name)
+        machines.add(machine(t))
+    if net == 'mainnet' and len(machines) < 2:
+        sys.exit('mainnet needs nodes on at least two different machines (nodes you run, in different places); '
+                 'got: %s' % ', '.join(sorted(machines)))
 
 
 def main():

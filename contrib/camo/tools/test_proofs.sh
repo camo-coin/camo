@@ -34,6 +34,12 @@ TX=$(w transfer "{\"destinations\":[{\"amount\":12345000000000,\"address\":\"$BO
 d generateblocks "{\"amount_of_blocks\":12,\"wallet_address\":\"$ALICE\"}" >/dev/null
 w close_wallet '{}' >/dev/null
 log "Alice paid Bob 12.345 CAMO in tx $TX"
+# The wallet bounds daemon fee estimates (upstream 3ed8e69e1): CAMO's real fees must stay inside those bounds.
+d get_fee_estimate '{}' | py "
+m=[1200000,4700000,19000000,240000000]; f=r['result']['fees']; q=r['result']['quantization_mask']
+print('  fee estimate per byte:', f, 'mask', q, 'wallet bounds', m)
+sys.exit(0 if len(f)==4 and all(a<=b for a,b in zip(f,m)) and q<=10000 else 1)" \
+  && pass "daemon fee estimate is inside the wallet's fee bounds" || fail "daemon fee estimate exceeds the wallet's fee bounds"
 
 # camo-wallet-cli, run from $T so proof files land there (as COMPLIANCE.md says: the folder you start it from)
 cli(){ (cd "$T" && "$B/camo-wallet-cli" --wallet-file "$T/$1" --password "" --daemon-address 127.0.0.1:$DP \
@@ -47,6 +53,17 @@ echo "$out" | grep -q "Good signature" && echo "$out" | grep -q "12.345" \
   && pass "check_tx_proof: good, 12.345 CAMO to Bob" || { fail "check_tx_proof"; echo "$out" | tail -5; }
 out=$(cli bob check_tx_proof "$TX" "$BOB" camo_tx_proof ticket-43)
 echo "$out" | grep -q "Good signature" && fail "proof accepted with a different message" || pass "wrong message is rejected"
+
+# A receiver may prove receipt (InProof), but a wallet must not sign an InProof for a payment it sent: that would
+# reveal its change output and amount and link the payment to the wallet (upstream b0d90b7ca + bf8d372b0).
+rm -f "$T/camo_tx_proof"; out=$(cli bob get_tx_proof "$TX" "$BOB" ticket-44)
+out=$(cli alice check_tx_proof "$TX" "$BOB" camo_tx_proof ticket-44)
+echo "$out" | grep -q "Good signature" && echo "$out" | grep -q "12.345" \
+  && pass "receiver InProof: Bob proves he got 12.345 CAMO" || { fail "receiver InProof"; echo "$out" | tail -5; }
+rm -f "$T/camo_tx_proof"; out=$(cli alice get_tx_proof "$TX" "$ALICE" ticket-45)
+[ -s "$T/camo_tx_proof" ] && fail "sender InProof was signed (leaks Alice's change)" \
+  || { echo "$out" | grep -q "not allowed for transactions sent by this wallet" \
+       && pass "sender InProof refused (no change leak)" || { fail "sender InProof: unexpected reply"; echo "$out" | tail -5; }; }
 
 out=$(cli alice get_spend_proof "$TX" ticket-42)
 out=$(cli bob check_spend_proof "$TX" camo_spend_proof ticket-42)

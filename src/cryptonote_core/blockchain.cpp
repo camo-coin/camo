@@ -1358,6 +1358,11 @@ bool Blockchain::camo_allocation_tx(transaction& tx) const
   return parse_and_validate_tx_from_blob(blob, tx);
 }
 //------------------------------------------------------------------
+bool Blockchain::camo_block1_size_ok(uint64_t cumulative_block_weight, size_t coinbase_extra_size)
+{
+  return cumulative_block_weight <= CRYPTONOTE_BLOCK_GRANTED_FULL_REWARD_ZONE_V5 && coinbase_extra_size <= MAX_TX_EXTRA_SIZE;
+}
+//------------------------------------------------------------------
 // This function validates the miner transaction reward
 bool Blockchain::validate_miner_transaction(const block& b, size_t cumulative_block_weight, uint64_t fee, uint64_t& base_reward, uint64_t already_generated_coins, bool &partial_block_reward, uint8_t version)
 {
@@ -1379,6 +1384,12 @@ bool Blockchain::validate_miner_transaction(const block& b, size_t cumulative_bl
     if (!camo_allocation_tx(expected))
     {
       MERROR_VER("Failed to parse the CAMO block-1 allocation transaction");
+      return false;
+    }
+    if (!camo_block1_size_ok(cumulative_block_weight, b.miner_tx.extra.size()))
+    {
+      MERROR_VER("Block 1 is too big: weight " << cumulative_block_weight << ", coinbase extra " << b.miner_tx.extra.size()
+          << " bytes (limits " << CRYPTONOTE_BLOCK_GRANTED_FULL_REWARD_ZONE_V5 << " and " << MAX_TX_EXTRA_SIZE << ")");
       return false;
     }
     transaction candidate = b.miner_tx;
@@ -4845,7 +4856,7 @@ void Blockchain::check_against_checkpoints(const checkpoints& points, bool enfor
       {
         LOG_ERROR("Local blockchain failed to pass a checkpoint, rolling back!");
         std::list<block> empty;
-        rollback_blockchain_switching(empty, pt.first - 2);
+        rollback_blockchain_switching(empty, checkpoint_rollback_height(pt.first));
       }
       else
       {

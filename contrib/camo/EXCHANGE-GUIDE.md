@@ -69,7 +69,8 @@ https://raw.githubusercontent.com/camo-coin/camo-status-seed2/main/seed2.json
 
 `status` is `OK`, `CAUTION` or `HOLD`. A HOLD (possible double-spend, split or deep reorg) lasts at least 2 hours, or
 until the team has checked the network. `updated` is a unix time; a file is refreshed at least every 30 minutes, so a
-file older than 45 minutes means that seed is not reporting. Ignore a file dated more than 5 minutes in the future
+file older than 45 minutes means that seed is not reporting, except that a `HOLD` or `CAUTION` keeps counting until
+its `until` time (a unix time, at most 12 hours after `updated`) even if that seed goes silent. Ignore a file dated more than 5 minutes in the future
 (a clock error, or tampering that would otherwise look fresh forever) or whose `network` is not `mainnet`. The GitHub file server caches for up to 5 minutes. The
 format and the human page: https://github.com/camo-coin/camo-status and https://camocoin.org/status.html.
 
@@ -93,9 +94,16 @@ def camo_network_status():
                 report = json.load(r)
         except (OSError, ValueError):
             continue
-        age = time.time() - report.get("updated", 0)
-        if -5 * 60 <= age < 45 * 60 and report.get("network") == "mainnet" and report.get("seed") == seed:
+        if not isinstance(report, dict) or not isinstance(report.get("updated"), (int, float)):
+            continue
+        now, updated, until = time.time(), report["updated"], report.get("until")
+        if updated > now + 5 * 60 or report.get("network") != "mainnet" or report.get("seed") != seed:
+            continue
+        if now - updated < 45 * 60:
             fresh.append(report.get("status"))
+        elif report.get("status") in ("HOLD", "CAUTION") and isinstance(until, (int, float)) \
+                and now < min(until, updated + 12 * 3600):
+            fresh.append(report.get("status"))  # a silent seed's alarm lasts until its `until`
     if "HOLD" in fresh:
         return "HOLD"
     if "CAUTION" in fresh or not fresh:

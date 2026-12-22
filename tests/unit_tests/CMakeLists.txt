@@ -34,9 +34,12 @@ set(unit_tests_sources
   blockchain_db.cpp
   block_queue.cpp
   block_reward.cpp
+  camo_block1_weight.cpp
   bootstrap_node_selector.cpp
   bulletproofs.cpp
   bulletproofs_plus.cpp
+  camo_block_202612.cpp
+  camo_checkpoint_rollback.cpp
   canonical_amounts.cpp
   chacha.cpp
   checkpoints.cpp
