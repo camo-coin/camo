@@ -79,6 +79,17 @@
   -o camo.minebtq.com:4242 \
   -u <span class="ph">C…your address…</span> -p my-rig</code></pre>
       </article>
+      <article class="card">
+        <p class="tag">OPTION D · POOL WITHOUT AN OPERATOR</p>
+        <h3>P2Pool</h3>
+        <p>Miners share blocks without anyone holding the coins: each block pays every miner directly. It needs your own synced node. A fixed 0.33% of each block goes to CAMO's marketing wallet. P2Pool shows miners' main wallet addresses publicly, so use a separate wallet for it. Get the <a href="https://github.com/camo-coin/camo-p2pool/releases/latest" rel="noopener">signed download</a> and <a href="verify.html">verify it</a> first. Run each command in its own window:</p>
+<pre><code>./camod \
+  --zmq-pub tcp://127.0.0.1:19743</code></pre>
+<pre><code>./p2pool --host 127.0.0.1 \
+  --wallet <span class="ph">C…your address…</span></code></pre>
+<pre><code>xmrig -a rx/0 -o 127.0.0.1:3333</code></pre>
+        <p>P2Pool is new and has few miners yet, so payouts can be far apart at first. <a href="https://github.com/camo-coin/camo-p2pool#readme" rel="noopener">Full guide</a>.</p>
+      </article>
     </div>
   </section>
 
@@ -119,6 +130,8 @@
       <dd>No. Phones are slow at RandomX and app stores ban mining apps. Ghillie for phones starts, stops and watches mining on your own computers instead (see <a href="#rigs">step 06</a>).</dd>
       <dt>Can I mine on a work or school computer?</dt>
       <dd>Only computers you own or have permission to use. Mining on someone else's machine without permission is theft of their electricity, and often illegal.</dd>
+      <dt>Is there an official guide for mining with an AI agent?</dt>
+      <dd>No. If you let an AI agent set up mining, check every command yourself, and download miners only from the official sources on this page.</dd>
       <dt>My miner says "0 H/s" or no blocks come in. Why?</dt>
       <dd>Usually the computer is out of memory: RandomX needs free RAM, and dozens of open browser tabs can starve it. Type <code>status</code> in the camod window to see your hash rate. If it's 0, close apps or restart the computer, then start mining again. A sleeping computer doesn't mine either.</dd>
       <dt>Does mining hurt my computer?</dt>
